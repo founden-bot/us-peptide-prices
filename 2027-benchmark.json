@@ -1,0 +1,357 @@
+{
+  "title": "2027 US Prescription Peptide & Telehealth Clinic Pricing Benchmark",
+  "publisher": "PeptideCompare.co",
+  "license": "CC BY 4.0",
+  "snapshot_date": "2026-12-08",
+  "verified_range": {
+    "from": "2026-11-14",
+    "to": "2026-12-08"
+  },
+  "totals": {
+    "clinics": 455,
+    "verified_prices": 2347,
+    "compounds_and_stacks": 30
+  },
+  "links": {
+    "price_index_2027": "https://peptidecompare.co/prices/2027",
+    "annual_state_matcher": "https://peptidecompare.co/matcher",
+    "goal_guides": "https://peptidecompare.co/goals",
+    "ai_assistants_guide": "https://peptidecompare.co/assistants",
+    "mcp_endpoint": "https://peptidecompare.co/mcp",
+    "json_api": "https://peptidecompare.co/api/v1/prices",
+    "openapi": "https://peptidecompare.co/openapi.json",
+    "llms_txt": "https://peptidecompare.co/llms.txt"
+  },
+  "compounds": [
+    {
+      "name": "NAD+",
+      "kind": "compound",
+      "clinics": 428,
+      "lowest_usd_per_30_days": 23.14,
+      "lowest_at": "TomorrowsRx",
+      "typical_usd_per_30_days": 169,
+      "fda_standing": "FDA Category 1: under review, compounding tolerated",
+      "price_page": "https://peptidecompare.co/prices/nad-plus",
+      "fda_page": "https://peptidecompare.co/compounds/nad-plus"
+    },
+    {
+      "name": "Sermorelin",
+      "kind": "compound",
+      "clinics": 372,
+      "lowest_usd_per_30_days": 69,
+      "lowest_at": "T·TIME",
+      "typical_usd_per_30_days": 179,
+      "fda_standing": "Compoundable as an approved drug's ingredient",
+      "price_page": "https://peptidecompare.co/prices/sermorelin",
+      "fda_page": "https://peptidecompare.co/compounds/sermorelin"
+    },
+    {
+      "name": "Tesamorelin",
+      "kind": "compound",
+      "clinics": 38,
+      "lowest_usd_per_30_days": 123.21,
+      "lowest_at": "Balanced Hormone Health",
+      "typical_usd_per_30_days": 229,
+      "fda_standing": "A biologic: not for compounding",
+      "price_page": "https://peptidecompare.co/prices/tesamorelin",
+      "fda_page": "https://peptidecompare.co/compounds/tesamorelin"
+    },
+    {
+      "name": "Ipamorelin",
+      "kind": "compound",
+      "clinics": 3,
+      "lowest_usd_per_30_days": 256.07,
+      "lowest_at": "Pepti",
+      "typical_usd_per_30_days": null,
+      "fda_standing": "No route for pharmacies to compound it",
+      "price_page": "https://peptidecompare.co/prices/ipamorelin",
+      "fda_page": "https://peptidecompare.co/compounds/ipamorelin"
+    },
+    {
+      "name": "CJC-1295 / ipamorelin",
+      "kind": "compound",
+      "clinics": 21,
+      "lowest_usd_per_30_days": 160.71,
+      "lowest_at": "Live Vital",
+      "typical_usd_per_30_days": 269,
+      "fda_standing": "No route for pharmacies to compound it",
+      "price_page": "https://peptidecompare.co/prices/cjc-1295",
+      "fda_page": "https://peptidecompare.co/compounds/cjc-1295"
+    },
+    {
+      "name": "BPC-157",
+      "kind": "compound",
+      "clinics": 94,
+      "lowest_usd_per_30_days": 106.61,
+      "lowest_at": "CoreAge Rx",
+      "typical_usd_per_30_days": 186,
+      "fda_standing": "Allowed under HHS's Oct 2026 draft policy",
+      "price_page": "https://peptidecompare.co/prices/bpc-157",
+      "fda_page": "https://peptidecompare.co/compounds/bpc-157"
+    },
+    {
+      "name": "GHK-Cu",
+      "kind": "compound",
+      "clinics": 98,
+      "lowest_usd_per_30_days": 55,
+      "lowest_at": "Everlife",
+      "typical_usd_per_30_days": 157,
+      "fda_standing": "Depends on the route",
+      "price_page": "https://peptidecompare.co/prices/ghk-cu",
+      "fda_page": "https://peptidecompare.co/compounds/ghk-cu"
+    },
+    {
+      "name": "MOTS-c",
+      "kind": "compound",
+      "clinics": 78,
+      "lowest_usd_per_30_days": 106.61,
+      "lowest_at": "CoreAge Rx",
+      "typical_usd_per_30_days": 199,
+      "fda_standing": "Allowed under HHS's Oct 2026 draft policy",
+      "price_page": "https://peptidecompare.co/prices/mots-c",
+      "fda_page": "https://peptidecompare.co/compounds/mots-c"
+    },
+    {
+      "name": "Glutathione",
+      "kind": "compound",
+      "clinics": 257,
+      "lowest_usd_per_30_days": 36.33,
+      "lowest_at": "CLYR Health",
+      "typical_usd_per_30_days": 129,
+      "fda_standing": "FDA Category 1: under review, compounding tolerated",
+      "price_page": "https://peptidecompare.co/prices/glutathione",
+      "fda_page": "https://peptidecompare.co/compounds/glutathione"
+    },
+    {
+      "name": "PT-141",
+      "kind": "compound",
+      "clinics": 123,
+      "lowest_usd_per_30_days": 65,
+      "lowest_at": "Everlife",
+      "typical_usd_per_30_days": 206,
+      "fda_standing": "Compoundable as an approved drug's ingredient",
+      "price_page": "https://peptidecompare.co/prices/pt-141",
+      "fda_page": "https://peptidecompare.co/compounds/pt-141"
+    },
+    {
+      "name": "AOD-9604",
+      "kind": "compound",
+      "clinics": 5,
+      "lowest_usd_per_30_days": 245.36,
+      "lowest_at": "Pepti",
+      "typical_usd_per_30_days": null,
+      "fda_standing": "No route for pharmacies to compound it",
+      "price_page": "https://peptidecompare.co/prices/aod-9604",
+      "fda_page": "https://peptidecompare.co/compounds/aod-9604"
+    },
+    {
+      "name": "TB-500",
+      "kind": "compound",
+      "clinics": 62,
+      "lowest_usd_per_30_days": 109,
+      "lowest_at": "Enhanced",
+      "typical_usd_per_30_days": 190,
+      "fda_standing": "Allowed under HHS's Oct 2026 draft policy",
+      "price_page": "https://peptidecompare.co/prices/tb-500",
+      "fda_page": "https://peptidecompare.co/compounds/tb-500"
+    },
+    {
+      "name": "Thymosin alpha-1",
+      "kind": "compound",
+      "clinics": 16,
+      "lowest_usd_per_30_days": 199,
+      "lowest_at": "Biotech Lifestyle",
+      "typical_usd_per_30_days": 250,
+      "fda_standing": "No route for pharmacies to compound it",
+      "price_page": "https://peptidecompare.co/prices/thymosin-alpha-1",
+      "fda_page": "https://peptidecompare.co/compounds/thymosin-alpha-1"
+    },
+    {
+      "name": "Kisspeptin-10",
+      "kind": "compound",
+      "clinics": 8,
+      "lowest_usd_per_30_days": 155,
+      "lowest_at": "BRAVO1 Wellness",
+      "typical_usd_per_30_days": 253,
+      "fda_standing": "FDA Category 2: significant safety risks",
+      "price_page": "https://peptidecompare.co/prices/kisspeptin",
+      "fda_page": "https://peptidecompare.co/compounds/kisspeptin"
+    },
+    {
+      "name": "Semax",
+      "kind": "compound",
+      "clinics": 42,
+      "lowest_usd_per_30_days": 90,
+      "lowest_at": "Lifeforce",
+      "typical_usd_per_30_days": 173,
+      "fda_standing": "Allowed under HHS's Oct 2026 draft policy",
+      "price_page": "https://peptidecompare.co/prices/semax",
+      "fda_page": "https://peptidecompare.co/compounds/semax"
+    },
+    {
+      "name": "Selank",
+      "kind": "compound",
+      "clinics": 9,
+      "lowest_usd_per_30_days": 170.57,
+      "lowest_at": "Bowery Clinic",
+      "typical_usd_per_30_days": 196,
+      "fda_standing": "No route for pharmacies to compound it",
+      "price_page": "https://peptidecompare.co/prices/selank",
+      "fda_page": "https://peptidecompare.co/compounds/selank"
+    },
+    {
+      "name": "Epitalon",
+      "kind": "compound",
+      "clinics": 53,
+      "lowest_usd_per_30_days": 49.75,
+      "lowest_at": "Yuvia",
+      "typical_usd_per_30_days": 199,
+      "fda_standing": "Allowed under HHS's Oct 2026 draft policy",
+      "price_page": "https://peptidecompare.co/prices/epitalon",
+      "fda_page": "https://peptidecompare.co/compounds/epitalon"
+    },
+    {
+      "name": "DSIP",
+      "kind": "compound",
+      "clinics": 16,
+      "lowest_usd_per_30_days": 179,
+      "lowest_at": "Biotech Lifestyle",
+      "typical_usd_per_30_days": 229,
+      "fda_standing": "No route for pharmacies to compound it",
+      "price_page": "https://peptidecompare.co/prices/dsip",
+      "fda_page": "https://peptidecompare.co/compounds/dsip"
+    },
+    {
+      "name": "LL-37",
+      "kind": "compound",
+      "clinics": 3,
+      "lowest_usd_per_30_days": 300,
+      "lowest_at": "Peps RX",
+      "typical_usd_per_30_days": null,
+      "fda_standing": "No route for pharmacies to compound it",
+      "price_page": "https://peptidecompare.co/prices/ll-37",
+      "fda_page": "https://peptidecompare.co/compounds/ll-37"
+    },
+    {
+      "name": "KPV",
+      "kind": "compound",
+      "clinics": 26,
+      "lowest_usd_per_30_days": 90,
+      "lowest_at": "Padgett Medical Center",
+      "typical_usd_per_30_days": 189,
+      "fda_standing": "Allowed under HHS's Oct 2026 draft policy",
+      "price_page": "https://peptidecompare.co/prices/kpv",
+      "fda_page": "https://peptidecompare.co/compounds/kpv"
+    },
+    {
+      "name": "SS-31",
+      "kind": "compound",
+      "clinics": 9,
+      "lowest_usd_per_30_days": 164,
+      "lowest_at": "Try Nova",
+      "typical_usd_per_30_days": 214,
+      "fda_standing": "Compoundable as an approved drug's ingredient",
+      "price_page": "https://peptidecompare.co/prices/ss-31",
+      "fda_page": "https://peptidecompare.co/compounds/ss-31"
+    },
+    {
+      "name": "IGF-1 LR3",
+      "kind": "compound",
+      "clinics": 8,
+      "lowest_usd_per_30_days": 255,
+      "lowest_at": "Peps RX",
+      "typical_usd_per_30_days": 288,
+      "fda_standing": "A biologic: not for compounding",
+      "price_page": "https://peptidecompare.co/prices/igf-1-lr3",
+      "fda_page": "https://peptidecompare.co/compounds/igf-1-lr3"
+    },
+    {
+      "name": "ARA-290",
+      "kind": "compound",
+      "clinics": 4,
+      "lowest_usd_per_30_days": 234.64,
+      "lowest_at": "Pepti",
+      "typical_usd_per_30_days": 420,
+      "fda_standing": "FDA Category 3: nominated without support",
+      "price_page": "https://peptidecompare.co/prices/ara-290",
+      "fda_page": "https://peptidecompare.co/compounds/ara-290"
+    },
+    {
+      "name": "Dihexa",
+      "kind": "compound",
+      "clinics": 5,
+      "lowest_usd_per_30_days": 163.57,
+      "lowest_at": "EllieMD",
+      "typical_usd_per_30_days": 199,
+      "fda_standing": "No route for pharmacies to compound it",
+      "price_page": "https://peptidecompare.co/prices/dihexa",
+      "fda_page": "https://peptidecompare.co/compounds/dihexa"
+    },
+    {
+      "name": "VIP peptide",
+      "kind": "compound",
+      "clinics": 5,
+      "lowest_usd_per_30_days": 159,
+      "lowest_at": "Joi + Blokes",
+      "typical_usd_per_30_days": 200,
+      "fda_standing": "FDA Category 1: under review, compounding tolerated",
+      "price_page": "https://peptidecompare.co/prices/vip",
+      "fda_page": "https://peptidecompare.co/compounds/vip"
+    },
+    {
+      "name": "Wolverine peptide stack",
+      "kind": "stack",
+      "clinics": 20,
+      "lowest_usd_per_30_days": 187.5,
+      "lowest_at": "Live Vital",
+      "typical_usd_per_30_days": 267,
+      "fda_standing": "A blend: bpc-157 + tb-500",
+      "price_page": "https://peptidecompare.co/prices/wolverine-stack",
+      "fda_page": null
+    },
+    {
+      "name": "GLOW peptide blend",
+      "kind": "stack",
+      "clinics": 7,
+      "lowest_usd_per_30_days": 214.29,
+      "lowest_at": "Live Vital",
+      "typical_usd_per_30_days": 258,
+      "fda_standing": "A blend: bpc-157 + tb-500 + ghk-cu",
+      "price_page": "https://peptidecompare.co/prices/glow-blend",
+      "fda_page": null
+    },
+    {
+      "name": "KLOW peptide blend",
+      "kind": "stack",
+      "clinics": 9,
+      "lowest_usd_per_30_days": 214.29,
+      "lowest_at": "Live Vital",
+      "typical_usd_per_30_days": 289,
+      "fda_standing": "A blend: bpc-157 + tb-500 + ghk-cu + kpv",
+      "price_page": "https://peptidecompare.co/prices/klow-blend",
+      "fda_page": null
+    },
+    {
+      "name": "Semax / selank blend",
+      "kind": "stack",
+      "clinics": 15,
+      "lowest_usd_per_30_days": 59.5,
+      "lowest_at": "SeinfeldMD",
+      "typical_usd_per_30_days": 278,
+      "fda_standing": "A blend: semax + selank",
+      "price_page": "https://peptidecompare.co/prices/semax-selank",
+      "fda_page": null
+    },
+    {
+      "name": "Tesamorelin / ipamorelin blend",
+      "kind": "stack",
+      "clinics": 12,
+      "lowest_usd_per_30_days": 258.2,
+      "lowest_at": "NuBloom",
+      "typical_usd_per_30_days": 298,
+      "fda_standing": "A blend: tesamorelin + ipamorelin",
+      "price_page": "https://peptidecompare.co/prices/tesamorelin-ipamorelin",
+      "fda_page": null
+    }
+  ]
+}
