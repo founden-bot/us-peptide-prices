@@ -15,12 +15,12 @@ Compare clinic rates beside lab costs directly in our [Peptide Reconstitution & 
 
 ## 1. Baseline Blood Panels Before Prescribed Peptide Therapy
 
-Many US prescribing clinicians request recent baseline labs before writing or renewing growth-hormone secretagogues, metabolic peptides, or NAD+ protocols. Instead of paying $300+ through a clinic's bundled markup, patients in most US states can self-order standardized Quest or Labcorp draws online:
+Many US prescribing clinicians request recent baseline labs before writing or renewing growth-hormone secretagogues, metabolic peptides, or NAD+ protocols. Instead of paying $300+ through a clinic's bundled markup, patients in most US states can self-order standardized national lab draws online:
 
 | Lab Option | What Is Included | Verified Cash Price | HSA/FSA / Network Notes |
 | :--- | :--- | :--- | :--- |
 | **Walk-In Lab — IGF-1 Blood Test** | Single Insulin-Like Growth Factor 1 serum assay | **$75** (+ $6 physician order fee) | Self-ordered online; NY, NJ, and RI excluded by state rules |
-| **Everlywell 360 Full Body Test** | **83-biomarker** annual blood panel (Hormone Health+, Metabolic, Nutritional, Thyroid, Cardiovascular) | **$399 / year** | HSA/FSA eligible; sample draw at 2,000+ Quest locations nationwide |
+| **Everlywell 360 Full Body Test** | **83-biomarker** annual blood panel (Hormone Health+, Metabolic, Nutritional, Thyroid, Cardiovascular) | **$399 / year** | HSA/FSA eligible; sample draw at 2,000+ nationwide draw centers |
 
 For growth-hormone-releasing protocols — including [Sermorelin](https://peptidecompare.co/prices/sermorelin), [Tesamorelin](https://peptidecompare.co/prices/tesamorelin), [CJC-1295](https://peptidecompare.co/prices/cjc-1295), and [Ipamorelin](https://peptidecompare.co/prices/ipamorelin) — establishing a baseline IGF-1 and fasting metabolic panel gives your prescribing clinician an objective reference point before titration. Explore protocol-specific pricing in our [Sleep & Growth Hormone Goal Guide](https://peptidecompare.co/goals/growth-hormone-sleep).
 
