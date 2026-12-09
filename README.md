@@ -23,7 +23,7 @@ configs:
   data_files: fda-status.csv
 ---
 
-# US prescription peptide and NAD+ prices by online clinic (snapshot 2026-12-08)
+# US prescription peptide and NAD+ prices by online clinic (snapshot 2026-12-09)
 
 What 455 US online clinics state they charge for 25 prescribed peptides and NAD+ (BPC-157, sermorelin, NAD+, GHK-Cu, CJC-1295 / ipamorelin, tesamorelin, semax, MOTS-c and others) and 5 peptide stacks, 2347 prices in all, each read from the clinic's own page between 2026-11-14 and 2026-12-08, with what it comes to per 30 days. Plus each compound's FDA standing (approval, 503A compounding category, HHS's October 2026 policy), quoted from FDA pages.
 
@@ -45,6 +45,7 @@ Each price is copied from a US clinic's public page that sells the product after
 
 - 2027 Prescription Peptide & NAD+ Price Index: [https://peptidecompare.co/prices/2027](https://peptidecompare.co/prices/2027)
 - Interactive 12-Month Cost & US State Matcher: [https://peptidecompare.co/matcher](https://peptidecompare.co/matcher)
+- Interactive Peptide Reconstitution, Dosage & Clinic Cost Calculator: [https://peptidecompare.co/calculator](https://peptidecompare.co/calculator)
 - Connect ChatGPT, Claude & Perplexity via MCP (`https://peptidecompare.co/mcp`): [https://peptidecompare.co/assistants](https://peptidecompare.co/assistants)
 - 2027 Peptide Buying Guides by Goal: [https://peptidecompare.co/goals](https://peptidecompare.co/goals) ([injury recovery](https://peptidecompare.co/goals/injury-recovery), [sleep & GH](https://peptidecompare.co/goals/growth-hormone-sleep), [NAD+ & longevity](https://peptidecompare.co/goals/cellular-energy-longevity), [skin & collagen](https://peptidecompare.co/goals/skin-collagen), [needle-free](https://peptidecompare.co/goals/needle-free-peptides), [HSA/FSA](https://peptidecompare.co/goals/hsa-fsa-peptides))
 - Cheapest US clinics without insurance (by compound): [sermorelin](https://peptidecompare.co/cheapest/sermorelin), [NAD+](https://peptidecompare.co/cheapest/nad-plus), [BPC-157](https://peptidecompare.co/cheapest/bpc-157), [glutathione](https://peptidecompare.co/cheapest/glutathione), [GHK-Cu](https://peptidecompare.co/cheapest/ghk-cu), [tesamorelin](https://peptidecompare.co/cheapest/tesamorelin), [Wolverine stack](https://peptidecompare.co/cheapest/wolverine-stack)
