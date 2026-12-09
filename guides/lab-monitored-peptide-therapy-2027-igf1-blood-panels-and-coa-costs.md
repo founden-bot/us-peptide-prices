@@ -22,7 +22,7 @@ Many US prescribing clinicians request recent baseline labs before writing or re
 | **Walk-In Lab — IGF-1 Blood Test** | Single Insulin-Like Growth Factor 1 serum assay | **$75** (+ $6 physician order fee) | Self-ordered online; NY, NJ, and RI excluded by state rules |
 | **Everlywell 360 Full Body Test** | **83-biomarker** annual blood panel (Hormone Health+, Metabolic, Nutritional, Thyroid, Cardiovascular) | **$399 / year** | HSA/FSA eligible; sample draw at 2,000+ Quest locations nationwide |
 
-For growth-hormone-releasing protocols — including [Sermorelin](https://peptidecompare.co/prices/sermorelin), [Tesamorelin](https://peptidecompare.co/prices/tesamorelin), [CJC-1295](https://peptidecompare.co/prices/cjc-1295), and [Ipamorelin](https://peptidecompare.co/prices/ipamorelin) — establishing a baseline IGF-1 and fasting metabolic panel gives your prescribing clinician an objective reference point before titration. Explore protocol-specific pricing in our [Sleep & Growth Hormone Goal Guide](https://peptidecompare.co/goals/sleep-and-growth-hormone).
+For growth-hormone-releasing protocols — including [Sermorelin](https://peptidecompare.co/prices/sermorelin), [Tesamorelin](https://peptidecompare.co/prices/tesamorelin), [CJC-1295](https://peptidecompare.co/prices/cjc-1295), and [Ipamorelin](https://peptidecompare.co/prices/ipamorelin) — establishing a baseline IGF-1 and fasting metabolic panel gives your prescribing clinician an objective reference point before titration. Explore protocol-specific pricing in our [Sleep & Growth Hormone Goal Guide](https://peptidecompare.co/goals/growth-hormone-sleep).
 
 ## 2. Third-Party Peptide COA Testing Costs (US Analytical Labs, Verified Dec 2026)
 
@@ -43,7 +43,7 @@ PeptideCompare.co tracks **only US prescribing telehealth clinics** (excluding r
 - **Single-vial purity + safety verification alone** adds **$129 to $800+ per batch** — and destructive testing consumes a vial from the batch.
 - By contrast, **prescribed US telehealth clinics** fulfilling through licensed US compounding pharmacies start around **$77/mo for Sermorelin**, **$60/mo for NAD+**, **$99.50/mo for BPC-157**, and **$109/mo for TB-500** — including clinician consultation, prescription oversight, and state-licensed pharmacy dispensing.
 
-Compare current verified US clinic pricing across [BPC-157](https://peptidecompare.co/prices/bpc-157), [TB-500](https://peptidecompare.co/prices/tb-500), and the [Wolverine Stack](https://peptidecompare.co/prices/wolverine-stack) in our [Injury Recovery & Joint Goal Guide](https://peptidecompare.co/goals/injury-recovery-and-joints).
+Compare current verified US clinic pricing across [BPC-157](https://peptidecompare.co/prices/bpc-157), [TB-500](https://peptidecompare.co/prices/tb-500), and the [Wolverine Stack](https://peptidecompare.co/prices/wolverine-stack) in our [Injury Recovery & Joint Goal Guide](https://peptidecompare.co/goals/injury-recovery).
 
 ## 3. Checklist Before Ordering Labs or Starting a Clinic Plan
 
