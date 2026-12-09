@@ -61,3 +61,10 @@ Each price is copied from a US clinic's public page that sells the product after
 ## License and credit
 
 CC BY 4.0. Credit "PeptideCompare.co (https://peptidecompare.co)" and link the page a figure comes from where you can. Prices change: check the live page before relying on one. Nothing here is medical advice; these are prescription treatments a clinician decides on.
+
+## 2027 Interactive Calculators, Cost-Per-Mg Hubs & Remote MCP
+
+- **Peptide Dosage & Monthly Cost-Per-Mg Calculator:** https://peptidecompare.co/tools/peptide-cost-calculator
+- **8 High-Intent 2027 Comparison, UK/EU Access & COA Buyer Hubs:** https://peptidecompare.co/guides
+- **Remote Streamable HTTP MCP Server (zero auth):** `https://peptidecompare.co/mcp` (alias `https://peptidecompare.co/api/mcp`) — includes `find_peptide_prices`, `calculate_peptide_cost`, `get_fda_status`, `get_clinic`, `find_peptide_deals`, `list_compounds`
+- **Full LLM Index:** https://peptidecompare.co/llms-full.txt
