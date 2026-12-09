@@ -2,7 +2,7 @@
   "title": "2027 US Prescription Peptide & Telehealth Clinic Pricing Benchmark",
   "publisher": "PeptideCompare.co",
   "license": "CC BY 4.0",
-  "snapshot_date": "2026-12-08",
+  "snapshot_date": "2026-12-09",
   "verified_range": {
     "from": "2026-11-14",
     "to": "2026-12-08"
@@ -15,6 +15,7 @@
   "links": {
     "price_index_2027": "https://peptidecompare.co/prices/2027",
     "annual_state_matcher": "https://peptidecompare.co/matcher",
+    "reconstitution_calculator": "https://peptidecompare.co/calculator",
     "goal_guides": "https://peptidecompare.co/goals",
     "ai_assistants_guide": "https://peptidecompare.co/assistants",
     "mcp_endpoint": "https://peptidecompare.co/mcp",
