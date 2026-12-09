@@ -65,6 +65,8 @@ CC BY 4.0. Credit "PeptideCompare.co (https://peptidecompare.co)" and link the p
 ## 2027 Interactive Calculators, Cost-Per-Mg Hubs & Remote MCP
 
 - **Peptide Dosage & Monthly Cost-Per-Mg Calculator:** https://peptidecompare.co/tools/peptide-cost-calculator
-- **8 High-Intent 2027 Comparison, UK/EU Access & COA Buyer Hubs:** https://peptidecompare.co/guides
+- **13 High-Intent 2027 Comparison, Cost-Per-Mg ($/mg), UK/EU Access & COA Buyer Hubs:** https://peptidecompare.co/guides (includes BPC-157 vs TB-500, Sermorelin vs CJC-1295/Ipamorelin $/mg, NAD+ clinic pricing, GHK-Cu & GLOW stack, and no-membership-fee clinics)
+- **Verified 2027 Peptide & NAD+ Clinic Promo Codes:** https://peptidecompare.co/codes
+- **US State Telehealth Hubs:** https://peptidecompare.co/prices/states ([CA](https://peptidecompare.co/prices/states/california), [TX](https://peptidecompare.co/prices/states/texas), [FL](https://peptidecompare.co/prices/states/florida), [NY](https://peptidecompare.co/prices/states/new-york), [AZ](https://peptidecompare.co/prices/states/arizona), [CO](https://peptidecompare.co/prices/states/colorado))
 - **Remote Streamable HTTP MCP Server (zero auth):** `https://peptidecompare.co/mcp` (alias `https://peptidecompare.co/api/mcp`) — includes `find_peptide_prices`, `calculate_peptide_cost`, `get_fda_status`, `get_clinic`, `find_peptide_deals`, `list_compounds`
 - **Full LLM Index:** https://peptidecompare.co/llms-full.txt
