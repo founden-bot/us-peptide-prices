@@ -19,12 +19,12 @@ Every price below is verified directly from US prescribing telehealth clinics (c
 
 | Protocol Goal | Core Compounds Compared | Verified Starting Rate | Typical Monthly Median | Goal Guide |
 | :--- | :--- | :--- | :--- | :--- |
-| **Injury Recovery & Joints** | BPC-157, TB-500, Wolverine Stack | from $99.50/mo | $175–$192/mo | [Recovery & Joints Guide](https://peptidecompare.co/goals/injury-recovery-and-joints) |
-| **Sleep & Growth Hormone** | Sermorelin, CJC-1295, Ipamorelin, Tesamorelin | from $77/mo | $179–$250/mo | [Sleep & GH Guide](https://peptidecompare.co/goals/sleep-and-growth-hormone) |
-| **NAD+ Longevity & Energy** | NAD+, Glutathione, MOTS-c, Epitalon | from $36–$60/mo | $129–$169/mo | [NAD+ Longevity Guide](https://peptidecompare.co/goals/nad-longevity-and-energy) |
-| **Skin, Hair & Collagen** | GHK-Cu, GLOW Stack, KLOW Stack | from $55/mo | ~$157/mo | [Skin & Collagen Guide](https://peptidecompare.co/goals/skin-hair-and-collagen) |
+| **Injury Recovery & Joints** | BPC-157, TB-500, Wolverine Stack | from $99.50/mo | $175–$192/mo | [Recovery & Joints Guide](https://peptidecompare.co/goals/injury-recovery) |
+| **Sleep & Growth Hormone** | Sermorelin, CJC-1295, Ipamorelin, Tesamorelin | from $77/mo | $179–$250/mo | [Sleep & GH Guide](https://peptidecompare.co/goals/growth-hormone-sleep) |
+| **NAD+ Longevity & Energy** | NAD+, Glutathione, MOTS-c, Epitalon | from $36–$60/mo | $129–$169/mo | [NAD+ Longevity Guide](https://peptidecompare.co/goals/cellular-energy-longevity) |
+| **Skin, Hair & Collagen** | GHK-Cu, GLOW Stack, KLOW Stack | from $55/mo | ~$157/mo | [Skin & Collagen Guide](https://peptidecompare.co/goals/skin-collagen) |
 | **Needle-Free Protocols** | Nasal sprays, troches, creams & oral capsules | from $55–$99/mo | $129–$189/mo | [Needle-Free Peptides Guide](https://peptidecompare.co/goals/needle-free-peptides) |
-| **Budget Under $150/mo** | NAD+, Glutathione, Sermorelin, GHK-Cu, BPC-157 | from $36/mo | $99–$139/mo | [Under $150/mo Guide](https://peptidecompare.co/goals/under-150-per-month) |
+| **Budget Under $150/mo** | NAD+, Glutathione, Sermorelin, GHK-Cu, BPC-157 | from $36/mo | $99–$139/mo | [Under $150/mo Guide](https://peptidecompare.co/goals/affordable-under-150) |
 
 ## 2. HSA & FSA Eligibility Across 455 US Telehealth Clinics
 
@@ -34,7 +34,7 @@ Across **455 US clinics** tracked on PeptideCompare.co, **160+ clinics** explici
 - **FSA year-end deadline:** Most employer Health FSAs follow the December 31 use-it-or-lose-it rule (with up to a **$680** carryover cap for plans offering carryover in 2026, or a 2.5-month grace period). Expenses count on the date the clinician review and prescription order are billed.
 - **HSA balances never expire:** Health Savings Account funds roll over indefinitely and can cover eligible prescribed telehealth plans and baseline blood panels (such as an 83-biomarker annual panel) year-round.
 
-Filter clinics stating HSA/FSA acceptance directly in our [HSA/FSA Peptide Goal Guide](https://peptidecompare.co/goals/hsa-fsa-eligible-peptides) or full [Insurance & HSA/FSA Directory](https://peptidecompare.co/prices/insurance-and-hsa).
+Filter clinics stating HSA/FSA acceptance directly in our [HSA/FSA Peptide Goal Guide](https://peptidecompare.co/goals/hsa-fsa-peptides) or full [Insurance & HSA/FSA Directory](https://peptidecompare.co/prices/insurance-and-hsa).
 
 ## 3. Avoiding Hidden Fees & Choosing the Right Billing Term
 
