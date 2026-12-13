@@ -2,14 +2,14 @@
   "title": "2027 US Prescription Peptide & Telehealth Clinic Pricing Benchmark",
   "publisher": "PeptideCompare.co",
   "license": "CC BY 4.0",
-  "snapshot_date": "2026-12-09",
+  "snapshot_date": "2026-12-13",
   "verified_range": {
     "from": "2026-11-14",
-    "to": "2026-12-08"
+    "to": "2026-12-11"
   },
   "totals": {
     "clinics": 455,
-    "verified_prices": 2347,
+    "verified_prices": 2346,
     "compounds_and_stacks": 30
   },
   "links": {
@@ -38,7 +38,7 @@
     {
       "name": "Sermorelin",
       "kind": "compound",
-      "clinics": 372,
+      "clinics": 373,
       "lowest_usd_per_30_days": 69,
       "lowest_at": "T·TIME",
       "typical_usd_per_30_days": 179,
@@ -49,7 +49,7 @@
     {
       "name": "Tesamorelin",
       "kind": "compound",
-      "clinics": 38,
+      "clinics": 37,
       "lowest_usd_per_30_days": 123.21,
       "lowest_at": "Balanced Hormone Health",
       "typical_usd_per_30_days": 229,
@@ -82,7 +82,7 @@
     {
       "name": "BPC-157",
       "kind": "compound",
-      "clinics": 94,
+      "clinics": 93,
       "lowest_usd_per_30_days": 106.61,
       "lowest_at": "CoreAge Rx",
       "typical_usd_per_30_days": 186,
@@ -115,7 +115,7 @@
     {
       "name": "Glutathione",
       "kind": "compound",
-      "clinics": 257,
+      "clinics": 259,
       "lowest_usd_per_30_days": 36.33,
       "lowest_at": "CLYR Health",
       "typical_usd_per_30_days": 129,
@@ -148,10 +148,10 @@
     {
       "name": "TB-500",
       "kind": "compound",
-      "clinics": 62,
+      "clinics": 61,
       "lowest_usd_per_30_days": 109,
       "lowest_at": "Enhanced",
-      "typical_usd_per_30_days": 190,
+      "typical_usd_per_30_days": 192,
       "fda_standing": "Allowed under HHS's Oct 2026 draft policy",
       "price_page": "https://peptidecompare.co/prices/tb-500",
       "fda_page": "https://peptidecompare.co/compounds/tb-500"
@@ -184,7 +184,7 @@
       "clinics": 42,
       "lowest_usd_per_30_days": 90,
       "lowest_at": "Lifeforce",
-      "typical_usd_per_30_days": 173,
+      "typical_usd_per_30_days": 177,
       "fda_standing": "Allowed under HHS's Oct 2026 draft policy",
       "price_page": "https://peptidecompare.co/prices/semax",
       "fda_page": "https://peptidecompare.co/compounds/semax"
@@ -236,7 +236,7 @@
     {
       "name": "KPV",
       "kind": "compound",
-      "clinics": 26,
+      "clinics": 25,
       "lowest_usd_per_30_days": 90,
       "lowest_at": "Padgett Medical Center",
       "typical_usd_per_30_days": 189,
