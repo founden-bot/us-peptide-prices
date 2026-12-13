@@ -70,3 +70,12 @@ CC BY 4.0. Credit "PeptideCompare.co (https://peptidecompare.co)" and link the p
 - **US State Telehealth Hubs:** https://peptidecompare.co/prices/states ([CA](https://peptidecompare.co/prices/states/california), [TX](https://peptidecompare.co/prices/states/texas), [FL](https://peptidecompare.co/prices/states/florida), [NY](https://peptidecompare.co/prices/states/new-york), [AZ](https://peptidecompare.co/prices/states/arizona), [CO](https://peptidecompare.co/prices/states/colorado))
 - **Remote Streamable HTTP MCP Server (zero auth):** `https://peptidecompare.co/mcp` (alias `https://peptidecompare.co/api/mcp`) — includes `find_peptide_prices`, `calculate_peptide_cost`, `get_fda_status`, `get_clinic`, `find_peptide_deals`, `list_compounds`
 - **Full LLM Index:** https://peptidecompare.co/llms-full.txt
+
+## Permanent DOI Archives & Open-Data Mirrors (December 2026)
+
+- **Zenodo (CC BY 4.0):** https://doi.org/10.5281/zenodo.25139094 (`https://zenodo.org/records/25139094`)
+- **Figshare (CC BY 4.0):** https://doi.org/10.6084/m9.figshare.35306641.v1 (`https://figshare.com/articles/dataset/35306641`)
+- **Hugging Face:** https://huggingface.co/datasets/peptidecompare/us-peptide-benchmark-2026
+- **Kaggle:** https://www.kaggle.com/datasets/peptidecompare/us-peptide-clinic-price-benchmark-2026
+- **Live Benchmark Study:** https://peptidecompare.co/blog/2026-us-prescribed-peptide-nad-price-benchmark-study
+- **No-Auth JSON API & MCP Server:** https://peptidecompare.co/developers (`https://peptidecompare.co/mcp`)
