@@ -79,3 +79,15 @@ CC BY 4.0. Credit "PeptideCompare.co (https://peptidecompare.co)" and link the p
 - **Kaggle:** https://www.kaggle.com/datasets/peptidecompare/us-peptide-clinic-price-benchmark-2026
 - **Live Benchmark Study:** https://peptidecompare.co/blog/2026-us-prescribed-peptide-nad-price-benchmark-study
 - **No-Auth JSON API & MCP Server:** https://peptidecompare.co/developers (`https://peptidecompare.co/mcp`)
+## December 2026 / 2027 Additions
+
+- **2027 Longevity & Peptide Baseline Bloodwork Cash-Price Benchmark** (12 tests, 70 verified US lab quotes across Private MD Labs, Walk-In Lab, Labcorp OnDemand, HealthLabs.com, Request A Test, Mito Health, Accesa Labs, and myLAB Box):
+  - Live index: https://peptidecompare.co/lab-tests
+  - CSV / JSON: [`datasets/2027/bloodwork-prices-2027.csv`](datasets/2027/bloodwork-prices-2027.csv) · [`datasets/2027/bloodwork-prices-2027.json`](datasets/2027/bloodwork-prices-2027.json)
+  - Zenodo DOI: `10.5281/zenodo.25198652` (https://zenodo.org/records/25198652)
+  - Hugging Face: https://huggingface.co/datasets/peptidecompare/us-longevity-bloodwork-prices-2027
+- **2027 US Peptide & NAD+ Clinic Refill Cost, Plan Savings & Cancellation Terms** (27 major US clinics, 95 verified product term rows):
+  - Live clinic comparisons & refill guides: https://peptidecompare.co/clinics/compare · https://peptidecompare.co/prices/2027
+  - CSV / JSON: [`datasets/2027/clinic-refill-cancellation-2027.csv`](datasets/2027/clinic-refill-cancellation-2027.csv) · [`datasets/2027/clinic-refill-cancellation-2027.json`](datasets/2027/clinic-refill-cancellation-2027.json)
+  - Zenodo DOI: `10.5281/zenodo.25198719` (https://zenodo.org/records/25198719)
+  - Hugging Face: https://huggingface.co/datasets/peptidecompare/us-peptide-clinic-refill-cancellation-2027
