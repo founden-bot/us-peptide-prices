@@ -1,47 +1,21 @@
----
-license: cc-by-4.0
-task_categories:
-  - tabular-regression
-tags:
-  - healthcare
-  - longevity
-  - blood-tests
-  - peptides
-  - price-transparency
-  - clinical-labs
----
-# 2027 US Longevity & Peptide Baseline Bloodwork Cash-Price Benchmark (snapshot 2026-12-14)
+# 2027 US Prescribed Peptide, NAD+ & Direct-Access Bloodwork Cash-Price Datasets
 
-Self-ordered cash prices for **12 baseline blood tests** checked around prescribed peptide and NAD+ protocols (**74 quotes**), each read from a US direct-access lab service's own page (Mito Health, Private MD Labs, Request A Test, Walk-In Lab, Accesa Labs, HealthLabs.com, Labcorp OnDemand, Everlywell, myLAB Box), with the fee per order each page states.
+Updated **2026-12-17** by [PeptideCompare.co](https://peptidecompare.co) (CC BY 4.0).
 
-- **Live index:** https://peptidecompare.co/lab-tests
-- **Prescribed peptide and NAD+ prices at US online clinics:** https://peptidecompare.co/prices
-- **Public no-auth MCP server (Streamable HTTP):** https://peptidecompare.co/mcp
-- **Methodology:** https://peptidecompare.co/methodology
+## Files
+- [](./bloodwork-prices-2027.csv) — Verified US direct-access cash prices across **12 baseline blood tests** (IGF-1, HbA1c, hs-CRP, Vitamin D, ApoB, TSH, CMP, CBC, Lipid Panel, Fasting Insulin, Homocysteine, Vitamin B12) plus multi-biomarker baseline panels, including:
+  - **All-50-state CLIA at-home kits (including NY, NJ, and RI)** via empowerDX: Vitamin D (), Vitamin B12 + Folate (), Thyroid Test TSH/fT3/fT4/TPO ().
+  - **49-state NJ & RI at-home kits (excluding NY)** via empowerDX (HbA1c , hs-CRP ), Everlywell, and myLAB Box.
+  - **47-state walk-in blood draws (excluding NY, NJ, and RI)** with active reader code  (15% off at Private MD Labs).
+- [](../../compounds.csv) — Per-compound and per-stack 30-day cash pricing across 450+ US prescribing telehealth clinics, with verified active reader discount codes (, , ) and canonical PeptideCompare.co URLs.
 
-## Cash price ranges, fee per order included
-
-Ranges count only totals whose page states every fee. A price whose page says a lab or draw fee is added at checkout without stating it (`fee_added_but_amount_unstated` true, Mito Health) is listed but is not a total.
-
-| Blood test | Lowest total | Median total | Highest total | Labs with a full total |
-| --- | ---: | ---: | ---: | ---: |
-| [IGF-1](https://peptidecompare.co/lab-tests/igf-1) | $35.63 | $81.00 | $139.00 | 7 |
-| [HbA1c](https://peptidecompare.co/lab-tests/hba1c) | $29.00 | $41.00 | $74.00 | 7 + 1 without a stated fee |
-| [hs-CRP](https://peptidecompare.co/lab-tests/hs-crp) | $23.32 | $60.50 | $79.00 | 6 |
-| [Vitamin D](https://peptidecompare.co/lab-tests/vitamin-d) | $59.00 | $73.00 | $99.00 | 5 + 1 without a stated fee |
-| [ApoB](https://peptidecompare.co/lab-tests/apob) | $26.34 | $65.00 | $96.00 | 7 |
-| [TSH](https://peptidecompare.co/lab-tests/tsh) | $39.00 | $43.00 | $139.00 | 5 + 1 without a stated fee |
-| [CMP](https://peptidecompare.co/lab-tests/cmp) | $39.00 | $41.00 | $49.00 | 4 + 1 without a stated fee |
-| [CBC](https://peptidecompare.co/lab-tests/cbc) | $28.00 | $30.00 | $33.00 | 4 + 1 without a stated fee |
-| [Lipid Panel](https://peptidecompare.co/lab-tests/lipid-panel) | $29.00 | $43.00 | $59.00 | 5 + 1 without a stated fee |
-| [Fasting Insulin](https://peptidecompare.co/lab-tests/fasting-insulin) | $18.41 | $43.00 | $89.00 | 6 |
-| [Homocysteine](https://peptidecompare.co/lab-tests/homocysteine) | $64.00 | $68.00 | $79.00 | 5 + 1 without a stated fee |
-| [Vitamin B12](https://peptidecompare.co/lab-tests/vitamin-b12) | $24.79 | $40.00 | $53.00 | 6 |
-
-## Columns worth knowing
-- `price_paid_in_parts`: Private MD Labs states some prices only as "$1 today" and the rest "after results"; the price is their sum, and the $1 is part of it, not a fee.
-- `states_note`: what the record's page says about states it does not serve, or "not stated on this page". Several services leave out New York, New Jersey and Rhode Island; Everlywell's HbA1c page says it ships everywhere except New York.
-
-## Notes
-- Every quote is checked word for word against a saved copy of the lab service's page, read on its `read_on` date.
-- Licensed under CC BY 4.0 by PeptideCompare.co (O-mega Enterprise, Inc.). Prices only, not medical advice.
+## Live Keyless API, CSV & MCP Server
+- **Remote MCP Server (Streamable HTTP, no API key):**  (13 tools including , , , , , )
+- **Public REST API (JSON, no key):**
+  - Peptide prices: 
+  - Direct-access bloodwork (all 50 states incl. NY/NJ/RI): 
+  - OpenAPI 3.1 spec: 
+- **Live CSV Downloads:**
+  - 
+  - 
+- **Interactive Hubs:** [Lab Tests Index](https://peptidecompare.co/lab-tests) · [Peptide Price Index](https://peptidecompare.co/prices) · [HSA/FSA Clinics](https://peptidecompare.co/prices/insurance-and-hsa) · [Verified Codes](https://peptidecompare.co/codes) · [NY State Hub](https://peptidecompare.co/states/new-york)
