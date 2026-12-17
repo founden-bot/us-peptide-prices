@@ -1,31 +1,31 @@
-compound,kind,lowest_usd_per_30_days,lowest_at,typical_usd_per_30_days,clinics,fda_standing,price_page,fda_page
-NAD+,compound,23.14,TomorrowsRx,169,428,"FDA Category 1: under review, compounding tolerated",https://peptidecompare.co/prices/nad-plus,https://peptidecompare.co/compounds/nad-plus
-Sermorelin,compound,69,T·TIME,179,373,Compoundable as an approved drug's ingredient,https://peptidecompare.co/prices/sermorelin,https://peptidecompare.co/compounds/sermorelin
-Tesamorelin,compound,123.21,Balanced Hormone Health,229,37,A biologic: not for compounding,https://peptidecompare.co/prices/tesamorelin,https://peptidecompare.co/compounds/tesamorelin
-Ipamorelin,compound,256.07,Pepti,,3,No route for pharmacies to compound it,https://peptidecompare.co/prices/ipamorelin,https://peptidecompare.co/compounds/ipamorelin
-CJC-1295 / ipamorelin,compound,160.71,Live Vital,269,21,No route for pharmacies to compound it,https://peptidecompare.co/prices/cjc-1295,https://peptidecompare.co/compounds/cjc-1295
-BPC-157,compound,106.61,CoreAge Rx,186,93,Allowed under HHS's Oct 2026 draft policy,https://peptidecompare.co/prices/bpc-157,https://peptidecompare.co/compounds/bpc-157
-GHK-Cu,compound,55,Everlife,157,98,Depends on the route,https://peptidecompare.co/prices/ghk-cu,https://peptidecompare.co/compounds/ghk-cu
-MOTS-c,compound,106.61,CoreAge Rx,199,78,Allowed under HHS's Oct 2026 draft policy,https://peptidecompare.co/prices/mots-c,https://peptidecompare.co/compounds/mots-c
-Glutathione,compound,36.33,CLYR Health,129,259,"FDA Category 1: under review, compounding tolerated",https://peptidecompare.co/prices/glutathione,https://peptidecompare.co/compounds/glutathione
-PT-141,compound,65,Everlife,206,123,Compoundable as an approved drug's ingredient,https://peptidecompare.co/prices/pt-141,https://peptidecompare.co/compounds/pt-141
-AOD-9604,compound,245.36,Pepti,,5,No route for pharmacies to compound it,https://peptidecompare.co/prices/aod-9604,https://peptidecompare.co/compounds/aod-9604
-TB-500,compound,109,Enhanced,192,61,Allowed under HHS's Oct 2026 draft policy,https://peptidecompare.co/prices/tb-500,https://peptidecompare.co/compounds/tb-500
-Thymosin alpha-1,compound,199,Biotech Lifestyle,250,16,No route for pharmacies to compound it,https://peptidecompare.co/prices/thymosin-alpha-1,https://peptidecompare.co/compounds/thymosin-alpha-1
-Kisspeptin-10,compound,155,BRAVO1 Wellness,253,8,FDA Category 2: significant safety risks,https://peptidecompare.co/prices/kisspeptin,https://peptidecompare.co/compounds/kisspeptin
-Semax,compound,90,Lifeforce,177,42,Allowed under HHS's Oct 2026 draft policy,https://peptidecompare.co/prices/semax,https://peptidecompare.co/compounds/semax
-Selank,compound,170.57,Bowery Clinic,196,9,No route for pharmacies to compound it,https://peptidecompare.co/prices/selank,https://peptidecompare.co/compounds/selank
-Epitalon,compound,49.75,Yuvia,199,53,Allowed under HHS's Oct 2026 draft policy,https://peptidecompare.co/prices/epitalon,https://peptidecompare.co/compounds/epitalon
-DSIP,compound,179,Biotech Lifestyle,229,16,No route for pharmacies to compound it,https://peptidecompare.co/prices/dsip,https://peptidecompare.co/compounds/dsip
-LL-37,compound,300,Peps RX,,3,No route for pharmacies to compound it,https://peptidecompare.co/prices/ll-37,https://peptidecompare.co/compounds/ll-37
-KPV,compound,90,Padgett Medical Center,189,25,Allowed under HHS's Oct 2026 draft policy,https://peptidecompare.co/prices/kpv,https://peptidecompare.co/compounds/kpv
-SS-31,compound,164,Try Nova,214,9,Compoundable as an approved drug's ingredient,https://peptidecompare.co/prices/ss-31,https://peptidecompare.co/compounds/ss-31
-IGF-1 LR3,compound,255,Peps RX,288,8,A biologic: not for compounding,https://peptidecompare.co/prices/igf-1-lr3,https://peptidecompare.co/compounds/igf-1-lr3
-ARA-290,compound,234.64,Pepti,420,4,FDA Category 3: nominated without support,https://peptidecompare.co/prices/ara-290,https://peptidecompare.co/compounds/ara-290
-Dihexa,compound,163.57,EllieMD,199,5,No route for pharmacies to compound it,https://peptidecompare.co/prices/dihexa,https://peptidecompare.co/compounds/dihexa
-VIP peptide,compound,159,Joi + Blokes,200,5,"FDA Category 1: under review, compounding tolerated",https://peptidecompare.co/prices/vip,https://peptidecompare.co/compounds/vip
-Wolverine peptide stack,stack,187.5,Live Vital,267,20,A blend: bpc-157 + tb-500,https://peptidecompare.co/prices/wolverine-stack,
-GLOW peptide blend,stack,214.29,Live Vital,258,7,A blend: bpc-157 + tb-500 + ghk-cu,https://peptidecompare.co/prices/glow-blend,
-KLOW peptide blend,stack,214.29,Live Vital,289,9,A blend: bpc-157 + tb-500 + ghk-cu + kpv,https://peptidecompare.co/prices/klow-blend,
-Semax / selank blend,stack,59.5,SeinfeldMD,278,15,A blend: semax + selank,https://peptidecompare.co/prices/semax-selank,
-Tesamorelin / ipamorelin blend,stack,258.2,NuBloom,298,12,A blend: tesamorelin + ipamorelin,https://peptidecompare.co/prices/tesamorelin-ipamorelin,
+compound,lowest_usd_per_30_days,lowest_clinic,lowest_clinic_words,lowest_read_on,middle_usd_per_30_days,clinics_in_middle,prices,clinics,best_linked_clinic,best_linked_usd_per_30_days,active_reader_codes,peptidecompare_url
+NAD+,23.14,TomorrowsRx,from $23.14/mo,2026-11-15,166,354,721,426,Biotech Lifestyle,89.00,"Tides Health: PEPTIDECOMPARE: $60 off your first NAD+ or sermorelin order, typed at checkout (new customers only); PrescribedRX: PEPTIDECOM75: $75 off; Vyora Wellness: PEPTIDECOMPARE: 10% off your subscription each month",https://peptidecompare.co/prices/nad-plus
+Sermorelin,69.00,T·TIME,$207,2026-12-07,179,310,523,373,Embody,99.00,"T·TIME: PEPTIDECOMPARE: 13% off your first purchase, typed at checkout; Vyora Wellness: PEPTIDECOMPARE: 10% off your subscription each month; PrescribedRX: PEPTIDECOM75: $75 off",https://peptidecompare.co/prices/sermorelin
+Tesamorelin,123.21,Balanced Hormone Health,$230,2026-11-15,235,27,56,38,Live Vital,160.18,,https://peptidecompare.co/prices/tesamorelin
+Ipamorelin,256.07,Pepti,$239/mo,2026-11-14,,,5,3,Pepti,256.07,,https://peptidecompare.co/prices/ipamorelin
+CJC-1295 / ipamorelin,160.71,Live Vital,$150/mo,2026-11-14,253,14,34,22,Live Vital,160.71,,https://peptidecompare.co/prices/cjc-1295
+BPC-157,106.61,CoreAge Rx,from $99.50/mo,2026-11-24,182,76,140,97,Biotech Lifestyle,129.00,Vital Step: peptidecompare75: $75 off first order on 6- or 12-month plans; Sipra: HOLIDAY26; bmiMD: GOALS10: 10% more off a new 3-month or 12-month plan,https://peptidecompare.co/prices/bpc-157
+GHK-Cu,55.00,Everlife,from $55/mo,2026-11-15,157,73,131,97,PlexusDx,95.36,Vyora Wellness: PEPTIDECOMPARE: 10% off your subscription each month; Vital Step: peptidecompare75: $75 off first order on 6- or 12-month plans,https://peptidecompare.co/prices/ghk-cu
+MOTS-c,106.61,CoreAge Rx,from $99.50/mo,2026-11-24,199,60,103,83,GoProLean,137.00,Vital Step: peptidecompare75: $75 off first order on 6- or 12-month plans; Sipra: HOLIDAY26; bmiMD: GOALS10: 10% more off a new 3-month or 12-month plan,https://peptidecompare.co/prices/mots-c
+Glutathione,36.33,CLYR Health,$109,2026-11-25,129,202,345,258,GoProLean,57.32,Vyora Wellness: PEPTIDECOMPARE: 10% off your subscription each month; PrescribedRX: PEPTIDECOM75: $75 off; Vital Step: peptidecompare75: $75 off first order on 6- or 12-month plans,https://peptidecompare.co/prices/glutathione
+PT-141,65.00,Everlife,from $65/mo,2026-11-15,201,88,168,124,Sipra,175.00,Sipra: HOLIDAY26,https://peptidecompare.co/prices/pt-141
+AOD-9604,245.36,Pepti,$229/mo,2026-11-14,,,10,5,Pepti,245.36,,https://peptidecompare.co/prices/aod-9604
+TB-500,109.00,Enhanced,from $109/mo,2026-11-15,186,49,82,66,Biotech Lifestyle,139.00,Vital Step: peptidecompare75: $75 off first order on 6- or 12-month plans; Sipra: HOLIDAY26; bmiMD: GOALS10: 10% more off a new 3-month or 12-month plan,https://peptidecompare.co/prices/tb-500
+Thymosin alpha-1,191.79,NuBloom,$179,2026-12-16,255,11,22,17,Biotech Lifestyle,199.00,,https://peptidecompare.co/prices/thymosin-alpha-1
+Kisspeptin-10,155.00,BRAVO1 Wellness,$155/mo,2026-11-15,253,4,10,8,Pepti,245.36,,https://peptidecompare.co/prices/kisspeptin
+Semax,90.00,Lifeforce,$75,2026-11-16,177,34,53,44,Yuvia,119.00,Sipra: HOLIDAY26; bmiMD: GOALS10: 10% more off a new 3-month or 12-month plan,https://peptidecompare.co/prices/semax
+Selank,170.57,Bowery Clinic,$199,2026-11-14,192,6,12,10,Pepti,245.36,,https://peptidecompare.co/prices/selank
+Epitalon,49.75,Yuvia,$49.75/mo,2026-12-05,201,42,67,58,Yuvia,49.75,Sipra: HOLIDAY26; bmiMD: GOALS10: 10% more off a new 3-month or 12-month plan,https://peptidecompare.co/prices/epitalon
+DSIP,179.00,Biotech Lifestyle,from $179/mo,2026-12-16,229,9,19,16,Biotech Lifestyle,179.00,,https://peptidecompare.co/prices/dsip
+LL-37,300.00,Peps RX,$300/mo,2026-11-29,,,4,3,,,,https://peptidecompare.co/prices/ll-37
+KPV,90.00,Padgett Medical Center,$90,2026-11-14,189,22,40,27,Pepti,191.79,bmiMD: GOALS10: 10% more off a new 3-month or 12-month plan,https://peptidecompare.co/prices/kpv
+SS-31,164.00,Try Nova,$164/mo,2026-11-16,214,4,14,8,Pepti,266.79,,https://peptidecompare.co/prices/ss-31
+IGF-1 LR3,255.00,Peps RX,$255/mo,2026-11-29,288,4,9,8,Pepti,277.50,,https://peptidecompare.co/prices/igf-1-lr3
+ARA-290,234.64,Pepti,$219/mo,2026-11-14,420,3,6,4,Pepti,234.64,,https://peptidecompare.co/prices/ara-290
+Dihexa,163.57,EllieMD,$458,2026-11-15,199,3,6,5,Pepti,234.64,,https://peptidecompare.co/prices/dihexa
+VIP peptide,159.00,Joi + Blokes,$159/mo,2026-11-14,200,3,7,5,,,,https://peptidecompare.co/prices/vip
+Wolverine peptide stack,187.50,Live Vital,$175/mo,2026-11-15,267,15,27,22,Live Vital,187.50,,https://peptidecompare.co/prices/wolverine-stack
+GLOW peptide blend,183.06,ZYP Medical,$299,2026-12-16,239,5,9,8,Live Vital,214.29,,https://peptidecompare.co/prices/glow-blend
+KLOW peptide blend,183.06,ZYP Medical,$299,2026-12-16,278,9,13,12,Live Vital,214.29,,https://peptidecompare.co/prices/klow-blend
+Semax / selank blend,59.50,SeinfeldMD,$119,2026-11-16,278,11,15,15,Biotech Lifestyle,199.00,,https://peptidecompare.co/prices/semax-selank
+Tesamorelin / ipamorelin blend,269.00,Regenerative Revival,$269/mo,2026-11-15,298,6,11,11,Pepti,277.50,,https://peptidecompare.co/prices/tesamorelin-ipamorelin
