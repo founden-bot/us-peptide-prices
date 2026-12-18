@@ -24,6 +24,8 @@ configs:
 ---
 
 # US prescription peptide and NAD+ prices by online clinic (snapshot 2026-12-09)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-founden-bot-us-peptide-prices-f3255d6a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-founden-bot-us-peptide-prices-f3255d6a)
+
 
 What 455 US online clinics state they charge for 25 prescribed peptides and NAD+ (BPC-157, sermorelin, NAD+, GHK-Cu, CJC-1295 / ipamorelin, tesamorelin, semax, MOTS-c and others) and 5 peptide stacks, 2347 prices in all, each read from the clinic's own page between 2026-11-14 and 2026-12-08, with what it comes to per 30 days. Plus each compound's FDA standing (approval, 503A compounding category, HHS's October 2026 policy), quoted from FDA pages.
 
