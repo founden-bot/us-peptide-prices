@@ -32,7 +32,7 @@ Updated **December 18, 2026** from **426+ US prescribing telehealth clinics** an
 | **CalaDX (Direct Labs)** | `PEPTIDECOMPARE` | 10% off | 48 states including NY & NJ via BioReference (excludes HI & RI); $0 draw fee |
 | **Private MD Labs** | `PEPTIDECOMPARE` | 15% off | 47 states (excludes NY, NJ, RI) |
 
-Full live verified codes directory: [peptidecompare.co/codes](https://peptidecompare.co/codes?utm_source=github&utm_medium=guide&utm_campaign=jan2027-benchmark)
+Full live New Year 2027 clinic offers & codes: [peptidecompare.co/prices/deals/new-year](https://peptidecompare.co/prices/deals/new-year?utm_source=github&utm_medium=guide&utm_campaign=new-year-2027) · All verified codes: [peptidecompare.co/codes](https://peptidecompare.co/codes?utm_source=github&utm_medium=guide&utm_campaign=jan2027-benchmark)
 
 ## 3. Baseline Bloodwork Cash Prices (Before Starting a 2027 Protocol)
 
