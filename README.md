@@ -29,7 +29,7 @@ Open, daily-verified cash-price dataset of **426+ US prescribing telehealth clin
 - `compounds.csv` — compound-level lowest, median, best featured clinic, and active verified codes across US prescribing telehealth clinics
 - `prices.csv` — full clinic-by-clinic normalized 30-day cash pricing table
 - `fda-status.csv` — FDA approval and 503A compounding category record with source URLs
-- `datasets/2027/bloodwork-prices-2027.csv` — 12 self-ordered US baseline blood tests (including CalaDX 48-state Labcorp/BioReference and empowerDX all-50-state at-home kits)
+- `datasets/2027/bloodwork-prices-2027.csv` — 12 self-ordered US baseline blood tests (including CalaDX 48-state Labcorp/BioReference and Everlywell and myLAB Box at-home kits in 49 states, excluding NY)
 - `2027-january-buyer-guide.md` — structured January 2027 buyer comparison and active verified clinic/lab reader codes
 
 ## Live Public REST API & Remote MCP Server (No Auth Required)
