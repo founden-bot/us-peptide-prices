@@ -13,6 +13,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import statistics
 from collections import defaultdict
 
@@ -61,7 +62,7 @@ def day(iso):
 
 
 # Names that are ordinary words: lower case inside a sentence. The rest (BPC-157, NAD+, GHK-Cu) keep their capitals.
-PLAIN = {"Sermorelin", "Tesamorelin", "Ipamorelin", "Glutathione", "Semax", "Selank", "Epitalon", "Dihexa"}
+PLAIN = {"Sermorelin", "Tesamorelin", "Ipamorelin", "Glutathione", "Semax", "Selank", "Epitalon", "Dihexa", "Thymosin alpha-1", "Kisspeptin-10"}
 
 
 def said(name):
@@ -168,7 +169,7 @@ def shell(title, description, url, body, data=None):
 <footer class="small soft">
 <p>Compiled by <a href="{SITE}">PeptideCompare.co</a>, a price comparison for prescribed peptides and NAD+. It earns a referral fee from some of the clinics it lists; the lowest and middle prices here count every clinic the same way.</p>
 <p>These are prescription treatments: a licensed clinician decides whether one is right for you. Compounded medicines are not FDA-approved. Nothing here is medical advice.</p>
-<p>Data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="{REPO}">Files and history on GitHub</a>. {esc(day(newest))}.</p>
+<p>Data under <a href="{REPO}/blob/main/LICENSE">CC BY 4.0</a>. <a href="{REPO}">Files and history on GitHub</a>. {esc(day(newest))}.</p>
 </footer>
 {ld}</body>
 </html>
@@ -236,6 +237,7 @@ for c in sorted(treatments, key=lambda c: -int(c["clinics"]))[:10]:
 HEAD = ["Treatment", "Lowest", "Middle clinic", "Clinics"]
 index_body = f"""<h1>What US online clinics charge for prescribed peptides and NAD+</h1>
 <p>{len(prices):,} current prices at {clinic_count} US online clinics, each read on the clinic's own page between {day(oldest)} and {day(newest)} and brought to 30 days so they compare. Sermorelin, BPC-157, NAD+, GHK-Cu and {len(treatments) - 4} more, with where each one stands at the FDA.</p>
+<p><a href="{PAGE}fda.html">Which of them a US pharmacy may compound</a></p>
 <p class="soft">Rebuilt every Monday from the open data files. The prices of the day are on <a href="{SITE}/prices/2027">PeptideCompare.co's price index</a>.</p>
 
 <h2>Price per 30 days, by treatment</h2>
@@ -306,6 +308,81 @@ clinics_body = f"""<h1>{clinic_count} US online clinics that prescribe peptides 
 <nav class="jump">{"".join(f'<a href="#{k}">{k}</a>' for k in keys)}</nav>
 {"".join(f'<h2 id="{k}">{k}</h2>{chr(10).join(letters[k])}' for k in keys)}"""
 
+# Where each treatment stands with the FDA, grouped by the standing the file gives it. The group's explanation says what that
+# standing means; what is true of one treatment (dates, votes, limits) comes from its own row.
+GROUPS = [
+    ("Compoundable as an approved drug's ingredient", "A pharmacy may compound it because it is the active ingredient of a drug the FDA approved, still sold or not."),
+    ("Allowed under HHS's Oct 2026 draft policy", "Not on the FDA's list of allowed ingredients. HHS, the department the FDA belongs to, says it does not intend to act against pharmacies that compound it within the limits of its policy."),
+    ("FDA Category 1: under review, compounding tolerated", "The FDA is still evaluating it and says it does not intend to act against pharmacies that compound it meanwhile, if its conditions are met."),
+    ("Depends on the route", "The answer differs between an injection and a cream, spray or capsule."),
+    ("No route for pharmacies to compound it", "It is on no FDA list, no approved drug contains it, and no policy covers it."),
+    ("FDA Category 2: significant safety risks", "The FDA says it raises significant safety risks and that it would consider acting against a pharmacy that compounds it."),
+    ("FDA Category 3: nominated without support", "It was put forward with too little information for the FDA to evaluate it."),
+    ("A biologic: not for compounding", "The FDA treats it as a biological product, and those may not be compounded under this law."),
+]
+known = [g for g, _ in GROUPS]
+fda_rows = list(fda.values())
+groups = GROUPS + [(s, "") for s in dict.fromkeys(r["standing"] for r in fda_rows) if s and s not in known]
+price_of = {c["compound"]: c for c in treatments}
+
+
+def fda_entry(r):
+    name = r["compound"]
+    summary = r["compounding_503a_summary"].replace("limited to the form and routes below and ten conditions", "only in the forms and routes that policy names, under ten conditions")
+    lines = [f"<p>{esc(summary)}</p>"]
+    words = re.sub(r"\s+", " ", r["fda_words"].replace("**", "")).strip()
+    if words:
+        lines.append(f'<p class="small soft">The FDA\'s words: "{esc(words)}" ({esc(re.sub(r"^https?://(www[.])?", "", r["fda_source"]))}, read {day(r["fda_read_on"])})</p>')
+    facts = []
+    if r["fda_approved_products"]:
+        facts.append(f'FDA-approved product: {esc(re.split(r";(?![^(]*[)])", r["fda_approved_products"])[0].strip())}.')
+    if r["wada"]:
+        facts.append(f'In tested sport: {esc(r["wada"][0].lower() + r["wada"][1:] if r["wada"].startswith("Prohibited") else r["wada"])}.')
+    if facts:
+        lines.append(f'<p class="small soft">{" ".join(facts)}</p>')
+    c = price_of.get(name)
+    more = f'<a href="{esc(r["page"])}">The full record of {esc(said(name))}</a>, checked {day(r["checked_on"])}.'
+    if c:
+        low = f', from {money(c["lowest_usd_per_30_days"])} per 30 days' if c["lowest_usd_per_30_days"] else ""
+        n = int(c["clinics"])
+        more += f' <a href="{esc(c["price_page"])}">{n} US online clinic{"s sell" if n != 1 else " sells"} it on prescription</a>{low}.'
+    lines.append(f'<p class="small">{more}</p>')
+    return f'<h3>{esc(name)}</h3>\n' + "\n".join(lines)
+
+
+def listed(names):
+    names = [esc(said(n)) for n in names]
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+overview, sections = [], []
+for i, (standing, meaning) in enumerate(groups):
+    found = [r for r in fda_rows if r["standing"] == standing]
+    if not found:
+        continue
+    overview.append(f'<li><a href="#g{i}">{esc(standing)}</a>: {listed([r["compound"] for r in found])}</li>')
+    sections.append(f'<h2 id="g{i}">{esc(standing)}</h2>\n' + (f"<p>{esc(meaning)}</p>\n" if meaning else "") + "\n".join(fda_entry(r) for r in found))
+
+# The newest proposed rule the rows name, with every treatment it covers.
+proposed = defaultdict(list)
+for r in fda_rows:
+    m = re.search(r"FDA proposed on (\w{3}) (\d{1,2}), (\d{4}) not to list", r["compounding_503a_summary"])
+    if m:
+        proposed[dt.datetime.strptime(" ".join(m.groups()), "%b %d %Y").date().isoformat()].append(r["compound"])
+newest_rule = ""
+if proposed:
+    on = max(proposed)
+    newest_rule = (f"<p><b>Latest:</b> on {day(on)} the FDA proposed to leave {listed(proposed[on])} off the list of ingredients pharmacies may compound. "
+                   "It is a proposal, not a final rule.</p>")
+fda_checked = max(r["checked_on"] for r in fda_rows)
+fda_body = f"""<h1>Which peptides may a US pharmacy compound? The FDA standing of {len(fda_rows)}, one by one</h1>
+<p>Most peptides that online clinics prescribe are made to order by a compounding pharmacy, under section 503A of the federal drug law. That law lets a pharmacy use an ingredient only if it has an official quality standard (a monograph), is part of an FDA-approved drug, or is on a list the FDA keeps, the "503A bulks list". Ingredients put forward for that list wait in one of three categories while the FDA decides. This page says which of those holds for each peptide, and for NAD+ and glutathione, in the FDA's own words. Last checked {day(fda_checked)}.</p>
+{newest_rule}
+<ul>{"".join(overview)}</ul>
+<p>A compounded medicine is not FDA-approved, whatever the standing of its ingredient. A vial sold "for research use only" is not a medicine for people at all.</p>
+<p><a href="{PAGE}">What clinics charge for each one</a></p>
+{chr(10).join(sections)}"""
+
 out = os.path.join(ROOT, "docs")
 os.makedirs(out, exist_ok=True)
 written = {
@@ -315,8 +392,11 @@ written = {
     "clinics.html": shell(f"{clinic_count} US online peptide clinics and their prices, A to Z",
                           f"Every US online clinic in the peptide and NAD+ price data, with what it sells and its lowest price per 30 days, read on its own page.",
                           PAGE + "clinics.html", clinics_body),
+    "fda.html": shell(f"FDA status of {len(fda_rows)} peptides: which may a US pharmacy compound?",
+                      "BPC-157, sermorelin, CJC-1295, ipamorelin, TB-500, NAD+ and more: whether a US pharmacy may compound each one, with the FDA's own words and the date they were read.",
+                      PAGE + "fda.html", fda_body),
     "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                   + "".join(f"<url><loc>{u}</loc><lastmod>{newest}</lastmod></url>\n" for u in (PAGE, PAGE + "clinics.html")) + "</urlset>\n",
+                   + "".join(f"<url><loc>{u}</loc><lastmod>{newest}</lastmod></url>\n" for u in (PAGE, PAGE + "fda.html", PAGE + "clinics.html")) + "</urlset>\n",
     ".nojekyll": "",
 }
 for name, body in written.items():
