@@ -1,0 +1,325 @@
+#!/usr/bin/env python3
+"""Builds the web page of this dataset (docs/, served by GitHub Pages) from data/*.csv. Standard library only.
+
+Runs after each weekly data refresh (.github/workflows/refresh-data.yml), so every figure on the page is a figure in the files:
+nothing here is typed. The rules are the ones the price pages of PeptideCompare.co use: each clinic counts once, at its lowest
+price per 30 days open to anyone, and "middle" is the median of those. A price whose supply the clinic does not state has no
+30-day figure and is left out of the lowest and the middle, but its clinic still counts as one that sells the treatment.
+
+  python3 scripts/build_page.py
+"""
+import csv
+import datetime as dt
+import html
+import json
+import os
+import statistics
+from collections import defaultdict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://peptidecompare.co"
+PAGE = "https://founden-bot.github.io/us-peptide-prices/"
+RAW = "https://raw.githubusercontent.com/founden-bot/us-peptide-prices/main/data/"
+REPO = "https://github.com/founden-bot/us-peptide-prices"
+DOI = "10.5281/zenodo.24281286"
+
+# The site's pages for one form of a treatment: (treatment, form) -> path. Only pages that exist.
+FORM_PAGES = {
+    "NAD+": {"injection": "injections", "nasal spray": "nasal-spray", "cream": "cream", "tablets": "tablets", "patch": "patches", "troches": "troches"},
+    "Sermorelin": {"injection": "injections", "tablets": "tablets", "troches": "troches", "nasal spray": "nasal-spray"},
+    "BPC-157": {"injection": "injections", "capsules": "capsules"},
+    "GHK-Cu": {"injection": "injections", "cream": "cream"},
+    "Glutathione": {"injection": "injections", "nasal spray": "nasal-spray", "troches": "troches"},
+    "PT-141": {"injection": "injections", "nasal spray": "nasal-spray", "troches": "troches"},
+    "KPV": {"injection": "injections", "capsules": "capsules", "cream": "cream"},
+}
+FORM_WORDS = {"injection": "injections", "nasal spray": "nasal spray", "cream": "cream", "tablets": "tablets", "capsules": "capsules", "troches": "troches", "patch": "patches"}
+FORM_ORDER = list(FORM_WORDS)
+STATES = """Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa
+Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada New-Hampshire
+New-Jersey New-Mexico New-York North-Carolina North-Dakota Ohio Oklahoma Oregon Pennsylvania Rhode-Island South-Carolina South-Dakota
+Tennessee Texas Utah Vermont Virginia Washington West-Virginia Wisconsin Wyoming""".split()
+
+
+def rows(name):
+    with open(os.path.join(ROOT, "data", name), encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def money(v):
+    v = float(v)
+    return f"${v:,.0f}" if v == int(v) else f"${v:,.2f}"
+
+
+def day(iso):
+    d = dt.date.fromisoformat(iso)
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+# Names that are ordinary words: lower case inside a sentence. The rest (BPC-157, NAD+, GHK-Cu) keep their capitals.
+PLAIN = {"Sermorelin", "Tesamorelin", "Ipamorelin", "Glutathione", "Semax", "Selank", "Epitalon", "Dihexa"}
+
+
+def said(name):
+    return name.lower() if name in PLAIN else name
+
+
+def standing_words(s):
+    """'FDA Category 1: under review, compounding tolerated' as part of a sentence that has already said FDA."""
+    s = s.replace("FDA Category", "Category").replace(": ", ", ")
+    return s if s.startswith("Category") else s[0].lower() + s[1:]
+
+
+def middle(values):
+    """The median, rounded as the site rounds it; none under three clinics, where a middle says nothing."""
+    return round(statistics.median(values)) if len(values) >= 3 else None
+
+
+prices = rows("prices.csv")
+compounds = rows("compounds.csv")
+fda = {r["page"]: r for r in rows("fda-status.csv")}
+order = {c["compound"]: i for i, c in enumerate(compounds)}
+page_of = {c["compound"]: c["price_page"] for c in compounds}
+newest = max(r["read_on"] for r in prices)
+oldest = min(r["read_on"] for r in prices)
+clinic_count = len({r["clinic"] for r in prices})
+treatments = [c for c in compounds if c["kind"] == "compound"]
+blends = [c for c in compounds if c["kind"] == "stack"]
+
+
+def lowest_by_clinic(found):
+    out = {}
+    for r in found:
+        if r["usd_per_30_days"] and r["members_only"] == "false":
+            v = float(r["usd_per_30_days"])
+            if r["clinic"] not in out or v < out[r["clinic"]]:
+                out[r["clinic"]] = v
+    return out
+
+
+by_compound = defaultdict(list)
+for r in prices:
+    by_compound[r["compound"]].append(r)
+
+CSS = """
+:root{--ink:#141416;--soft:#52525B;--line:#E4E4E7;--fill:#F4F4F5}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding-top:24px;padding-bottom:8px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:24px 0 12px}
+h2{font-size:22px;line-height:1.3;letter-spacing:-.01em;margin:44px 0 8px}
+h3{font-size:17px;line-height:1.4;margin:24px 0 4px}
+p{margin:0 0 12px}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-color:#A1A1AA}
+a:hover{text-decoration-color:var(--ink)}
+.soft{color:var(--soft)}
+.small{font-size:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:500;color:var(--soft);font-size:13px;text-align:right;padding:10px 8px;background:var(--fill);vertical-align:bottom}
+td{padding:10px 8px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:14px}
+th:last-child,td:last-child{padding-right:14px}
+td:first-child a{font-weight:600}
+td .soft{display:block;font-size:13px;line-height:1.4}
+td a.note{font-weight:400;color:var(--soft);text-decoration:none}
+td a.note:hover{text-decoration:underline}
+ul.links{list-style:none;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:6px 16px}
+.jump{display:flex;flex-wrap:wrap;gap:4px 12px;margin:16px 0}
+.clinic{padding:12px 0;border-top:1px solid var(--line)}
+.clinic a{font-weight:600}
+footer{margin-top:48px;padding-top:20px;padding-bottom:48px;border-top:1px solid var(--line)}
+@media(max-width:420px){h1{font-size:26px}table{font-size:14px}th,td{padding-left:6px;padding-right:6px}}
+"""
+MARK = ('<svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#EBEBEC"/><g fill="#141416" stroke="#141416" '
+        'stroke-width="3" stroke-linejoin="round"><polygon points="29.75,18.50 29.75,54.50 14.16,45.50 14.16,27.50"/><polygon points="34.25,9.50 49.84,18.50 49.84,36.50 34.25,45.50"/></g></svg>')
+ICON = "data:image/svg+xml," + ("%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EBEBEC'/%3E%3Cg fill='%23141416'%3E"
+        "%3Cpolygon points='29.75,18.5 29.75,54.5 14.16,45.5 14.16,27.5'/%3E%3Cpolygon points='34.25,9.5 49.84,18.5 49.84,36.5 34.25,45.5'/%3E%3C/g%3E%3C/svg%3E")
+
+
+def shell(title, description, url, body, data=None):
+    ld = f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n' if data else ""
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="{ICON}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="website">
+<style>{CSS}</style>
+</head>
+<body>
+<header><a class="brand" href="{SITE}">{MARK}PeptideCompare.co</a></header>
+<main>
+{body}
+</main>
+<footer class="small soft">
+<p>Compiled by <a href="{SITE}">PeptideCompare.co</a>, a price comparison for prescribed peptides and NAD+. It earns a referral fee from some of the clinics it lists; the lowest and middle prices here count every clinic the same way.</p>
+<p>These are prescription treatments: a licensed clinician decides whether one is right for you. Compounded medicines are not FDA-approved. Nothing here is medical advice.</p>
+<p>Data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="{REPO}">Files and history on GitHub</a>. {esc(day(newest))}.</p>
+</footer>
+{ld}</body>
+</html>
+"""
+
+
+def price_table(head, body_rows):
+    return ('<div class="card"><table><thead><tr>' + "".join(f"<th>{h}</th>" for h in head) + "</tr></thead><tbody>\n"
+            + "\n".join(body_rows) + "\n</tbody></table></div>")
+
+
+def compound_row(c):
+    note = c["fda_standing"]
+    if c["kind"] == "stack":
+        # "A blend: bpc-157 + tb-500" carries the site's own keys: say the treatments by name.
+        note = "Blend of " + " + ".join(NAMES.get(k.strip(), k.strip()) for k in note.split(":", 1)[-1].split("+") if k.strip())
+    note_html = f'<a class="soft note" href="{esc(c["fda_page"])}">{esc(note)}</a>' if c["fda_page"] else f'<span class="soft">{esc(note)}</span>'
+    low = money(c["lowest_usd_per_30_days"]) if c["lowest_usd_per_30_days"] else "not stated"
+    mid = money(c["typical_usd_per_30_days"]) if c["typical_usd_per_30_days"] else "too few"
+    return f'<tr><td><a href="{esc(c["price_page"])}">{esc(c["compound"])}</a>{note_html}</td><td>{low}</td><td>{mid}</td><td>{esc(c["clinics"])}</td></tr>'
+
+
+NAMES = {c["price_page"].rsplit("/", 1)[-1]: c["compound"] for c in treatments}
+
+# One row per treatment and form that at least three clinics price per 30 days.
+form_rows = []
+form_low = {}
+for c in treatments:
+    name = c["compound"]
+    for form in FORM_ORDER:
+        found = [r for r in by_compound[name] if r["form"] == form]
+        low = lowest_by_clinic(found)
+        if len(low) < 3:
+            continue
+        form_low[(name, form)] = (min(low.values()), middle(list(low.values())), len({r["clinic"] for r in found}))
+    forms = [f for f in FORM_ORDER if (name, f) in form_low]
+    if len(forms) < 2:
+        continue
+    for form in forms:
+        lo, mid, n = form_low[(name, form)]
+        label = f"{name} {FORM_WORDS[form]}"
+        slug = FORM_PAGES.get(name, {}).get(form)
+        cell = f'<a href="{esc(page_of[name])}/{slug}">{esc(label)}</a>' if slug else esc(label)
+        form_rows.append(f"<tr><td>{cell}</td><td>{money(lo)}</td><td>{money(mid)}</td><td>{n}</td></tr>")
+
+# The questions people ask, answered from the same rows.
+questions = []
+for c in sorted(treatments, key=lambda c: -int(c["clinics"]))[:10]:
+    name, slug = c["compound"], c["price_page"].rsplit("/", 1)[-1]
+    if not c["typical_usd_per_30_days"]:
+        continue
+    low = float(c["lowest_usd_per_30_days"])
+    at = next(r for r in by_compound[name] if r["clinic"] == c["lowest_at"] and r["usd_per_30_days"] and float(r["usd_per_30_days"]) == low)
+    text = (f'{int(c["clinics"])} US online clinics sell {esc(said(name))} on prescription. The lowest price comes to {money(low)} per 30 days: '
+            f'{esc(at["product"])} at <a href="{esc(at["clinic_page"])}">{esc(c["lowest_at"])}</a>. The middle clinic charges {money(c["typical_usd_per_30_days"])}.')
+    inj = form_low.get((name, "injection"))
+    if inj and at["form"] != "injection":
+        text += f" Injections start at {money(inj[0])}, and the middle clinic charges {money(inj[1])} for them."
+    record = fda.get(c["fda_page"])
+    if record and record["standing"]:
+        text += f' At the FDA, checked {day(record["checked_on"])}: {esc(standing_words(record["standing"]))}.'
+    questions.append(f'<h3>What does {esc(said(name))} cost online per month?</h3>\n<p>{text} More: <a href="{SITE}/cheapest/{slug}">the cheapest clinics for {esc(said(name))}</a>, '
+                     f'<a href="{SITE}/cost/{slug}">what 3, 6 and 12 months cost</a>.</p>')
+
+HEAD = ["Treatment", "Lowest", "Middle clinic", "Clinics"]
+index_body = f"""<h1>What US online clinics charge for prescribed peptides and NAD+</h1>
+<p>{len(prices):,} current prices at {clinic_count} US online clinics, each read on the clinic's own page between {day(oldest)} and {day(newest)} and brought to 30 days so they compare. Sermorelin, BPC-157, NAD+, GHK-Cu and {len(treatments) - 4} more, with where each one stands at the FDA.</p>
+<p class="soft">Rebuilt every Monday from the open data files. The prices of the day are on <a href="{SITE}/prices/2027">PeptideCompare.co's price index</a>.</p>
+
+<h2>Price per 30 days, by treatment</h2>
+{price_table(HEAD, [compound_row(c) for c in treatments])}
+<p class="small soft">Middle clinic: half of the clinics charge less, half charge more. Each clinic counts once, at its lowest price open to anyone. Members-only rates and first-month offers are left out.</p>
+
+<h2>Peptide blends</h2>
+{price_table(HEAD, [compound_row(c) for c in blends])}
+
+<h2>Injection, nasal spray, cream or tablet</h2>
+<p>The same treatment costs different amounts in different forms.</p>
+{price_table(HEAD, form_rows)}
+
+<h2>Questions people ask</h2>
+{chr(10).join(questions)}
+<h3>Which clinics ship to my state?</h3>
+<p>By state, the clinics whose own pages say they serve it:</p>
+<ul class="links small">{"".join(f'<li><a href="{SITE}/prices/states/{s.lower()}">{s.replace("-", " ")}</a></li>' for s in STATES)}</ul>
+<h3>Which clinics are in the data?</h3>
+<p><a href="{PAGE}clinics.html">All {clinic_count} clinics, A to Z</a>, with what each one sells and its lowest price for it.</p>
+
+<h2>How the prices were read</h2>
+<p>Each price is copied from the public page of a US clinic that sells the treatment after a clinician's review, filled by a licensed pharmacy. Sites that sell peptides "for research use only" are left out, and so are GLP-1 weight-loss drugs and hormones. A month is 30 days of supply. When a clinic bills monthly without saying how long the supply lasts, it counts as four weeks. <a href="{SITE}/methodology">The method in full</a>.</p>
+
+<h2>Take the data</h2>
+<ul>
+<li><a href="{RAW}prices.csv">prices.csv</a>: every price in the clinic's own words, with its form, plan length, fees and the day it was read</li>
+<li><a href="{RAW}compounds.csv">compounds.csv</a>: lowest, middle and number of clinics per treatment</li>
+<li><a href="{RAW}fda-status.csv">fda-status.csv</a>: each treatment's FDA standing, quoted, with the FDA page</li>
+<li><a href="{RAW}research.csv">research.csv</a>: counts of studies, recalls and FDA warning letters per treatment</li>
+<li>Live answers for software and AI assistants: <a href="{SITE}/developers">the free API and MCP server</a></li>
+</ul>
+<p>Free to reuse with credit to PeptideCompare.co. To cite a fixed version: DOI <a href="https://doi.org/{DOI}">{DOI}</a>.</p>"""
+
+dataset = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "US online clinic prices for prescribed peptides and NAD+",
+    "description": f"{len(prices):,} current prices of {len(treatments)} prescribed peptides and NAD+ and {len(blends)} blends at {clinic_count} US online clinics, each read on the clinic's own page and brought to 30 days, with each treatment's FDA standing.",
+    "url": PAGE,
+    "identifier": f"https://doi.org/{DOI}",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": True,
+    "dateModified": newest,
+    "temporalCoverage": f"{oldest}/{newest}",
+    "spatialCoverage": "United States",
+    "creator": {"@type": "Organization", "name": "PeptideCompare.co", "url": SITE},
+    "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": RAW + f} for f in ("prices.csv", "compounds.csv", "fda-status.csv", "research.csv")],
+}
+
+# A to Z of the clinics.
+clinics = defaultdict(list)
+for r in prices:
+    clinics[(r["clinic"], r["clinic_page"])].append(r)
+letters = defaultdict(list)
+for (name, url), found in sorted(clinics.items(), key=lambda kv: kv[0][0].lower()):
+    items = []
+    for compound in sorted({r["compound"] for r in found}, key=lambda c: order[c]):
+        low = lowest_by_clinic([r for r in found if r["compound"] == compound])
+        items.append(f"{esc(compound)} {money(min(low.values()))}" if low else esc(compound))
+    first = name[0].upper()
+    letters[first if first.isalpha() else "0-9"].append(
+        f'<div class="clinic"><a href="{esc(url)}">{esc(name)}</a><div class="small soft">{" · ".join(items)}</div></div>')
+keys = sorted(letters)
+clinics_body = f"""<h1>{clinic_count} US online clinics that prescribe peptides or NAD+, with prices</h1>
+<p>What each clinic sells and its lowest price for it per 30 days, read on its own page between {day(oldest)} and {day(newest)}. A treatment without a figure is one whose page does not say how long the supply lasts. Each name opens the clinic's record on PeptideCompare.co: every price in its words, its fees, the states it serves and what is on file about it.</p>
+<p><a href="{PAGE}">Back to prices by treatment</a></p>
+<nav class="jump">{"".join(f'<a href="#{k}">{k}</a>' for k in keys)}</nav>
+{"".join(f'<h2 id="{k}">{k}</h2>{chr(10).join(letters[k])}' for k in keys)}"""
+
+out = os.path.join(ROOT, "docs")
+os.makedirs(out, exist_ok=True)
+written = {
+    "index.html": shell(f"US peptide and NAD+ prices at {clinic_count} online clinics: open data",
+                        f"What {clinic_count} US online clinics charge per 30 days for sermorelin, BPC-157, NAD+, GHK-Cu and more: lowest price, middle price and FDA standing. Free data files.",
+                        PAGE, index_body, dataset),
+    "clinics.html": shell(f"{clinic_count} US online peptide clinics and their prices, A to Z",
+                          f"Every US online clinic in the peptide and NAD+ price data, with what it sells and its lowest price per 30 days, read on its own page.",
+                          PAGE + "clinics.html", clinics_body),
+    "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                   + "".join(f"<url><loc>{u}</loc><lastmod>{newest}</lastmod></url>\n" for u in (PAGE, PAGE + "clinics.html")) + "</urlset>\n",
+    ".nojekyll": "",
+}
+for name, body in written.items():
+    with open(os.path.join(out, name), "w", encoding="utf-8") as f:
+        f.write(body)
+print(f"{len(prices)} prices, {clinic_count} clinics, {len(form_rows)} form rows, {len(questions)} questions; read {oldest} to {newest}")

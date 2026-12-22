@@ -1,5 +1,6 @@
 # Weekly refresh of data/*.csv from PeptideCompare.co's open-data snapshot, which the site rebuilds every Monday at 14:17 UTC
-# and publishes to its Hugging Face dataset (peptidecompare/us-peptide-nad-prices). Commits only when a file changed.
+# and publishes to its Hugging Face dataset (peptidecompare/us-peptide-nad-prices), then of the web page built from those files
+# (docs/, scripts/build_page.py). Commits only when a file changed.
 name: Refresh data
 on:
   schedule:
@@ -7,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -24,11 +26,37 @@ jobs:
               rm -f "data/$f.csv.new"
             fi
           done
-      - name: Commit if changed
+          # Never step back: a snapshot older than the files here (a session can put a newer one in between two Mondays) is dropped.
+          python3 - <<'PY'
+          import csv, io, subprocess
+          newest = lambda text: max((r["read_on"] for r in csv.DictReader(io.StringIO(text))), default="")
+          here = subprocess.run(["git", "show", "HEAD:data/prices.csv"], capture_output=True, text=True, check=True).stdout
+          got = open("data/prices.csv", encoding="utf-8").read()
+          if newest(got) < newest(here):
+              print("The snapshot is older than the files here; kept ours.")
+              subprocess.run(["git", "checkout", "--", "data"], check=True)
+          PY
+      - name: Build the web page
         run: |
+          set -euo pipefail
+          python3 scripts/build_page.py
+          # The two files at the top of the repository are the same tables: one refresh, so nobody downloads an older copy.
+          cp data/prices.csv prices.csv
+          cp data/fda-status.csv fda-status.csv
+      - name: Commit if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
           git config user.name "PeptideCompare.co data"
           git config user.email "hello@peptidecompare.co"
-          git add data
+          git add data docs prices.csv fda-status.csv
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Weekly data refresh $(date -u +%F)"
           git push
+          # A push made with the workflow's own token does not rebuild the page by itself, so ask for the build.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          sleep 60
+          # Tell the search engines that take it (Bing, Yandex and others) that both pages changed.
+          curl -sS -o /dev/null -w 'IndexNow %{http_code}\n' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
+            -d '{"host":"founden-bot.github.io","key":"c38bb9dc016420b5e19626b9f132b8b7","keyLocation":"https://founden-bot.github.io/us-peptide-prices/c38bb9dc016420b5e19626b9f132b8b7.txt","urlList":["https://founden-bot.github.io/us-peptide-prices/","https://founden-bot.github.io/us-peptide-prices/clinics.html"]}' || true
