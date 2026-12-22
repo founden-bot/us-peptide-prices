@@ -38,7 +38,7 @@ Full live New Year 2027 clinic offers & codes: [peptidecompare.co/prices/deals/n
 
 - **IGF-1**: from **$37** at Labcorp / **$42** via BioReference in NY & NJ at CalaDX (`$0` draw fee, code `PEPTIDECOMPARE` for 10% off) — [Compare IGF-1 lab prices](https://peptidecompare.co/lab-tests/igf-1?utm_source=github&utm_medium=guide&utm_campaign=jan2027-benchmark)
 - **HbA1c**: from **$19** at CalaDX — [Compare HbA1c prices](https://peptidecompare.co/lab-tests/hba1c?utm_source=github&utm_medium=guide&utm_campaign=jan2027-benchmark)
-- **All-50-State At-Home Kits (incl. NY, NJ, RI)**: empowerDX Vitamin D (**$69**), Vitamin B12 (**$89**), Thyroid TSH (**$129**) — [All 12 baseline blood tests](https://peptidecompare.co/lab-tests?utm_source=github&utm_medium=guide&utm_campaign=jan2027-benchmark)
+- **At-Home Kits (49 states, excl. NY)**: Everlywell HbA1c (**$49**), myLAB Box HbA1c (**$74**) — [All 12 baseline blood tests](https://peptidecompare.co/lab-tests?utm_source=github&utm_medium=guide&utm_campaign=jan2027-benchmark)
 
 ## 4. Dec 31 FSA/HSA Checklist & Open Embeds for Writers
 
