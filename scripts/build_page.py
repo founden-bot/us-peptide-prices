@@ -253,6 +253,7 @@ REF_HUBS = [
     (f"{SITE}/compounds/fda-warning-letters", "FDA warning letters to peptide sellers"),
     (f"{SITE}/compounds/peptide-companies-shut-down", "Peptide sellers that shut down"),
     (f"{SITE}/compounds/peptide-sellers", "Research-vial sellers: what their own labels say"),
+    (f"{SITE}/blog/wada-2027-banned-peptides-list-drug-testing", "WADA 2027 banned peptides list (effective January 1)"),
 ]
 ref_items = "".join(f'<li><a href="{u}">{esc(label)}</a></li>' for u, label in REF_HUBS if answers(u))
 ref_section = f'<h3>Other buyer references on PeptideCompare.co</h3>\n<ul class="links small">{ref_items}</ul>' if ref_items else ""
