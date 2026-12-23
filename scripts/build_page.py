@@ -313,7 +313,7 @@ clinics_body = f"""<h1>{clinic_count} US online clinics that prescribe peptides 
 # standing means; what is true of one treatment (dates, votes, limits) comes from its own row.
 GROUPS = [
     ("Compoundable as an approved drug's ingredient", "A pharmacy may compound it because it is the active ingredient of a drug the FDA approved, still sold or not."),
-    ("Allowed under HHS's Oct 2026 draft policy", "Not on the FDA's list of allowed ingredients. HHS, the department the FDA belongs to, says it does not intend to act against pharmacies that compound it within the limits of its policy."),
+    ("Allowed under HHS's Dec 2026 policy", "Not on the FDA's list of allowed ingredients. HHS, the department the FDA belongs to, says it does not intend to act against state-licensed pharmacies that compound it on prescription within the limits of its policy, until an FDA rule decides. The product may hold no other active ingredient, so a blend falls outside it."),
     ("FDA Category 1: under review, compounding tolerated", "The FDA is still evaluating it and says it does not intend to act against pharmacies that compound it meanwhile, if its conditions are met."),
     ("Depends on the route", "The answer differs between an injection and a cream, spray or capsule."),
     ("No route for pharmacies to compound it", "It is on no FDA list, no approved drug contains it, and no policy covers it."),
@@ -329,7 +329,7 @@ price_of = {c["compound"]: c for c in treatments}
 
 def fda_entry(r):
     name = r["compound"]
-    summary = r["compounding_503a_summary"].replace("limited to the form and routes below and ten conditions", "only in the forms and routes that policy names, under ten conditions")
+    summary = r["compounding_503a_summary"].replace("limited to the form and routes below and eleven conditions", "only in the forms and routes that policy names, under eleven conditions")
     lines = [f"<p>{esc(summary)}</p>"]
     words = re.sub(r"\s+", " ", r["fda_words"].replace("**", "")).strip()
     if words:
@@ -357,6 +357,7 @@ def listed(names):
 
 
 PROPOSAL = "https://peptidecompare.co/blog/fda-proposal-cjc-1295-ipamorelin-thymosin-alpha-1-december-2026"
+POLICY = "https://peptidecompare.co/blog/hhs-peptide-policy-2026-rfk-jr-list-bpc-157"
 
 
 def answers(url):
@@ -389,9 +390,19 @@ if proposed:
     newest_rule = (f"<p><b>Latest:</b> on {day(on)} the FDA proposed to leave {listed(proposed[on])} off the list of ingredients pharmacies may compound. "
                    "It is a proposal, not a final rule."
                    + (f' <a href="{PROPOSAL}">What it changes, and what clinics charge for each now</a>' if answers(PROPOSAL) else "") + "</p>")
+# HHS's policy on six peptides, with the day the rows say it became final.
+policy_words = ""
+final = [(r["compound"], m.group(1)) for r in fda_rows if (m := re.search(r"final since (\w{3} \d{1,2}, \d{4})", r["compounding_503a_summary"]))]
+if final:
+    on = dt.datetime.strptime(final[0][1], "%b %d, %Y").date().isoformat()
+    policy_words = (f"<p><b>HHS's peptide policy is final since {day(on)}.</b> It covers {listed([n for n, _ in final])}, each only in the forms it names. "
+                    "Unlike the draft of October 30, 2026 it names state-licensed pharmacies only, asks for a fuller label (the pharmacy, the maker of the ingredient, lot number, use-by date) "
+                    "and has pharmacies report twice a year what they made."
+                    + (f' <a href="{POLICY}">What it covers, and what clinics charge for each</a>' if answers(POLICY) else "") + "</p>")
 fda_checked = max(r["checked_on"] for r in fda_rows)
 fda_body = f"""<h1>Which peptides may a US pharmacy compound? The FDA standing of {len(fda_rows)}, one by one</h1>
 <p>Most peptides that online clinics prescribe are made to order by a compounding pharmacy, under section 503A of the federal drug law. That law lets a pharmacy use an ingredient only if it has an official quality standard (a monograph), is part of an FDA-approved drug, or is on a list the FDA keeps, the "503A bulks list". Ingredients put forward for that list wait in one of three categories while the FDA decides. This page says which of those holds for each peptide, and for NAD+ and glutathione, in the FDA's own words. Last checked {day(fda_checked)}.</p>
+{policy_words}
 {newest_rule}
 <ul>{"".join(overview)}</ul>
 <p>A compounded medicine is not FDA-approved, whatever the standing of its ingredient. A vial sold "for research use only" is not a medicine for people at all.</p>
