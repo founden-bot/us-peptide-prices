@@ -15,6 +15,7 @@ import json
 import os
 import re
 import statistics
+import urllib.request
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -355,6 +356,19 @@ def listed(names):
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
 
+PROPOSAL = "https://peptidecompare.co/blog/fda-proposal-cjc-1295-ipamorelin-thymosin-alpha-1-december-2026"
+
+
+def answers(url):
+    """Whether a page is up, so a link to it is written only once it is (the weekly run adds one that was not yet)."""
+    try:
+        ask = urllib.request.Request(url, headers={"User-Agent": "us-peptide-prices build (github.com/founden-bot/us-peptide-prices)"})
+        with urllib.request.urlopen(ask, timeout=20) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
 overview, sections = [], []
 for i, (standing, meaning) in enumerate(groups):
     found = [r for r in fda_rows if r["standing"] == standing]
@@ -373,7 +387,8 @@ newest_rule = ""
 if proposed:
     on = max(proposed)
     newest_rule = (f"<p><b>Latest:</b> on {day(on)} the FDA proposed to leave {listed(proposed[on])} off the list of ingredients pharmacies may compound. "
-                   "It is a proposal, not a final rule.</p>")
+                   "It is a proposal, not a final rule."
+                   + (f' <a href="{PROPOSAL}">What it changes, and what clinics charge for each now</a>' if answers(PROPOSAL) else "") + "</p>")
 fda_checked = max(r["checked_on"] for r in fda_rows)
 fda_body = f"""<h1>Which peptides may a US pharmacy compound? The FDA standing of {len(fda_rows)}, one by one</h1>
 <p>Most peptides that online clinics prescribe are made to order by a compounding pharmacy, under section 503A of the federal drug law. That law lets a pharmacy use an ingredient only if it has an official quality standard (a monograph), is part of an FDA-approved drug, or is on a list the FDA keeps, the "503A bulks list". Ingredients put forward for that list wait in one of three categories while the FDA decides. This page says which of those holds for each peptide, and for NAD+ and glutathione, in the FDA's own words. Last checked {day(fda_checked)}.</p>
