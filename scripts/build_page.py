@@ -238,7 +238,7 @@ for c in sorted(treatments, key=lambda c: -int(c["clinics"]))[:10]:
 HEAD = ["Treatment", "Lowest", "Middle clinic", "Clinics"]
 index_body = f"""<h1>What US online clinics charge for prescribed peptides and NAD+</h1>
 <p>{len(prices):,} current prices at {clinic_count} US online clinics, each read on the clinic's own page between {day(oldest)} and {day(newest)} and brought to 30 days so they compare. Sermorelin, BPC-157, NAD+, GHK-Cu and {len(treatments) - 4} more, with where each one stands at the FDA.</p>
-<p><a href="{PAGE}fda.html">Which of them a US pharmacy may compound</a></p>
+<p><a href="{PAGE}fda.html">Which of them are legal now with a prescription</a></p>
 <p class="soft">Rebuilt every Monday from the open data files. The prices of the day are on <a href="{SITE}/prices/2027">PeptideCompare.co's price index</a>.</p>
 
 <h2>Price per 30 days, by treatment</h2>
@@ -394,13 +394,21 @@ if proposed:
 policy_words = ""
 final = [(r["compound"], m.group(1)) for r in fda_rows if (m := re.search(r"final since (\w{3} \d{1,2}, \d{4})", r["compounding_503a_summary"]))]
 if final:
-    on = dt.datetime.strptime(final[0][1], "%b %d, %Y").date().isoformat()
-    policy_words = (f"<p><b>HHS's peptide policy is final since {day(on)}.</b> It covers {listed([n for n, _ in final])}, each only in the forms it names. "
+    on_final = dt.datetime.strptime(final[0][1], "%b %d, %Y").date().isoformat()
+    policy_words = (f"<p><b>What HHS's final policy asks.</b> It covers those {len(final)} only in the forms it names. "
                     "Unlike the draft of October 30, 2026 it names state-licensed pharmacies only, asks for a fuller label (the pharmacy, the maker of the ingredient, lot number, use-by date) "
                     "and has pharmacies report twice a year what they made."
                     + (f' <a href="{POLICY}">What it covers, and what clinics charge for each</a>' if answers(POLICY) else "") + "</p>")
 fda_checked = max(r["checked_on"] for r in fda_rows)
-fda_body = f"""<h1>Which peptides may a US pharmacy compound? The FDA standing of {len(fda_rows)}, one by one</h1>
+# The question people type ("are peptides legal now", "which 6 peptides are legal now"), answered first and counted from the rows: a
+# treatment has a route when a pharmacy may compound it in at least one form, or when it is itself an FDA-approved product.
+ROUTES = ("Compoundable as an approved drug's ingredient", "Allowed under HHS's Dec 2026 policy", "FDA Category 1: under review, compounding tolerated", "Depends on the route")
+fillable = [r for r in fda_rows if r["standing"] in ROUTES or r["fda_approved_products"]]
+legal_now = (f"<p><b>Many are, with a prescription.</b> A licensed US pharmacy can fill one for {len(fillable)} of these {len(fda_rows)} today, in at least one form."
+             + (f" That takes in {listed([n for n, _ in final])}: since {day(on_final)} HHS says it does not intend to act against pharmacies that make them. The FDA has approved none of these {len(final)}." if final else "")
+             + ' <a href="https://peptidecompare.co/compounds">Each one with what clinics charge today</a></p>')
+fda_body = f"""<h1>Are peptides legal now in the US? The FDA standing of {len(fda_rows)}, one by one</h1>
+{legal_now}
 <p>Most peptides that online clinics prescribe are made to order by a compounding pharmacy, under section 503A of the federal drug law. That law lets a pharmacy use an ingredient only if it has an official quality standard (a monograph), is part of an FDA-approved drug, or is on a list the FDA keeps, the "503A bulks list". Ingredients put forward for that list wait in one of three categories while the FDA decides. This page says which of those holds for each peptide, and for NAD+ and glutathione, in the FDA's own words. Last checked {day(fda_checked)}.</p>
 {policy_words}
 {newest_rule}
@@ -418,8 +426,8 @@ written = {
     "clinics.html": shell(f"{clinic_count} US online peptide clinics and their prices, A to Z",
                           f"Every US online clinic in the peptide and NAD+ price data, with what it sells and its lowest price per 30 days, read on its own page.",
                           PAGE + "clinics.html", clinics_body),
-    "fda.html": shell(f"FDA status of {len(fda_rows)} peptides: which may a US pharmacy compound?",
-                      "BPC-157, sermorelin, CJC-1295, ipamorelin, TB-500, NAD+ and more: whether a US pharmacy may compound each one, with the FDA's own words and the date they were read.",
+    "fda.html": shell(f"Are peptides legal now? The FDA status of {len(fda_rows)}, one by one",
+                      "Which peptides a US pharmacy may fill on prescription today: BPC-157, TB-500, sermorelin, CJC-1295, NAD+ and more, with the FDA's own words and the date they were read.",
                       PAGE + "fda.html", fda_body),
     "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                    + "".join(f"<url><loc>{u}</loc><lastmod>{newest}</lastmod></url>\n" for u in (PAGE, PAGE + "fda.html", PAGE + "clinics.html")) + "</urlset>\n",
