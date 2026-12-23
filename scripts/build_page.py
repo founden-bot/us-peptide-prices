@@ -257,6 +257,16 @@ index_body = f"""<h1>What US online clinics charge for prescribed peptides and N
 <h3>Which clinics ship to my state?</h3>
 <p>By state, the clinics whose own pages say they serve it:</p>
 <ul class="links small">{"".join(f'<li><a href="{SITE}/prices/states/{s.lower()}">{s.replace("-", " ")}</a></li>' for s in STATES)}</ul>
+<h3>Other buyer references on PeptideCompare.co</h3>
+<ul class="links small">{"".join(f'<li><a href="{u}">{label}</a></li>' for u, label in [
+    (f"{SITE}/who-sells-peptides", "Which major brands sell peptides"),
+    (f"{SITE}/clinics/legit", "Online peptide clinics: public records and reviews"),
+    (f"{SITE}/prices/no-subscription", "Peptides without a subscription"),
+    (f"{SITE}/clinics/fda-warning-letters", "FDA warning letters to online clinics"),
+    (f"{SITE}/compounds/fda-warning-letters", "FDA warning letters to peptide sellers"),
+    (f"{SITE}/compounds/peptide-companies-shut-down", "Peptide sellers that shut down"),
+    (f"{SITE}/compounds/peptide-sellers", "Research-vial sellers: what their own labels say"),
+] if answers(u))}</ul>
 <h3>Which clinics are in the data?</h3>
 <p><a href="{PAGE}clinics.html">All {clinic_count} clinics, A to Z</a>, with what each one sells and its lowest price for it.</p>
 
