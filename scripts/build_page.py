@@ -52,6 +52,16 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def answers(url):
+    """Whether a page is up, so a link to it is written only once it is (the weekly run adds one that was not yet)."""
+    try:
+        ask = urllib.request.Request(url, headers={"User-Agent": "us-peptide-prices build (github.com/founden-bot/us-peptide-prices)"})
+        with urllib.request.urlopen(ask, timeout=20) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
 def money(v):
     v = float(v)
     return f"${v:,.0f}" if v == int(v) else f"${v:,.2f}"
@@ -235,6 +245,18 @@ for c in sorted(treatments, key=lambda c: -int(c["clinics"]))[:10]:
     questions.append(f'<h3>What does {esc(said(name))} cost online per month?</h3>\n<p>{text} More: <a href="{SITE}/cheapest/{slug}">the cheapest clinics for {esc(said(name))}</a>, '
                      f'<a href="{SITE}/cost/{slug}">what 3, 6 and 12 months cost</a>.</p>')
 
+REF_HUBS = [
+    (f"{SITE}/who-sells-peptides", "Which major brands sell peptides"),
+    (f"{SITE}/clinics/legit", "Online peptide clinics: public records and reviews"),
+    (f"{SITE}/prices/no-subscription", "Peptides without a subscription"),
+    (f"{SITE}/clinics/fda-warning-letters", "FDA warning letters to online clinics"),
+    (f"{SITE}/compounds/fda-warning-letters", "FDA warning letters to peptide sellers"),
+    (f"{SITE}/compounds/peptide-companies-shut-down", "Peptide sellers that shut down"),
+    (f"{SITE}/compounds/peptide-sellers", "Research-vial sellers: what their own labels say"),
+]
+ref_items = "".join(f'<li><a href="{u}">{esc(label)}</a></li>' for u, label in REF_HUBS if answers(u))
+ref_section = f'<h3>Other buyer references on PeptideCompare.co</h3>\n<ul class="links small">{ref_items}</ul>' if ref_items else ""
+
 HEAD = ["Treatment", "Lowest", "Middle clinic", "Clinics"]
 index_body = f"""<h1>What US online clinics charge for prescribed peptides and NAD+</h1>
 <p>{len(prices):,} current prices at {clinic_count} US online clinics, each read on the clinic's own page between {day(oldest)} and {day(newest)} and brought to 30 days so they compare. Sermorelin, BPC-157, NAD+, GHK-Cu and {len(treatments) - 4} more, with where each one stands at the FDA.</p>
@@ -257,16 +279,7 @@ index_body = f"""<h1>What US online clinics charge for prescribed peptides and N
 <h3>Which clinics ship to my state?</h3>
 <p>By state, the clinics whose own pages say they serve it:</p>
 <ul class="links small">{"".join(f'<li><a href="{SITE}/prices/states/{s.lower()}">{s.replace("-", " ")}</a></li>' for s in STATES)}</ul>
-<h3>Other buyer references on PeptideCompare.co</h3>
-<ul class="links small">{"".join(f'<li><a href="{u}">{label}</a></li>' for u, label in [
-    (f"{SITE}/who-sells-peptides", "Which major brands sell peptides"),
-    (f"{SITE}/clinics/legit", "Online peptide clinics: public records and reviews"),
-    (f"{SITE}/prices/no-subscription", "Peptides without a subscription"),
-    (f"{SITE}/clinics/fda-warning-letters", "FDA warning letters to online clinics"),
-    (f"{SITE}/compounds/fda-warning-letters", "FDA warning letters to peptide sellers"),
-    (f"{SITE}/compounds/peptide-companies-shut-down", "Peptide sellers that shut down"),
-    (f"{SITE}/compounds/peptide-sellers", "Research-vial sellers: what their own labels say"),
-] if answers(u))}</ul>
+{ref_section}
 <h3>Which clinics are in the data?</h3>
 <p><a href="{PAGE}clinics.html">All {clinic_count} clinics, A to Z</a>, with what each one sells and its lowest price for it.</p>
 
@@ -370,14 +383,6 @@ PROPOSAL = "https://peptidecompare.co/blog/fda-proposal-cjc-1295-ipamorelin-thym
 POLICY = "https://peptidecompare.co/blog/hhs-peptide-policy-2026-rfk-jr-list-bpc-157"
 
 
-def answers(url):
-    """Whether a page is up, so a link to it is written only once it is (the weekly run adds one that was not yet)."""
-    try:
-        ask = urllib.request.Request(url, headers={"User-Agent": "us-peptide-prices build (github.com/founden-bot/us-peptide-prices)"})
-        with urllib.request.urlopen(ask, timeout=20) as r:
-            return r.status == 200
-    except Exception:
-        return False
 
 
 overview, sections = [], []
