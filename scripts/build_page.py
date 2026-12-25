@@ -781,8 +781,10 @@ def fda_page(record):
 
 <h2>Other peptides at the FDA</h2>
 <ul class="links small">{others}</ul>
-<p><a href="{PAGE}fda.html">Which of {len(fda_rows)} peptides are legal now with a prescription</a></p>"""
-    title = f"{name} FDA 503A Bulks List Status {YEAR - 1} and {YEAR}: Compounding and Pharmacy Compounding Advisory Committee Decision"
+<p>{f'<a href="{PAGE}hhs-final-peptide-policy.html">HHS&#39;s final policy, condition by condition</a>. ' if name in [n for n, _ in final] else ""}<a href="{PAGE}fda.html">Which of {len(fda_rows)} peptides are legal now with a prescription</a></p>"""
+    # The words the searches use (25 Dec 2026): "BPC-157 FDA compounding status 503A bulks list December 2026 Pharmacy Compounding Advisory Committee decision".
+    title = (f"{name} FDA Compounding Status {MONTH if str(YEAR) in MONTH else f'{MONTH} and {YEAR}'}: 503A Bulks List, Pharmacy Compounding Advisory Committee Decision"
+             + (" and HHS Final Policy" if name in [n for n, _ in final] else ""))
     return title, record["legal_now"], body
 
 
