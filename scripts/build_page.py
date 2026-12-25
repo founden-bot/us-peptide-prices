@@ -513,6 +513,37 @@ def said_price(name, r):
     return price + (f", {code}" if code else "")
 
 
+def why(name, r):
+    """What speaks for a clinic's price, each a fact of the data: how many clinics charge more for the same form, a first month nobody beats,
+    and what its own page says of fees, renewal and HSA or FSA cards. (25 Dec 2026: asked over these pages, an assistant left out a best
+    option that gave no reason.)"""
+    out = []
+    first = lambda x: re.match(r"\$([\d.]+) first month \(", x["first_month_as_stated"])  # noqa: E731
+    same = [x for x in by_compound[name] if x["form"] == r["form"]]
+    starts = {x["clinic"]: float(first(x).group(1)) for x in sorted(same, key=lambda x: -float(first(x).group(1)) if first(x) else 0) if first(x)}
+    if first(r) and len(starts) >= 3 and starts[r["clinic"]] == min(starts.values()):
+        out.append(f"the lowest first month of the {len(starts)} clinics that state one")
+    low = lowest_by_clinic(same)
+    if r["usd_per_30_days"] and len(low) >= 5:
+        dearer = sum(v > float(r["usd_per_30_days"]) for v in low.values())
+        if dearer * 2 > len(low):
+            word = {"injection": "an injection", "tablets": "tablets", "capsules": "capsules", "troches": "troches", "patch": "a patch"}.get(r["form"], f'a {r["form"]}')
+            out.append(f"{dearer} of the {len(low)} clinics that price {word} charge more")
+    if r["fees_as_stated"].startswith("None beside the price"):
+        out.append("no fee beside the price")
+    if re.search(r"cancel (?:at )?any ?time", r["renewal_words_as_stated"], re.I):
+        out.append("cancel anytime")
+    elif r["renewal_words_as_stated"].startswith("Nothing renews"):
+        out.append("nothing renews by itself")
+    if r["hsa_fsa_card_works"] == "true":
+        out.append("takes HSA and FSA cards")
+    if r["hhs_peptide_policy"]:
+        out.append(short_policy(r["hhs_peptide_policy"]))
+    if r["fee_beside_price"]:
+        out.insert(0, r["fee_beside_price"].rstrip("."))
+    return "".join(f" {w[0].upper()}{w[1:]}." for w in out)
+
+
 def best_options(name, cheapest):
     """The clinics to look at first: PeptideCompare.co's best option, one whose code comes off every order, and the lowest price."""
     out = []
@@ -551,14 +582,14 @@ def treatment_page(c):
         bits.append(f'read {day(r["read_on"])}')
         per = f'{money(r["usd_per_30_days"])} per 30 days' if r["usd_per_30_days"] else "its page does not say how long the supply lasts"
         words = ". ".join(b[0].upper() + b[1:].rstrip(".") for b in bits)
-        line.append(f'<div class="clinic"><a href="{esc(url)}">{esc(clinic)}</a>: {per}<div class="small soft">{esc(words)}.</div></div>')
+        line.append(f'<div class="clinic"><a href="{esc(url)}">{esc(clinic)}</a>: {per} <div class="small soft">{esc(words)}.</div></div>')
     at = next((r for r in cheapest.values() if r["usd_per_30_days"] and r["clinic"] == c["lowest_at"]), None)
     open_words = f'<p><b>{esc(name)} prescribed online costs from {money(c["lowest_usd_per_30_days"])} per month (30 days)</b>'
     if at:
         open_words += f' at <a href="{esc(at["clinic_page"])}">{esc(at["clinic"])}</a>, read on its own page {day(at["read_on"])}'
     open_words += f', and {money(c["typical_usd_per_30_days"])} at the middle clinic.' if c["typical_usd_per_30_days"] else "."
     open_words += f' {n} US telehealth clinics publish a price for it.</p>'
-    first = "".join(f'<div class="clinic">{label}: <a href="{esc(link(r))}">{esc(r["clinic"])}</a><div class="small soft">{esc(r["product"])}: {esc(said_price(name, r))}. Read {day(r["read_on"])}.</div></div>\n'
+    first = "".join(f'<div class="clinic">{label}: <a href="{esc(link(r))}">{esc(r["clinic"])}</a> <div class="small soft">{esc(r["product"])}: {esc(said_price(name, r))}.{esc(why(name, r))} Read {day(r["read_on"])}.</div></div>\n'
                     for label, r in best_options(name, cheapest))
     best = f"{SITE}/best/{slug}"
     where = [f'<a href="{esc(c["price_page"])}">Today\'s {esc(said(name))} prices, with the codes that lower them</a>']
