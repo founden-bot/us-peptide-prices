@@ -271,12 +271,15 @@ MONTH = dt.date.fromisoformat(newest).strftime("%B %Y")
 YEAR = int(newest[:4]) + (int(newest[5:7]) >= 10)
 ASKED = [c for c in sorted(treatments, key=lambda c: -int(c["clinics"])) if c["lowest_usd_per_30_days"]][:6]
 FROM = ", ".join(f'{said(c["compound"])} from {money(c["lowest_usd_per_30_days"])}' for c in ASKED)
+# The best options stand here once the codes and each treatment's best option are read, further down.
+BEST_SLOT = "<!--best options-->"
 index_body = f"""<h1>What prescribed peptide therapy costs per month at US telehealth clinics</h1>
 <p>Lowest prices per month (30 days) online in {MONTH}: {esc(FROM)}.</p>
 <p>{len(prices):,} current prices at {clinic_count} US online clinics, each read on the clinic's own page between {day(oldest)} and {day(newest)} and brought to 30 days so they compare. Sermorelin, BPC-157, NAD+, GHK-Cu and {len(treatments) - 4} more, with where each one stands at the FDA.</p>
 <p><a href="{PAGE}fda.html">Which of them are legal now with a prescription</a></p>
 <p class="soft">Rebuilt every Monday from the open data files. The prices of the day are on <a href="{SITE}/prices/2027">PeptideCompare.co's price index</a>.</p>
 
+{BEST_SLOT}
 <h2>Price per 30 days, by treatment</h2>
 {price_table(HEAD, [compound_row(c) for c in treatments])}
 <p class="small soft">Middle clinic: half of the clinics charge less, half charge more. Each clinic counts once, at its lowest price open to anyone. Members-only rates and first-month offers are left out.</p>
@@ -564,16 +567,47 @@ def short_policy(words):
     return words.replace("HHS's policy: fits on", "fits HHS's policy on").replace("Outside HHS's policy", "outside HHS's policy")
 
 
+def cheapest_of(name):
+    """Each clinic's lowest price for a treatment that is open to anyone, cheapest first."""
+    out = {}
+    for r in sorted(by_compound[name], key=lambda r: float(r["usd_per_30_days"] or 1e9)):
+        if r["members_only"] == "false":
+            out.setdefault(r["clinic"], r)
+    return out
+
+
+def clinic_link(r, slug):
+    """PeptideCompare.co's page of one clinic and one treatment where it has one, else the clinic's record."""
+    return r["clinic_page"] + "/" + slug if r["clinic_page"] + "/" + slug in SITE_PAGES else r["clinic_page"]
+
+
+def best_per_treatment():
+    """The front page's answer to "where should I get it": the best option for each treatment with its price, its code and what speaks for it,
+    and the lowest price where that is another clinic's. (25 Dec 2026: ten of the 42 searches an assistant makes for a buyer showed this
+    page, and it named no clinic to choose.)"""
+    out = []
+    for c in sorted(compounds, key=lambda c: -int(c["clinics"])):
+        name, slug = c["compound"], slug_of[c["compound"]]
+        cheapest = cheapest_of(name)
+        r = cheapest.get(BEST.get(name, ""))
+        if not r or slug not in OWN_PAGES:
+            continue
+        lowest = next((x for x in cheapest.values() if x["usd_per_30_days"]), None)
+        # A cheaper price for another form is another product: say which.
+        as_form = f' ({FORM_WORDS.get(lowest["form"], lowest["form"])})' if lowest and lowest["form"] != r["form"] else ""
+        other = ("" if lowest is None or lowest is r else
+                 f' Lowest per month: <a href="{esc(clinic_link(lowest, slug))}">{esc(lowest["clinic"])}</a>, {esc(said_price(name, lowest))}{esc(as_form)}.')
+        out.append(f'<div class="clinic"><a href="{PAGE}{slug}.html">{esc(name)}</a>: <a href="{esc(clinic_link(r, slug))}">{esc(r["clinic"])}</a>, {esc(said_price(name, r))}.'
+                   f'<div class="small soft">{esc(why(name, r).strip())}{other} Read {day(r["read_on"])}.</div></div>')
+    return ("<h2>Best option for each treatment</h2>\n<p>One clinic to look at first for each, with what a month costs there and what speaks for it. The treatment's name opens every clinic's price.</p>\n"
+            + "\n".join(out)) if out else ""
+
+
 def treatment_page(c):
     name, slug = c["compound"], slug_of[c["compound"]]
     n = int(c["clinics"])
-    found = by_compound[name]
-    low = lowest_by_clinic(found)
-    cheapest = {}
-    for r in sorted(found, key=lambda r: float(r["usd_per_30_days"] or 1e9)):
-        if r["members_only"] == "false":
-            cheapest.setdefault(r["clinic"], r)
-    link = lambda r: r["clinic_page"] + "/" + slug if r["clinic_page"] + "/" + slug in SITE_PAGES else r["clinic_page"]  # noqa: E731
+    cheapest = cheapest_of(name)
+    link = lambda r: clinic_link(r, slug)  # noqa: E731
     line = []
     for clinic, r in cheapest.items():
         url = link(r)
@@ -641,7 +675,7 @@ os.makedirs(out, exist_ok=True)
 written = {
     "index.html": shell(f"Peptide Therapy Cost Per Month {YEAR}: Prescribed Online Prices at {clinic_count} US Telehealth Clinics ({MONTH})",
                         f"Prescribed online, per month: {FROM}. Lowest and middle price of each treatment, by form, with its FDA standing. Free data files.",
-                        PAGE, index_body, dataset),
+                        PAGE, index_body.replace(BEST_SLOT, best_per_treatment()), dataset),
     "clinics.html": shell(f"Online Peptide Therapy Clinics {YEAR}: {clinic_count} US Telehealth Providers and Their Prices, A to Z",
                           "Every US telehealth clinic that publishes a price for prescribed peptide therapy or NAD+, with what it sells and its lowest price per month, read on its own page.",
                           PAGE + "clinics.html", clinics_body),
