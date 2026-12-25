@@ -585,7 +585,7 @@ def build(b):
 {f'<p><b>For a patient</b> it means a clinician can prescribe one and a licensed pharmacy can fill it, for you by name. Of the {len(by_points)} US online clinics that price BPC-157, {lead_clinics} {"shows" if len(full) == 1 else "show"} on their own page every point of the policy a page can state.</p>' if full else ""}
 
 <h2>The six peptides: form covered, committee vote and price</h2>
-<table><thead><tr><th>Peptide</th><th>Covered as</th><th>FDA advisers, July 2026</th><th>Clinics that price it, any form</th></tr></thead><tbody>{table}</tbody></table>
+{b.price_table(["Peptide", "Covered as", "FDA advisers, July 2026", "Clinics that price it, any form"], [table])}
 <p>The FDA's Pharmacy Compounding Advisory Committee voted on 23 and 24 July 2026 on whether each belongs on the 503A bulks list. The FDA's own reviewers had advised against all six. The committee advises: a listing takes an FDA rule, and none has followed. <a href="{PAGE}fda.html#votes">Its votes on every peptide</a></p>
 
 <h2>The eleven conditions</h2>
@@ -645,6 +645,85 @@ def build(b):
         pages["hhs-final-peptide-policy.html"] = (
             f"HHS Final Enforcement Discretion Policy, {policy_day}: 503A Compounding of BPC-157, TB-500, KPV, MOTS-c, Semax and Epitalon",
             f"HHS made its peptide compounding policy final on {policy_day}. The six peptides and forms it covers, its eleven conditions, what changed from the October draft (91 FR 68526), the FDA advisory committee's votes, and what clinics charge.", body)
+
+    # 18 and 19. What sermorelin and NAD+ injections cost a month. WHY (25 Dec 2026): of 72 price searches an assistant made for buyers, ten asked
+    # exactly this and none showed this site: the pages found are titled "Sermorelin Cost Per Month: 2026 Pricing" and hold rough ranges, while
+    # ours put the prescription and the FDA before the cost. These answer the cost alone, from every clinic's own price.
+    BANDS = [(0, 100, "Under $100"), (100, 150, "$100 to $149"), (150, 200, "$150 to $199"), (200, 300, "$200 to $299"), (300, 1e9, "$300 or more")]
+    FORM_NAMES = {"injection": "Injection", "tablets": "Tablets", "troches": "Troches (dissolved in the mouth)", "nasal spray": "Nasal spray", "capsules": "Capsules", "patch": "Patch"}
+
+    def cost_page(name, titled, what, one_form):
+        """What a treatment costs a month: the middle and the range, how the clinics spread, its forms, plans, first months and fees."""
+        slug, word = b.slug_of[name], said(name)
+        test = (lambda r: r["form"] == one_form) if one_form else None
+        first_of = lambda r: re.match(r"\$([\d.]+) first month \(", r["first_month_as_stated"])  # noqa: E731
+        found = [r for r in b.by_compound[name] if r["members_only"] == "false" and r["usd_per_30_days"] and (test is None or test(r))]
+        each = {k: r for k, r in b.cheapest_where(name, test).items() if r["usd_per_30_days"]}
+        value = sorted(float(r["usd_per_30_days"]) for r in each.values())
+        link = lambda r: f'<a href="{esc(b.clinic_link(r, slug))}">{esc(r["clinic"])}</a>'  # noqa: E731
+        picks = "".join(f'<div class="clinic">{label}: {link(r)} <div class="small soft">{esc(r["product"])}: {esc(b.said_price(name, r))}.{esc(b.why(name, r))} Read {day(r["read_on"])}.</div></div>' for label, r in b.best_options(name, each))
+        spread = "".join(f"<li>{label}: {n} clinics</li>" for lo, hi, label in BANDS if (n := sum(lo <= v < hi for v in value)))
+        forms_ = []
+        for key, label in FORM_NAMES.items():
+            of = b.lowest_by_clinic([r for r in b.by_compound[name] if r["form"] == key])
+            if len(of) >= 3:
+                forms_.append(f"<tr><td>{label}</td><td>{money(min(of.values()))}</td><td>{money(b.middle(of.values()))}</td><td>{len(of)}</td></tr>")
+        plan = lambda lo, hi: [float(r["usd_per_30_days"]) for r in found if r["plan_months"] and lo <= float(r["plan_months"]) <= hi]  # noqa: E731
+        monthly, longer = plan(1, 1), plan(2, 24)
+        firsts = {}
+        for r in sorted((r for r in found if first_of(r)), key=lambda r: float(first_of(r).group(1))):
+            firsts.setdefault(r["clinic"], r)
+        none_beside = sorted({r["clinic"] for r in found if r["fees_as_stated"].startswith("None beside the price")})
+        beside = {r["clinic"]: r for r in found if r["fee_beside_price"].startswith("Also")}
+        hsa = {r["clinic"] for r in found if r["hsa_fsa_card_works"] == "true"}
+        iv = [float(r["usd"]) for r in ivs if r.get("usd") and r["compound"] == slug and r["how"] == "drip"] if name == "NAD+" else []
+        middle = lambda v: money(b.middle(v))  # noqa: E731
+
+        def paid(r):
+            """The price as the clinic says it, and per 30 days beside it where the two differ (a month of four weeks, a plan)."""
+            stated, per = b.said_price(name, r), float(r["usd_per_30_days"])
+            m = re.match(r"(?:from )?\$([\d.]+)/mo", r["price_as_stated"])
+            return stated + (f' ({money(per)} per 30 days)' if m and abs(float(m.group(1)) - per) > 0.02 * per and "per 30 days" not in stated else "")
+        top = list(each.values())[:12]
+        fda_page_ = f'{PAGE}fda-{slug}.html' if slug in b.FDA_RECORDS else f"{PAGE}fda.html"
+        in_words = f"{what[0].upper()}{what[1:]}"
+        verb = "cost" if what.endswith("s") else "costs"
+        body = f"""<h1>How much {"do" if verb == "cost" else "does"} {esc(what)} cost per month?</h1>
+<p><b>{esc(in_words)} {verb} {middle(value)} a month at the middle US online clinic, and from {money(value[0])}.</b> That is {len(each)} clinics' own prices for a patient who pays without insurance, each brought to 30 days so they compare, read by {day(max(r["read_on"] for r in found))}.</p>
+{picks}
+
+<h2>How the {len(each)} clinics' prices spread</h2>
+<p>Each clinic once, at its lowest price open to anyone, per 30 days.</p>
+<ul>{spread}</ul>
+
+<h2>The {len(top)} lowest prices</h2>
+<ul>{"".join(f'<li>{link(r)}: {esc(paid(r))}. <span class="soft">{esc(r["product"])}{", " + r["fee_beside_price"][0].lower() + r["fee_beside_price"][1:].rstrip(".") if r["fee_beside_price"] else ""}, read {day(r["read_on"])}</span></li>' for r in top)}</ul>
+<p><a href="{PAGE}{slug}.html">Every clinic's price for {esc(word)}</a></p>
+
+<h2>By form</h2>
+{b.price_table(["Form", "Lowest, 30 days", "Middle clinic", "Clinics"], forms_)}
+{f'<p>An IV drip is paid per visit: {money(min(iv))} to {money(max(iv))} a session at the places we read. <a href="{PAGE}nad-injection-vs-iv-cost.html">At home or an IV, side by side</a></p>' if iv else (f'<p><a href="{PAGE}nad-injection-vs-iv-cost.html">At home or an IV drip: what each costs</a></p>' if name == "NAD+" else "")}
+
+{f"""<h2>What the first month costs</h2>
+<p>{len(firsts)} clinics charge less for the first month. The price after it is what you pay from then on, so compare that one too.</p>
+<ul>{"".join(f'<li>{link(r)}: {esc(b.said_price(name, r))}</li>' for r in list(firsts.values())[:8])}</ul>""" if len(firsts) >= 3 else ""}
+
+{f"""<h2>What a longer plan does to the price</h2>
+<p>Paid month by month, the middle price is {middle(monthly)}. On plans of two months or more it is {middle(longer)} per 30 days. Those are different clinics, so set a plan beside the same clinic's monthly price. A plan is paid ahead, and a pharmacy rarely takes a medicine back.</p>""" if len(monthly) >= 10 and len(longer) >= 10 and median(longer) < median(monthly) else ""}
+
+<h2>What can come on top</h2>
+<p>{len(none_beside)} clinics say on their own page that no fee comes beside the price: no membership, or a consult already in it. {f"{len(beside)} name a fee beside it: " + "; ".join(f'{link(r)} ({esc(r["fee_beside_price"].split(":", 1)[-1].strip(" +").rstrip("."))})' for r in list(beside.values())[:5]) + "." if beside else ""} Where a page says nothing, ask about the consult, lab tests and shipping before you pay.</p>
+<p>{len(hsa)} take HSA or FSA cards. <a href="{PAGE}hsa-fsa-peptide-therapy.html">Which ones</a></p>
+
+<h2>Can a pharmacy make it for you?</h2>
+<p>{esc(record[name]["legal_now"]) if record.get(name) else ""} <a href="{esc(fda_page_)}">{esc(name)} at the FDA</a></p>
+<p><a href="{SITE}/prices/{slug}">Today's prices, with the codes that lower them</a>. <a href="{PAGE}states.html">Which clinics ship to your state</a></p>"""
+        return (f"{titled} Cost Per Month, {b.MONTH if str(b.YEAR) in b.MONTH else f'{b.MONTH} and {b.YEAR}'}: Prices at {len(each)} US Online Clinics Compared, From {money(value[0])}",
+                f"What {what} {verb} a month at {len(each)} US telehealth clinics: {money(value[0])} at the lowest, {middle(value)} in the middle. By form, first month, plan length and fees, each price read on the clinic's own page.", body)
+    if have("Sermorelin"):
+        pages["sermorelin-cost.html"] = cost_page("Sermorelin", "Sermorelin", "sermorelin", None)
+    if have("NAD+"):
+        pages["nad-injection-cost.html"] = cost_page("NAD+", "NAD+ Injection", "NAD+ injections", "injection")
     return pages
 
 
@@ -660,6 +739,8 @@ ASKED_AS = {
     "bpc-157-compounding-pharmacies.html": "Which pharmacies make BPC-157?",
     "hhs-final-peptide-policy.html": "HHS's final peptide policy: what does it allow?",
     "states.html": "Which clinics ship to my state?",
+    "sermorelin-cost.html": "How much does sermorelin cost per month?",
+    "nad-injection-cost.html": "How much do NAD+ injections cost per month?",
     "no-membership-fee.html": "Which clinics charge no membership or consult fee?",
     "cancel-anytime.html": "Which clinics can I cancel anytime?",
     "hsa-fsa-peptide-therapy.html": "Can I use an HSA or FSA card?",
