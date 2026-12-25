@@ -789,7 +789,7 @@ def build(b):
         ]
         if ipa_c:
             rows_cmp.append(
-                f'<tr><td><a href="{esc(ipa_c["price_page"])}">Ipamorelin</a></td><td>{low("Ipamorelin")}</td><td>{mid("Ipamorelin") or "not enough prices"}</td><td>{ipa_c["clinics"]}</td><td>Proposed off 503A bulks list (Dec 15, 2026)</td></tr>'
+                f'<tr><td><a href="{esc(ipa_c["price_page"])}">Ipamorelin</a></td><td>{low("Ipamorelin")}</td><td>{money(ipa_c["typical_usd_per_30_days"]) if ipa_c["typical_usd_per_30_days"] else "not enough prices"}</td><td>{ipa_c["clinics"]}</td><td>Proposed off 503A bulks list (Dec 15, 2026)</td></tr>'
             )
         if cjc_c:
             rows_cmp.append(
