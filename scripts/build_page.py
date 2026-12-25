@@ -270,7 +270,7 @@ OWN_PAGES = ["bpc-157", "tb-500", "mots-c", "kpv", "semax", "ghk-cu", "cjc-1295"
 # The peptides with a page of their own for their FDA record. On 25 Dec 2026 an assistant's search for "FDA <peptide> compounding 503A bulks list
 # status 2026 Pharmacy Compounding Advisory Committee decision" showed neither site for these ten, while each treatment page above was found
 # within two hours of being titled in the words of its cost search.
-FDA_PAGES = ["bpc-157", "tb-500", "mots-c", "semax", "epitalon", "pt-141", "ghk-cu", "cjc-1295", "selank", "ss-31"]
+FDA_PAGES = ["bpc-157", "tb-500", "mots-c", "kpv", "semax", "epitalon", "sermorelin", "pt-141", "ghk-cu", "cjc-1295", "selank", "ss-31"]
 HEAD = ["Treatment", "Lowest", "Middle clinic", "Clinics"]
 # The month the prices were last read, and the treatments most clinics sell with their lowest price: what a search for a treatment's
 # monthly cost online asks (25 Dec 2026: the titles said "open data", and no such search showed this page).
