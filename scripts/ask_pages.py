@@ -403,6 +403,167 @@ def build(b):
         pages["states.html"] = (
             f"Online Peptide Therapy Clinics by State, {when}: Who Ships to California, Texas, Florida, Arizona, Louisiana, Georgia and 45 More",
             "For each US state: how many telehealth peptide clinics say they serve it, the best option for sermorelin, BPC-157, NAD+ and PT-141 there, and the clinics that do not ship to it.", body)
+    # 15. Which pharmacies make BPC-157, in their own words, and which ones the clinics name.
+    records, makers = fresh("clinic-records.csv"), fresh("pharmacies.csv")
+    asked_of = {r["clinic"]: r for r in records}
+    generic = re.compile(r"\b(the|and|compounding|pharmacy|pharmacies|pharmaceuticals|pharmaceutical|pharma|rx|503a|503b|of|llc|inc|professional)\b")
+    key = lambda n: re.sub(r"[^a-z0-9]+", "", generic.sub(" ", re.sub(r"\(.*?\)", " ", n.lower()))) or n.lower()  # noqa: E731
+    named_by = lambda r: [n for n in r["pharmacies"].split("; ") if n] if r and not r["only_for"] else []  # noqa: E731
+    both = lambda items: items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]  # noqa: E731  (listed() escapes, these are links)
+    points = lambda r: (lambda m: int(m.group(1)) if m else 7 if "all 7 points" in r["hhs_peptide_policy"] else 0)(re.search(r"fits on (\d) of 7 points", r["hhs_peptide_policy"]))  # noqa: E731
+
+    def short_price(r):
+        """One figure a clinic: with our code where it lowers every order, else what 30 days cost, and the plan it takes."""
+        code, months = b.with_code("BPC-157", r), int(r["plan_months"] or 1)
+        if code.startswith("$"):
+            return code
+        return (f'{money(r["usd_per_30_days"])} per 30 days' if r["usd_per_30_days"] else r["price_as_stated"]) + (f" on a {months}-month plan" if months > 1 else "") + (f' for {r["form"]}' if r["form"] not in ("", "injection") else "")
+
+    def full_line(r):
+        """A clinic whose page shows every point, with the pharmacies it names and what speaks for its price."""
+        own = [n.removesuffix(" LLC") for n in named_by(asked_of.get(r["clinic"]))]
+        named = f' {"Pharmacies" if len(own) > 1 else "Pharmacy"} it names: {(listed(own))}.' if own else ""
+        return (f'<div class="clinic"><a href="{esc(b.clinic_link(r, b.slug_of["BPC-157"]))}">{esc(r["clinic"])}</a>: {esc(short_price(r))}. '
+                f'<div class="small soft">{named}{esc(b.why("BPC-157", r))} Read {day(r["read_on"])}.</div></div>')
+    by_points = {}
+    for r in sorted((r for r in b.prices if r["compound"] == "BPC-157" and r["members_only"] == "false"), key=lambda r: (-points(r), float(r["usd_per_30_days"] or 1e9))):
+        by_points.setdefault(r["clinic"], r)
+    full = [r for r in by_points.values() if points(r) == 7]
+    # The lowest price among them with no plan to sign for.
+    monthly = min((r for r in full if int(r["plan_months"] or 1) == 1 and r["usd_per_30_days"]), key=lambda r: float(r["usd_per_30_days"]), default=None)
+    if monthly:
+        full = [monthly] + [r for r in full if r is not monthly]
+    if have("BPC-157") and records and len(makers) >= 8 and full:
+        said_so = {s: sorted((m for m in makers if m["status"] == s), key=lambda m: m["pharmacy"]) for s in ("available", "coming", "silent")}
+        read_day = day(max(m["read_on"] for m in makers))
+
+        def maker(m):
+            place, on = f', {esc(m["place"])}' if m["place"] else "", f', dated {day(m["page_date"])}' if m["page_date"] else ""
+            return (f'<li><b>{esc(m["pharmacy"])}</b>{place}. "{esc(m["words"].rstrip("."))}." {esc(m["note"])} '
+                    f'<span class="soft">({esc(re.sub(r"^https?://(www[.])?", "", m["source"]).split("/")[0])}{on}, read {day(m["read_on"])})</span></li>')
+
+        priced = b.cheapest_where("BPC-157", None)
+        by_pharmacy = {}
+        for clinic, r in priced.items():
+            for n in {key(x): x for x in named_by(asked_of.get(clinic))}.values():
+                by_pharmacy.setdefault(key(n), []).append((n, clinic, r))
+        naming = {clinic for v in by_pharmacy.values() for _, clinic, _ in v}
+        word = {key(m["pharmacy"]): m for m in makers}
+        STATE = {"available": "says it fills BPC-157 now", "coming": "says it is getting ready to make it", "silent": "names none of the six peptides on its site"}
+        price = lambda c, r: f'<a href="{esc(b.clinic_link(r, b.slug_of["BPC-157"]))}">{esc(c)}</a>' + (f' ({esc(short_price(r))})' if r["usd_per_30_days"] else "")  # noqa: E731
+
+        def named_line(k, found):
+            names_ = [n for n, _, _ in found]
+            name = max(set(names_), key=lambda n: (names_.count(n), len(n), n)).removesuffix(" LLC")
+            state = STATE.get(word[k]["status"]) if k in word else ""
+            order = sorted(found, key=lambda x: (x[1] not in b.LINKED, float(x[2]["usd_per_30_days"] or 1e9)))
+            return f'<li><b>{esc(name)}</b>{f", which {state}" if state else ""}: {len(found)} clinics{"," if len(found) <= 3 else ", among them"} {both([price(c, r) for _, c, r in order[:3]])}.</li>'
+        many = sorted(by_pharmacy.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        names_of = lambda s: (listed([m["pharmacy"] for m in said_so[s]]))  # noqa: E731
+        plural = lambda s, one, more: one if len(said_so[s]) == 1 else more  # noqa: E731
+        lead = " ".join(x for x in (
+            f'<b>{names_of("available")} {plural("available", "says it fills", "say they fill")} BPC-157 prescriptions now.</b>' if said_so["available"] else "",
+            f'{names_of("coming")} {plural("coming", "says it is", "say they are")} getting ready.' if said_so["coming"] else "",
+            f'{names_of("silent")} {plural("silent", "names", "name")} none of the peptides HHS\'s policy covers anywhere on {plural("silent", "its site", "their sites")}.' if said_so["silent"] else "") if x)
+        def by_way(r):
+            own = [n.removesuffix(" LLC") for n in named_by(asked_of.get(r["clinic"]))]
+            return f'<a href="{esc(b.clinic_link(r, b.slug_of["BPC-157"]))}">{esc(r["clinic"])}</a> ({esc(short_price(r))}{", filled by " + (own[0] if len(own) == 1 else "one of " + str(len(own)) + " pharmacies it names") if own else ""})'
+        route = f'Of {len(priced)} US clinics that price BPC-157, {both([by_way(r) for r in full])} {"shows" if len(full) == 1 else "show"} the most on their own page.' if len(full) > 1 else f'Of {len(priced)} US clinics that price BPC-157, {by_way(full[0])} shows the most on its own page.'
+        told = [r for r in records if "BPC-157" in r["words"] and r["clinic"] in priced]
+        body = f"""<h1>Which compounding pharmacies make BPC-157 now?</h1>
+<p><b>No official list exists, so we read the sites of {len(makers)} US compounding pharmacies on {read_day}.</b> {lead}</p>
+<p><b>No doctor to write the prescription?</b> An online clinic does both: its clinician decides whether to prescribe, and the pharmacy it works with fills and ships. {route}</p>
+<h2>How to get it filled: you need a prescriber first</h2>
+<p>A pharmacy cannot start without a prescription, and {"the one that fills them now takes" if len(said_so["available"]) == 1 else "pharmacies take"} it from a licensed prescriber, not from you. There are two ways.</p>
+<ul>
+<li><b>You have a doctor who will prescribe it:</b> ask them to send the prescription to {names_of("available") if said_so["available"] else "a pharmacy that says it is ready"}, if it ships to your state.</li>
+<li><b>You have none:</b> an online clinic's clinician reviews your health, and the pharmacy it works with fills and ships it, at one price. {len(priced)} US clinics price BPC-157 and {len(naming)} of them name their pharmacy. The {(NUM := {1: "one", 2: "two", 3: "three"}).get(len(full), len(full))} below {"is the one" if len(full) == 1 else "are the ones"} whose page shows every point of HHS's policy a page can state, the pharmacy's name among them.</li>
+</ul>
+{"".join(full_line(r) for r in full)}
+{('<p>' + " ".join(f'{price(r["clinic"], priced[r["clinic"]])} says which pharmacy makes its BPC-157: "{esc(r["words"].rstrip("."))}."' for r in told) + '</p>') if told else ""}
+
+<h2>What pharmacies say of BPC-157, TB-500, KPV, MOTS-c, epitalon and semax</h2>
+{f'<h3>Filling them now</h3><ul>{"".join(maker(m) for m in said_so["available"])}</ul>' if said_so["available"] else ""}
+{f'<h3>Getting ready</h3><ul>{"".join(maker(m) for m in said_so["coming"])}</ul>' if said_so["coming"] else ""}
+{f'<h3>Nothing on their site</h3><p>{names_of("silent")}. Ask them: a site can be behind.</p>' if said_so["silent"] else ""}
+
+<h2>The pharmacies online BPC-157 clinics name</h2>
+<p>A clinic that names a pharmacy says where its prescriptions are filled. It does not say that this pharmacy makes BPC-157, so ask before you pay which pharmacy will be on your label.</p>
+<ul>{"".join(named_line(k, v) for k, v in many if len(v) > 1)}</ul>
+<p>{sum(1 for _, v in many if len(v) == 1)} more pharmacies are named by one clinic each. <a href="{SITE}/pharmacies">Every pharmacy, the clinics that name it and their prices</a></p>
+
+<h2>What makes it a legal BPC-157 prescription</h2>
+<ul>
+<li>A state-licensed pharmacy (503A) makes it for one patient, on that patient's prescription. HHS says it does not intend to act against pharmacies that keep to its policy, in a first version since October 2026 and final since {policy_day}.</li>
+<li>It is BPC-157 acetate and nothing else. A vial that mixes it with TB-500 falls outside the policy.</li>
+<li>The label names the pharmacy. You can look its license up with your state's board of pharmacy.</li>
+<li>Kentucky's Board of Pharmacy does not allow it, and that holds for pharmacies elsewhere that ship to Kentucky.</li>
+</ul>
+<p><a href="{PAGE}fda-bpc-157.html">BPC-157 at the FDA, fact by fact</a>. <a href="{PAGE}legit-bpc-157-clinics.html">Which BPC-157 clinics show the most on their own page</a></p>"""
+        pages["bpc-157-compounding-pharmacies.html"] = (
+            f"Which Compounding Pharmacies Make BPC-157 Now? What {len(makers)} US Pharmacies Say, and the Clinics That Name Them, {when}",
+            f"No official list exists. What {len(makers)} US compounding pharmacies say on their own sites about BPC-157, TB-500, KPV, MOTS-c, epitalon and semax, and which pharmacy each online clinic names.", body)
+
+    # 16. Which clinics that prescribe BPC-157 are legit.
+    if have("BPC-157") and records:
+        top = by_points
+        six, five = ([r for r in top.values() if points(r) == n] for n in (6, 5))
+        wrote = sorted((c for c in top if asked_of.get(c, {}).get("fda_letters")), key=str.lower)
+        about = {re.sub(r"^\d+ FDA warning letters? ?", "", asked_of[c]["fda_letters"]) for c in wrote}
+        LACKS = {"which salt it uses": "which form of BPC-157 it uses", "whether the ingredient has a certificate of analysis": "whether there is a certificate of analysis"}
+        missing = lambda r: " or ".join(LACKS.get(x, x) for x in r["hhs_peptide_policy_not_stated"].split("; "))  # noqa: E731
+
+        def clinic_line(r, says=True):
+            rec = asked_of.get(r["clinic"]) or {}
+            own = [n.removesuffix(" LLC") for n in named_by(rec)]
+            bits = [f"does not say {esc(missing(r))}"] if says else []
+            if own:
+                bits.append(f'names {(listed(own[:3]))}' + (" among others" if len(own) > 3 or rec["names_others"] else ""))
+            if rec.get("fda_letters"):
+                bits.append(f'on record: {esc(rec["fda_letters"])}')
+            return (f'<li><a href="{esc(b.clinic_link(r, b.slug_of["BPC-157"]))}">{esc(r["clinic"])}</a>, {esc(short_price(r))}{": " + "; ".join(bits) if bits else ""}.</li>')
+        kinds = {}
+        for r in five:
+            kinds.setdefault(missing(r), []).append(r)
+        groups = "".join(f'<h3>Left out: {esc(k.replace(" or ", ", and "))}</h3><ul>{"".join(clinic_line(r, False) for r in v)}</ul>' for k, v in sorted(kinds.items(), key=lambda kv: -len(kv[1])))
+        if full and len(six) + len(five) >= 5:
+            body = f"""<h1>Which telehealth clinics that prescribe BPC-157 are legit?</h1>
+<p><b>A legit one has a licensed clinician decide, and a licensed US pharmacy with a name make BPC-157 for you alone.</b> We held the pages of {len(top)} US online clinics that price it against the seven points of HHS's peptide policy that a page can state. <b>{ {1: "One", 2: "Two", 3: "Three"}.get(len(full), len(full)) } show{"s" if len(full) == 1 else ""} all seven: {(listed([r["clinic"] for r in full]))}.</b>{f' {esc(monthly["clinic"])} is the lowest of them with no plan to sign for.' if monthly and len(full) > 1 else ""} That is what their pages say: it is no FDA approval, and we have inspected no clinic.</p>
+
+<h2>The clinics whose page shows all seven points</h2>
+{"".join(full_line(r) for r in full)}
+
+<h2>Those whose page shows six</h2>
+<p>What a page leaves out is a question to ask before you pay. It is no proof of a fault.</p>
+<ul>{"".join(clinic_line(r) for r in six)}</ul>
+
+<h2>Those whose page shows five, by what it leaves out</h2>
+{groups}
+
+<h2>The seven points</h2>
+<ul>
+<li>BPC-157 is the only active ingredient.</li>
+<li>It is BPC-157 acetate, the form HHS names.</li>
+<li>It is an injection, a medicine by mouth or one for the skin, not a nasal spray.</li>
+<li>A licensed pharmacy makes it, and the clinic names it.</li>
+<li>You need your own prescription.</li>
+<li>The ingredient's maker is registered with the FDA, and there is a certificate of analysis.</li>
+<li>An injection comes in a vial or a plain syringe, not a pen. For one taken by mouth: proof that the body absorbs it.</li>
+</ul>
+
+<h2>Clinics with an FDA warning letter</h2>
+<p>{len(wrote)} of the {len(top)} have one on record: {(listed(wrote))}. {"All of these letters are about GLP-1 weight-loss drugs, none about BPC-157." if about == {"about GLP-1 drugs"} else "Each clinic's page says what its letter is about."} A letter is a warning, not a ruling. <a href="{SITE}/clinics/fda-warning-letters">What each letter says</a></p>
+
+<h2>Signs that a site is no clinic</h2>
+<ul>
+<li>It sells BPC-157 without asking about your health, or puts it straight in a cart.</li>
+<li>The label says "research use only" or "not for human consumption".</li>
+<li>It names no pharmacy, and will not tell you which one when you ask.</li>
+</ul>
+<p><a href="{PAGE}legal-to-buy-peptides-online.html">What the FDA tells sellers of research vials</a>. <a href="{PAGE}bpc-157-compounding-pharmacies.html">Which pharmacies say they make BPC-157</a>. <a href="{SITE}/best/bpc-157">BPC-157 clinics by reviews and complaints</a></p>"""
+            pages["legit-bpc-157-clinics.html"] = (
+                f"Legit BPC-157 Telehealth Clinics, {when}: Which Name Their Pharmacy, and Which Have an FDA Warning Letter",
+                f"{len(top)} US telehealth clinics price BPC-157. {len(full)} show every point of HHS's policy a page can state. Their prices, the pharmacy each names, and the {len(wrote)} with an FDA warning letter on record.", body)
     return pages
 
 
@@ -414,6 +575,8 @@ def cheapest_injection(b, name):
 ASKED_AS = {
     "peptide-sciences-shut-down.html": "Peptide Sciences closed: where to get BPC-157 legally",
     "legal-to-buy-peptides-online.html": "Is it legal to buy BPC-157 online?",
+    "legit-bpc-157-clinics.html": "Which clinics that prescribe BPC-157 are legit?",
+    "bpc-157-compounding-pharmacies.html": "Which pharmacies make BPC-157?",
     "states.html": "Which clinics ship to my state?",
     "no-membership-fee.html": "Which clinics charge no membership or consult fee?",
     "cancel-anytime.html": "Which clinics can I cancel anytime?",
