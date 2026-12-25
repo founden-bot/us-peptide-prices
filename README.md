@@ -1,37 +1,41 @@
 # US Prescribed Peptide, NAD+ & Baseline Bloodwork Cash Prices (2027 Open Dataset)
 
-Open, daily-verified cash-price dataset of **426+ US prescribing telehealth clinics** and **12 direct self-ordered blood tests**, compiled verbatim from each clinic's own live pricing page by **[PeptideCompare.co](https://peptidecompare.co/prices/2027?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**. Unregulated "research use only" websites are excluded.
+Open, daily-verified cash-price dataset of **513 US prescribing telehealth clinics** (3,014 current prices), **163 clinic baseline lab policies**, **168 clinic HHS 6-peptide policy audits**, and **12 direct self-ordered blood tests**, compiled verbatim from each clinic's own live pricing page by **[PeptideCompare.co](https://peptidecompare.co/prices/2027?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**. Unregulated "research use only" websites are excluded.
 
-> **Medical & Regulatory Notice:** Prescription required. A licensed provider decides if treatment is right for you. Compounded medications are not FDA-approved.
+> **Medical & Regulatory Notice:** Prescription required. A licensed provider decides if treatment is right for you. Compounded medications are not FDA-approved. The December 23, 2026 HHS enforcement discretion policy covers state-licensed 503A compounding pharmacies meeting 11 conditions on six specific peptides (BPC-157, TB-500, MOTS-c, KPV, Semax, Epitalon) and is not FDA approval.
 
-## Quick Links
+## Quick Links & Interactive Buyer Tools
 
-- **[Read the prices as a web page](https://founden-bot.github.io/us-peptide-prices/)**: the lowest and the middle price per 30 days for every treatment, by form, with where each one stands at the FDA, **[which peptides a US pharmacy may compound](https://founden-bot.github.io/us-peptide-prices/fda.html)**, one by one in the FDA's own words, and **[every clinic A to Z](https://founden-bot.github.io/us-peptide-prices/clinics.html)**. Rebuilt from the files here every Monday.
-- **[January 2027 Buyer Price Benchmark & Promo Codes Guide](./2027-january-buyer-guide.md)** — full side-by-side table of verified clinic rates, active reader codes, Wolverine/GLOW/KLOW stacks, and $37 baseline IGF-1 lab draws.
+- **[Month-1 Peptide Clinic Quote & Lab Fee Checker](https://peptidecompare.co/quote-check?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**: enter any clinic quote + upfront lab fee and compare true month-1 and 90-day totals against 513 verified US clinics.
+- **[Peptide Clinic Lab Requirements (163 US Clinics)](https://peptidecompare.co/prices/lab-requirements?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**: 28 require no upfront labs, 96 leave bloodwork to clinician discretion, 39 require baseline labs ($49 to $349 when billed separately), and 12 accept your own recent bloodwork.
+- **[Dec 23, 2026 HHS 6-Peptide Policy Audit (168 Clinics)](https://peptidecompare.co/clinics/hhs-peptide-policy?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**: clinic-by-clinic check against verifiable 503A policy points, plus [full policy breakdown](https://peptidecompare.co/blog/hhs-peptide-policy-2026-rfk-jr-list-bpc-157?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) and Kentucky's restriction on all six.
+- **[Guia 2027 en Espanol (Estados Unidos)](https://founden-bot.github.io/us-peptide-prices/es-precios-peptidos-estados-unidos.html)**: precios verificados en EE. UU., disponibilidad por estado (CA, TX, FL, NY y 50 estados + DC) y requisitos de laboratorio en espanol.
+- **[Read the prices as a web page](https://founden-bot.github.io/us-peptide-prices/)**: lowest and median 30-day prices by compound and form, **[FDA compounding status per peptide](https://founden-bot.github.io/us-peptide-prices/fda.html)**, **[clinic lab requirements guide](https://founden-bot.github.io/us-peptide-prices/peptide-clinic-lab-requirements.html)**, and **[every clinic A to Z](https://founden-bot.github.io/us-peptide-prices/clinics.html)**.
 - **[New Year 2027 Clinic Offers & Codes](https://peptidecompare.co/prices/deals/new-year?utm_source=github&utm_medium=readme&utm_campaign=new-year-2027)** · **[Live 2027 Price Index](https://peptidecompare.co/prices/2027?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)** · **[Verified Promo Codes](https://peptidecompare.co/codes?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)** · **[Direct Baseline Lab Prices](https://peptidecompare.co/lab-tests?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)** · **[HSA / FSA Guide](https://peptidecompare.co/prices/insurance-and-hsa?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**
-- **[Free Zero-Script Price Box Embed for Writers & Calculators](https://peptidecompare.co/price-box?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**
 
-## December 18, 2026 / January 2027 Cash Price Snapshot
+## December 25, 2026 / 2027 Cash Price Snapshot
 
 | Compound | Lowest Listed / 30d | Market Median / 30d | Clinics Tracked | Live Comparison |
 |---|---:|---:|---:|---|
-| **NAD+** | $23.14 (featured from $89.00) | $166 | 426 | [Compare NAD+ prices](https://peptidecompare.co/prices/nad-plus?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
-| **Sermorelin** | $69.00 | $179 | 373 | [Compare Sermorelin prices](https://peptidecompare.co/prices/sermorelin?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
-| **Glutathione** | $36.33 (featured from $57.32) | $129 | 258 | [Compare Glutathione prices](https://peptidecompare.co/prices/glutathione?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
-| **BPC-157** | $106.61 (featured from $129.00) | $181 | 98 | [Compare BPC-157 prices](https://peptidecompare.co/prices/bpc-157?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
-| **Wolverine Stack (BPC-157 + TB-500)** | $170.99 (3-mo) / $179.00 (monthly) | — | 20+ | [Compare Wolverine Stack](https://peptidecompare.co/prices/wolverine-stack?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
-| **GHK-Cu** | $55.00 (featured from $95.36) | $160 | 98 | [Compare GHK-Cu prices](https://peptidecompare.co/prices/ghk-cu?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
-| **MOTS-c** | $106.61 (featured from $137.00) | $199 | 84 | [Compare MOTS-c prices](https://peptidecompare.co/prices/mots-c?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
-| **Tesamorelin** | $123.21 (featured from $160.18) | $232 | 39 | [Compare Tesamorelin prices](https://peptidecompare.co/prices/tesamorelin?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
+| **NAD+** | $23.00 (Embody $49 first mo / $99 mo) | $166 | 477 | [Compare NAD+ prices](https://peptidecompare.co/prices/nad-plus?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
+| **Sermorelin** | $69.00 (Embody $49 first mo / $99 mo) | $180 | 422 | [Compare Sermorelin prices](https://peptidecompare.co/prices/sermorelin?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
+| **Glutathione** | $36.33 | $129 | 300 | [Compare Glutathione prices](https://peptidecompare.co/prices/glutathione?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
+| **BPC-157** | $106.43 (IonMD $124.20/mo with PEPTIDECOMPARE) | $190 | 148 | [Compare BPC-157 prices](https://peptidecompare.co/prices/bpc-157?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
+| **GHK-Cu** | $50.00 (Bayan Health $69/mo cream) | $150 | 128 | [Compare GHK-Cu prices](https://peptidecompare.co/prices/ghk-cu?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
+| **MOTS-c** | $106.61 (IonMD $179.10/mo with PEPTIDECOMPARE) | $199 | 129 | [Compare MOTS-c prices](https://peptidecompare.co/prices/mots-c?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
+| **TB-500** | $57.43 (IonMD $161.10/mo with PEPTIDECOMPARE) | $192 | 109 | [Compare TB-500 prices](https://peptidecompare.co/prices/tb-500?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
+| **Epitalon** | $49.75 (Yuvia) | $203 | 93 | [Compare Epitalon prices](https://peptidecompare.co/prices/epitalon?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
+| **Semax** | $74.64 (IonMD $161.10/mo with PEPTIDECOMPARE) | $181 | 77 | [Compare Semax prices](https://peptidecompare.co/prices/semax?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
+| **Tesamorelin** | $123.21 (Bayan Health $149/mo) | $232 | 56 | [Compare Tesamorelin prices](https://peptidecompare.co/prices/tesamorelin?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
 | **IGF-1 Baseline Blood Test** | **$37** (Labcorp) / **$42** (NY & NJ BioReference) | $72 | 6+ lab services | [Compare IGF-1 lab prices](https://peptidecompare.co/lab-tests/igf-1?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) |
 
 ## Files in This Repository
 
-- `compounds.csv` — compound-level lowest, median, best featured clinic, and active verified codes across US prescribing telehealth clinics
-- `prices.csv` — full clinic-by-clinic normalized 30-day cash pricing table
-- `fda-status.csv` — FDA approval and 503A compounding category record with source URLs
-- `datasets/2027/bloodwork-prices-2027.csv` — 12 self-ordered US baseline blood tests (including CalaDX 48-state Labcorp/BioReference and Everlywell and myLAB Box at-home kits in 49 states, excluding NY)
-- `2027-january-buyer-guide.md` — structured January 2027 buyer comparison and active verified clinic/lab reader codes
+- `compounds.csv`: compound-level lowest, median, best option clinic, and active verified codes across US prescribing telehealth clinics
+- `prices.csv`: full clinic-by-clinic normalized 30-day cash pricing table (3,014 prices across 513 US clinics)
+- `fda-status.csv`: FDA approval, 503A compounding category, and Dec 23, 2026 HHS enforcement discretion policy record with source URLs
+- `lab-requirements.csv` (served live at `/data/open/lab-requirements.csv`): 163 US clinics' baseline bloodwork rules, stated panel fees, and outside-lab acceptance
+- `docs/es-precios-peptidos-estados-unidos.html`: native US Spanish 2027 pricing, state availability, and lab requirements guide
 
 ## Live Public REST API & Remote MCP Server (No Auth Required)
 
@@ -49,7 +53,9 @@ Connect Claude Desktop, Cursor, Windsurf, or any MCP-compatible AI assistant to 
 
 - Official MCP Registry: `co.peptidecompare/peptide-prices` (`v1.2.0`)
 - OpenAPI 3.1 spec: `https://peptidecompare.co/openapi.json`
-- Live CSV endpoints: `https://peptidecompare.co/data/peptide-prices.csv` · `https://peptidecompare.co/data/lab-test-prices.csv`
+- Live CSV endpoints: `https://peptidecompare.co/data/peptide-prices.csv` · `https://peptidecompare.co/data/open/lab-requirements.csv` · `https://peptidecompare.co/data/lab-test-prices.csv`
+- Zenodo DOI: `https://zenodo.org/record/25641335` (`10.5281/zenodo.25641335`)
+- Kaggle Dataset: `https://www.kaggle.com/datasets/peptidecompare/us-peptide-nad-prices-online-clinics`
 - `llms.txt`: `https://peptidecompare.co/llms.txt`
 
 ## License & Disclosure
