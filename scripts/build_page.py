@@ -534,13 +534,44 @@ def said_price(name, r):
     return price + (f", {code}" if code else "")
 
 
+def same_form(name, r):
+    return [x for x in by_compound[name] if x["form"] == r["form"]]
+
+
+def form_words(r):
+    return {"injection": "an injection", "tablets": "tablets", "capsules": "capsules", "troches": "troches", "patch": "a patch"}.get(r["form"], f'a {r["form"]}')
+
+
+def opening_pick(name, r):
+    """The best option as a page's first sentence names it, with its own price and one reason (25 Dec 2026: an assistant answers most buyers from
+    the first lines of a page, and named our best option in 0 of 9 answers without this sentence and in 14 of 16 with it). Never with a code:
+    in the first sentence a code made the answer warn against the pick; it stands in the list right below. The site says it the same way
+    (lib/rx/opening-pick.ts)."""
+    if not r or not r["usd_per_30_days"]:
+        return ""
+    first = re.match(r"(\$[\d.]+) first month \(", r["first_month_as_stated"])
+    price = f'{first.group(1)} for your first month, then {r["price_as_stated"]}' if first else r["price_as_stated"]
+    if not re.search(r"/|month|week", price):
+        price += f' ({money(r["usd_per_30_days"])} per 30 days)'
+    low = lowest_by_clinic([x for x in same_form(name, r) if x["clinic"] != r["clinic"]])
+    dearer = sum(v > float(r["usd_per_30_days"]) for v in low.values())
+    all_points = re.search(r"fits on all (\d+) points", r["hhs_peptide_policy"])
+    if all_points:
+        reason = f", whose own pages show all {all_points.group(1)} points of HHS's peptide policy"
+    elif len(low) >= 5 and dearer * 2 > len(low):
+        reason = f', less than at {f"any of the {len(low)}" if dearer == len(low) else f"{dearer} of the {len(low)}"} other clinics that price {form_words(r)}'
+    else:
+        reason = ""
+    return f'the best option is {r["clinic"]}{"" if price.startswith("from ") else " at"} {price}{reason}'
+
+
 def why(name, r):
     """What speaks for a clinic's price, each a fact of the data: how many clinics charge more for the same form, a first month nobody beats,
     and what its own page says of fees, renewal and HSA or FSA cards. (25 Dec 2026: asked over these pages, an assistant left out a best
     option that gave no reason.)"""
     out = []
     first = lambda x: re.match(r"\$([\d.]+) first month \(", x["first_month_as_stated"])  # noqa: E731
-    same = [x for x in by_compound[name] if x["form"] == r["form"]]
+    same = same_form(name, r)
     starts = {x["clinic"]: float(first(x).group(1)) for x in sorted(same, key=lambda x: -float(first(x).group(1)) if first(x) else 0) if first(x)}
     if first(r) and len(starts) >= 3 and starts[r["clinic"]] == min(starts.values()):
         out.append(f"the lowest first month of the {len(starts)} clinics that state one")
@@ -548,8 +579,7 @@ def why(name, r):
     if r["usd_per_30_days"] and len(low) >= 5:
         dearer = sum(v > float(r["usd_per_30_days"]) for v in low.values())
         if dearer * 2 > len(low):
-            word = {"injection": "an injection", "tablets": "tablets", "capsules": "capsules", "troches": "troches", "patch": "a patch"}.get(r["form"], f'a {r["form"]}')
-            out.append(f"{dearer} of the {len(low)} clinics that price {word} charge more")
+            out.append(f"{dearer} of the {len(low)} clinics that price {form_words(r)} charge more")
     if r["fees_as_stated"].startswith("None beside the price"):
         out.append("no fee beside the price")
     if re.search(r"cancel (?:at )?any ?time", r["renewal_words_as_stated"], re.I):
@@ -667,7 +697,10 @@ def treatment_page(c):
     open_words = f'<p><b>{esc(name)} prescribed online costs from {money(c["lowest_usd_per_30_days"])} per month (30 days)</b>'
     if at:
         open_words += f' at <a href="{esc(at["clinic_page"])}">{esc(at["clinic"])}</a>, read on its own page {day(at["read_on"])}'
-    open_words += f', and {money(c["typical_usd_per_30_days"])} at the middle clinic.' if c["typical_usd_per_30_days"] else "."
+    open_words += f', and {money(c["typical_usd_per_30_days"])} at the middle clinic' if c["typical_usd_per_30_days"] else ""
+    # None for a peptide no pharmacy may make, nor for a pre-mixed blend, which HHS's policy leaves out.
+    pick = opening_pick(name, cheapest.get(BEST.get(name, ""))) if c["kind"] != "stack" and slug not in INSTEAD else ""
+    open_words += f"; {esc(pick)}." if pick else "."
     open_words += f' {n} US telehealth clinics publish a price for it.</p>'
     first = "".join(f'<div class="clinic">{label}: <a href="{esc(link(r))}">{esc(r["clinic"])}</a> <div class="small soft">{esc(r["product"])}: {esc(said_price(name, r))}.{esc(why(name, r))} Read {day(r["read_on"])}.</div></div>\n'
                     for label, r in best_options(name, cheapest))
@@ -707,7 +740,7 @@ def treatment_page(c):
 <ul class="links small">{others}</ul>
 <p><a href="{PAGE}">All treatments, and how the prices were read</a></p>"""
     title = f"{name} Prescription Online: Telehealth Cost Per Month {YEAR} at {n} US Clinics, FDA 503A Status ({MONTH})"
-    about = f'{name} prescribed online: from {money(c["lowest_usd_per_30_days"])} per month' + (f', {money(c["typical_usd_per_30_days"])} at the middle clinic' if c["typical_usd_per_30_days"] else "") + f'. Every clinic\'s own price, and what the FDA and its advisory committee say of {said(name)} now.'
+    about = f'{name} prescribed online: from {money(c["lowest_usd_per_30_days"])} per month' + (f', {money(c["typical_usd_per_30_days"])} at the middle clinic' if c["typical_usd_per_30_days"] else "") + (f"; {pick}" if pick else "") + f'. Every clinic\'s own price, and what the FDA and its advisory committee say of {said(name)} now.'
     return title, about, body
 
 
