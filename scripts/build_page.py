@@ -476,16 +476,17 @@ except Exception:  # noqa: BLE001
 
 # The codes that take something off a clinic's price today, as PeptideCompare.co's own file lists them: (treatment, clinic) -> (code, terms).
 # Read at each build and never kept in the data files, since a code ends. One without terms is left out.
-CODES = {}
+CODES, BEST = {}, {}
 try:
     with urllib.request.urlopen(urllib.request.Request(f"{SITE}/data/peptide-prices.csv", headers={"User-Agent": "us-peptide-prices build (github.com/founden-bot/us-peptide-prices)"}), timeout=60) as r:
         for row in csv.DictReader(r.read().decode().splitlines()):
+            BEST[row["compound"]] = row.get("best_linked_clinic") or ""
             for part in filter(None, (row.get("active_reader_codes") or "").split("; ")):
                 clinic, code, terms = (part.split(": ", 2) + ["", ""])[:3]
                 if terms:
                     CODES[(row["compound"], clinic)] = (code, terms)
 except Exception:  # noqa: BLE001
-    CODES = {}
+    CODES, BEST = {}, {}
 
 
 def with_code(name, r):
@@ -498,6 +499,30 @@ def with_code(name, r):
         full = float(monthly.group(1))
         return f'{money(round(full * (100 - int(off.group(1))) / 100, 2))}/mo with code {code}, {money(full)}/mo without it'
     return f"code {code}: {terms}"
+
+
+def said_price(name, r):
+    """What a reader pays at a clinic: with its code where one comes off every order, and a first month that costs less said before the rest."""
+    code = with_code(name, r)
+    if code.startswith("$"):
+        return code
+    first = re.match(r"(\$[\d.]+) first month \(", r["first_month_as_stated"])
+    price = f'{first.group(1)} for your first month, then {r["price_as_stated"]}' if first else r["price_as_stated"]
+    if r["usd_per_30_days"] and not re.search(r"/|month|week", price):
+        price += f' ({money(r["usd_per_30_days"])} per 30 days)'
+    return price + (f", {code}" if code else "")
+
+
+def best_options(name, cheapest):
+    """The clinics to look at first: PeptideCompare.co's best option, one whose code comes off every order, and the lowest price."""
+    out = []
+    ranked = list(cheapest.values())
+    for label, r in [("Best option", cheapest.get(BEST.get(name, ""))),
+                     ("With a reader code", next((r for r in ranked if with_code(name, r).startswith("$")), None)),
+                     ("Lowest per month", next((r for r in ranked if r["usd_per_30_days"]), None))]:
+        if r and all(r is not o for _, o in out):
+            out.append((label, r))
+    return out
 
 
 def short_policy(words):
@@ -514,12 +539,11 @@ def treatment_page(c):
     for r in sorted(found, key=lambda r: float(r["usd_per_30_days"] or 1e9)):
         if r["members_only"] == "false":
             cheapest.setdefault(r["clinic"], r)
+    link = lambda r: r["clinic_page"] + "/" + slug if r["clinic_page"] + "/" + slug in SITE_PAGES else r["clinic_page"]  # noqa: E731
     line = []
     for clinic, r in cheapest.items():
-        own = r["clinic_page"] + "/" + slug
-        url = own if own in SITE_PAGES else r["clinic_page"]
-        code = with_code(name, r)
-        bits = [f'{r["product"]}: {code}'] if code.startswith("$") else [f'{r["product"]}: {r["price_as_stated"]}', *filter(None, [code])]
+        url = link(r)
+        bits = [f'{r["product"]}: {said_price(name, r)}']
         if r["fee_beside_price"]:
             bits.append(r["fee_beside_price"])
         if r["hhs_peptide_policy"]:
@@ -534,6 +558,8 @@ def treatment_page(c):
         open_words += f' at <a href="{esc(at["clinic_page"])}">{esc(at["clinic"])}</a>, read on its own page {day(at["read_on"])}'
     open_words += f', and {money(c["typical_usd_per_30_days"])} at the middle clinic.' if c["typical_usd_per_30_days"] else "."
     open_words += f' {n} US telehealth clinics publish a price for it.</p>'
+    first = "".join(f'<div class="clinic">{label}: <a href="{esc(link(r))}">{esc(r["clinic"])}</a><div class="small soft">{esc(r["product"])}: {esc(said_price(name, r))}. Read {day(r["read_on"])}.</div></div>\n'
+                    for label, r in best_options(name, cheapest))
     best = f"{SITE}/best/{slug}"
     where = [f'<a href="{esc(c["price_page"])}">Today\'s {esc(said(name))} prices, with the codes that lower them</a>']
     if best in SITE_PAGES:
@@ -557,7 +583,8 @@ def treatment_page(c):
     others = " ".join(f'<li><a href="{PAGE}{slug_of[o["compound"]]}.html">{esc(o["compound"])}</a></li>' for o in compounds if slug_of[o["compound"]] in OWN_PAGES and o is not c)
     body = f"""<h1>{esc(name)}: cost per month at {n} US telehealth clinics, and {"what the FDA says" if c["kind"] == "stack" else "its FDA 503A status"}</h1>
 {open_words}
-{where_html}
+<h2>Best options for {esc(said(name))}</h2>
+{first}{where_html}
 
 {legal}
 
