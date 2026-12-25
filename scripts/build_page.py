@@ -481,7 +481,8 @@ except Exception:  # noqa: BLE001
     SITE_PAGES = set()
 
 # The codes that take something off a clinic's price today, as PeptideCompare.co's own file lists them: (treatment, clinic) -> (code, terms).
-# Read at each build and never kept in the data files, since a code ends. One without terms is left out.
+# Read at each build and never kept in the data files, since a code ends. One whose terms do not say what it comes off (an order, a plan, a
+# month) is left out: on 25 Dec 2026 a bare "25% off" stood beside a vial, and it was off the clinic's membership.
 CODES, BEST = {}, {}
 try:
     with urllib.request.urlopen(urllib.request.Request(f"{SITE}/data/peptide-prices.csv", headers={"User-Agent": "us-peptide-prices build (github.com/founden-bot/us-peptide-prices)"}), timeout=60) as r:
@@ -489,7 +490,7 @@ try:
             BEST[row["compound"]] = row.get("best_linked_clinic") or ""
             for part in filter(None, (row.get("active_reader_codes") or "").split("; ")):
                 clinic, code, terms = (part.split(": ", 2) + ["", ""])[:3]
-                if terms:
+                if re.search(r"order|purchase|plan|renewal|month", terms):
                     CODES[(row["compound"], clinic)] = (code, terms)
 except Exception:  # noqa: BLE001
     CODES, BEST = {}, {}
@@ -593,10 +594,15 @@ def best_per_treatment():
         if not r or slug not in OWN_PAGES:
             continue
         lowest = next((x for x in cheapest.values() if x["usd_per_30_days"]), None)
+        # The lowest price of the same form, where the lowest of all is another form (tablets beside an injection).
+        same = [x for x in by_compound[name] if x["form"] == r["form"] and x["members_only"] == "false" and x["usd_per_30_days"]]
+        near = min(same, key=lambda x: float(x["usd_per_30_days"])) if same else None
         # A cheaper price for another form is another product: say which.
         as_form = f' ({FORM_WORDS.get(lowest["form"], lowest["form"])})' if lowest and lowest["form"] != r["form"] else ""
         other = ("" if lowest is None or lowest is r else
                  f' Lowest per month: <a href="{esc(clinic_link(lowest, slug))}">{esc(lowest["clinic"])}</a>, {esc(said_price(name, lowest))}{esc(as_form)}.')
+        if near and as_form and near["clinic"] != r["clinic"]:
+            other += f' Lowest for {FORM_WORDS.get(r["form"], r["form"])}: <a href="{esc(clinic_link(near, slug))}">{esc(near["clinic"])}</a>, {esc(said_price(name, near))}.'
         out.append(f'<div class="clinic"><a href="{PAGE}{slug}.html">{esc(name)}</a>: <a href="{esc(clinic_link(r, slug))}">{esc(r["clinic"])}</a>, {esc(said_price(name, r))}.'
                    f'<div class="small soft">{esc(why(name, r).strip())}{other} Read {day(r["read_on"])}.</div></div>')
     return ("<h2>Best option for each treatment</h2>\n<p>One clinic to look at first for each, with what a month costs there and what speaks for it. The treatment's name opens every clinic's price.</p>\n"
