@@ -335,9 +335,12 @@ clinics_body = f"""<h1>{clinic_count} US online clinics that prescribe peptides 
 
 # Where each treatment stands with the FDA, grouped by the standing the file gives it. The group's explanation says what that
 # standing means; what is true of one treatment (dates, votes, limits) comes from its own row.
+# The site's own words for a standing under HHS's policy changed once ("Allowed under", "Covered by"), and a group matched by the old words
+# would drop its six peptides from the count of what a pharmacy may fill: it is found in the file by the policy's name.
+HHS_STANDING = next((r["standing"] for r in fda.values() if "HHS's Dec 2026 policy" in r["standing"]), "Covered by HHS's Dec 2026 policy, not FDA-approved")
 GROUPS = [
     ("Compoundable as an approved drug's ingredient", "A pharmacy may compound it because it is the active ingredient of a drug the FDA approved, still sold or not."),
-    ("Allowed under HHS's Dec 2026 policy", "Not on the FDA's list of allowed ingredients. HHS, the department the FDA belongs to, says it does not intend to act against state-licensed pharmacies that compound it on prescription within the limits of its policy, until an FDA rule decides. The product may hold no other active ingredient, so a blend falls outside it."),
+    (HHS_STANDING, "Not on the FDA's list of allowed ingredients. HHS, the department the FDA belongs to, says it does not intend to act against state-licensed pharmacies that compound it on prescription within the limits of its policy, until an FDA rule decides. The product may hold no other active ingredient, so a blend falls outside it."),
     ("FDA Category 1: under review, compounding tolerated", "The FDA is still evaluating it and says it does not intend to act against pharmacies that compound it meanwhile, if its conditions are met."),
     ("Depends on the route", "The answer differs between an injection and a cream, spray or capsule."),
     ("No route for pharmacies to compound it", "It is on no FDA list, no approved drug contains it, and no policy covers it."),
@@ -354,7 +357,8 @@ price_of = {c["compound"]: c for c in treatments}
 def fda_entry(r):
     name = r["compound"]
     summary = r["compounding_503a_summary"].replace("limited to the form and routes below and eleven conditions", "only in the forms and routes that policy names, under eleven conditions")
-    lines = [f"<p>{esc(summary)}</p>"]
+    # The answer first, in the words people and assistants ask it (legal_now, since 25 Dec 2026); the longer summary where an older file has none.
+    lines = [f"<p>{esc(r.get('legal_now') or summary)}</p>"]
     words = re.sub(r"\s+", " ", r["fda_words"].replace("**", "")).strip()
     if words:
         lines.append(f'<p class="small soft">The FDA\'s words: "{esc(words)}" ({esc(re.sub(r"^https?://(www[.])?", "", r["fda_source"]))}, read {day(r["fda_read_on"])})</p>')
@@ -372,7 +376,7 @@ def fda_entry(r):
         n = int(c["clinics"])
         more += f' <a href="{esc(c["price_page"])}">{n} US online clinic{"s sell" if n != 1 else " sells"} it on prescription</a>{low}.'
     lines.append(f'<p class="small">{more}</p>')
-    return f'<h3>{esc(name)}</h3>\n' + "\n".join(lines)
+    return f'<h3>{esc(name)}: FDA 503A status</h3>\n' + "\n".join(lines)
 
 
 def listed(names):
@@ -381,6 +385,7 @@ def listed(names):
 
 
 PROPOSAL = "https://peptidecompare.co/blog/fda-proposal-cjc-1295-ipamorelin-thymosin-alpha-1-december-2026"
+MEETING = "https://peptidecompare.co/blog/fda-peptide-meeting-february-2027-ghk-cu-ll-37-dihexa"
 POLICY = "https://peptidecompare.co/blog/hhs-peptide-policy-2026-rfk-jr-list-bpc-157"
 
 
@@ -418,12 +423,26 @@ if final:
 fda_checked = max(r["checked_on"] for r in fda_rows)
 # The question people type ("are peptides legal now", "which 6 peptides are legal now"), answered first and counted from the rows: a
 # treatment has a route when a pharmacy may compound it in at least one form, or when it is itself an FDA-approved product.
-ROUTES = ("Compoundable as an approved drug's ingredient", "Allowed under HHS's Dec 2026 policy", "FDA Category 1: under review, compounding tolerated", "Depends on the route")
+ROUTES = ("Compoundable as an approved drug's ingredient", HHS_STANDING, "FDA Category 1: under review, compounding tolerated", "Depends on the route")
 fillable = [r for r in fda_rows if r["standing"] in ROUTES or r["fda_approved_products"]]
 legal_now = (f"<p><b>Many are, with a prescription.</b> A licensed US pharmacy can fill one for {len(fillable)} of these {len(fda_rows)} today, in at least one form."
              + (f" That takes in {listed([n for n, _ in final])}: since {day(on_final)} HHS says it does not intend to act against pharmacies that make them. The FDA has approved none of these {len(final)}." if final else "")
              + ' <a href="https://peptidecompare.co/compounds">Each one with what clinics charge today</a></p>')
-fda_body = f"""<h1>Are peptides legal now in the US? The FDA standing of {len(fda_rows)}, one by one</h1>
+# What the FDA's advisory committee said of each, newest first, with the meeting ahead on top: the "decision" people look up by a peptide's name.
+def committee_day(words):
+    m = re.match(r"On (\d{1,2} \w+ \d{4}) ", words)
+    return dt.datetime.strptime(m.group(1), "%d %B %Y").date().isoformat() if m else ""
+
+
+said_by_committee = sorted([(committee_day(r["advisory_committee"]), r) for r in fda_rows if r.get("advisory_committee")], key=lambda x: x[0], reverse=True)
+ahead = [r["compound"] for on, r in said_by_committee if on > fda_checked]
+committee = ""
+if said_by_committee:
+    lead = (f"<p>Next up: {listed(ahead)}, on 17 and 18 February 2027." + (f' <a href="{MEETING}">What that meeting can change, and what clinics charge now</a>' if answers(MEETING) else "") + "</p>") if ahead else ""
+    committee = ("<h2 id=\"votes\">What the FDA's Pharmacy Compounding Advisory Committee decided on each</h2>\n"
+                 "<p>The committee advises whether an ingredient should go on the 503A bulks list. The FDA decides afterwards, by a rule.</p>\n" + lead + "\n<ul>"
+                 + "".join(f'<li><b>{esc(r["compound"])}:</b> {esc(re.sub("the FDA.s Pharmacy Compounding Advisory Committee", "the committee", r["advisory_committee"]))}</li>' for _, r in said_by_committee) + "</ul>")
+fda_body = f"""<h1>Are peptides legal now? The FDA 503A bulks list status of {len(fda_rows)}, one by one</h1>
 {legal_now}
 <p>Most peptides that online clinics prescribe are made to order by a compounding pharmacy, under section 503A of the federal drug law. That law lets a pharmacy use an ingredient only if it has an official quality standard (a monograph), is part of an FDA-approved drug, or is on a list the FDA keeps, the "503A bulks list". Ingredients put forward for that list wait in one of three categories while the FDA decides. This page says which of those holds for each peptide, and for NAD+ and glutathione, in the FDA's own words. Last checked {day(fda_checked)}.</p>
 {policy_words}
@@ -431,6 +450,7 @@ fda_body = f"""<h1>Are peptides legal now in the US? The FDA standing of {len(fd
 <ul>{"".join(overview)}</ul>
 <p>A compounded medicine is not FDA-approved, whatever the standing of its ingredient. A vial sold "for research use only" is not a medicine for people at all.</p>
 <p><a href="{PAGE}">What clinics charge for each one</a></p>
+{committee}
 {chr(10).join(sections)}"""
 
 out = os.path.join(ROOT, "docs")
@@ -442,8 +462,8 @@ written = {
     "clinics.html": shell(f"{clinic_count} US online peptide clinics and their prices, A to Z",
                           f"Every US online clinic in the peptide and NAD+ price data, with what it sells and its lowest price per 30 days, read on its own page.",
                           PAGE + "clinics.html", clinics_body),
-    "fda.html": shell(f"Are peptides legal now? The FDA status of {len(fda_rows)}, one by one",
-                      "Which peptides a US pharmacy may fill on prescription today: BPC-157, TB-500, sermorelin, CJC-1295, NAD+ and more, with the FDA's own words and the date they were read.",
+    "fda.html": shell(f"Are Peptides Legal Now? FDA 503A Bulks List Status of {len(fda_rows)} Peptides (2027)",
+                      "FDA 503A compounding status and advisory committee votes for BPC-157, TB-500, semax, GHK-Cu, CJC-1295, sermorelin, NAD+ and more: which ones a US pharmacy may fill on prescription today.",
                       PAGE + "fda.html", fda_body),
     "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                    + "".join(f"<url><loc>{u}</loc><lastmod>{newest}</lastmod></url>\n" for u in (PAGE, PAGE + "fda.html", PAGE + "clinics.html")) + "</urlset>\n",
