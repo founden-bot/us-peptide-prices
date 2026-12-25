@@ -760,10 +760,41 @@ def treatment_page(c):
         legal = (f'<h2>Is {esc(said(name))} legal now?</h2>\n<p>It mixes {listed(names)} in one vial. HHS\'s policy of December 2026 covers a product with one active ingredient, so it leaves blends out, '
                  f'and the FDA has approved no such blend.</p>\n<ul>' + "".join(f'<li><b>{esc(r["compound"])}:</b> {esc(r["legal_now"])}</li>' for r in fda_rows if r["compound"] in names) + "</ul>")
     others = " ".join(f'<li><a href="{PAGE}{slug_of[o["compound"]]}.html">{esc(o["compound"])}</a></li>' for o in compounds if slug_of[o["compound"]] in OWN_PAGES and o is not c)
-    body = f"""<h1>{esc(name)} prescribed online: telehealth cost per month in {YEAR} at {n} US clinics, and {"what the FDA says" if c["kind"] == "stack" else "its FDA 503A status"}</h1>
+    oral_block = ""
+    if slug == "sermorelin":
+        oral_rows = sorted(
+            [r for r in by_compound[name] if r["members_only"] == "false" and r["form"] in ("tablets", "troches") and r["usd_per_30_days"]],
+            key=lambda r: float(r["usd_per_30_days"]),
+        )
+        seen_oral = {}
+        for r in oral_rows:
+            seen_oral.setdefault(r["clinic"], r)
+        oral_picks = [r for k, r in seen_oral.items() if k in LINKED][:4]
+        for r in seen_oral.values():
+            if len(oral_picks) >= 6:
+                break
+            if r not in oral_picks:
+                oral_picks.append(r)
+        if oral_picks:
+            oral_items = "".join(
+                f'<div class="clinic"><a href="{esc(link(r))}">{esc(r["clinic"])}</a> ({esc(r["form"])}): {esc(said_price(name, r))}'
+                f'<div class="small soft">{esc(r["product"])}. Read {day(r["read_on"])}.</div></div>'
+                for r in oral_picks
+            )
+            oral_block = (
+                f'<h2>Sermorelin tablets and troches (oral options)</h2>\n'
+                f'<p>{len(seen_oral)} US online clinics publish a price for oral sermorelin tablets or sublingual troches, from {money(oral_rows[0]["usd_per_30_days"])} per 30 days. '
+                f'<a href="{SITE}/prices/sermorelin/tablets">All sermorelin tablet prices</a> and <a href="{SITE}/prices/sermorelin/troches">all sermorelin troche prices</a>.</p>\n'
+                + oral_items
+            )
+    if slug == "semax":
+        where_html = where_html.replace("</ul>", f'<li><a href="{SITE}/prices/semax/nasal-spray">Semax nasal spray prices by clinic</a></li></ul>')
+    head_name = "Semax nasal spray" if slug == "semax" else name
+    body = f"""<h1>{esc(head_name)} prescribed online: telehealth cost per month in {YEAR} at {n} US clinics, and {"what the FDA says" if c["kind"] == "stack" else "its FDA 503A status"}</h1>
 {open_words}
 <h2>Best options for {esc(said(name))}</h2>
 {first}{where_html}
+{oral_block}
 
 {legal}
 
@@ -774,7 +805,8 @@ def treatment_page(c):
 <h2>Other treatments</h2>
 <ul class="links small">{others}</ul>
 <p><a href="{PAGE}">All treatments, and how the prices were read</a></p>"""
-    title = f"{name} Prescription Online: Telehealth Cost Per Month {YEAR} at {n} US Clinics, FDA 503A Status ({MONTH})"
+    title_name = "Semax Nasal Spray" if slug == "semax" else name
+    title = f"{title_name} Prescription Online: Telehealth Cost Per Month {YEAR} at {n} US Clinics, FDA 503A Status ({MONTH})"
     about = f'{name} prescribed online: from {money(c["lowest_usd_per_30_days"])} per month' + (f', {money(c["typical_usd_per_30_days"])} at the middle clinic' if c["typical_usd_per_30_days"] else "") + (f"; {pick}" if pick else "") + f'. Every clinic\'s own price, and what the FDA and its advisory committee say of {said(name)} now.'
     return title, about, body
 
@@ -849,7 +881,9 @@ def fda_page(record):
 <p>"{esc(words)}"</p>
 <p class="small soft">{esc(re.sub(r"^https?://(www[.])?", "", record["fda_source"]))}, read {day(record["fda_read_on"])}. <a href="{esc(record["page"])}">Every document behind this record</a></p>{sport}
 
-{sold}
+{("""<h2>Can a regular doctor prescribe BPC-157 now?</h2>
+<p><b>Yes, if your doctor is licensed in your state and sends a patient-specific prescription to a state-licensed 503A compounding pharmacy that follows HHS&#39;s December 23, 2026 conditions.</b> The final policy does not require a specialist, though individual pharmacies decide whether to stock and compound BPC-157 (<a href="{PAGE}bpc-157-compounding-pharmacies.html">which pharmacies say they make or are preparing BPC-157</a>). If your regular doctor does not prescribe compounded peptides, or you are switching after <a href="{PAGE}peptide-sciences-shut-down.html">Peptide Sciences or Amino Asylum closed</a>, an online telehealth clinic handles the medical review and pharmacy order together. <a href="{SITE}/prices/bpc-157">Compare all BPC-157 clinic prices and codes</a>.</p>
+""").format(PAGE=PAGE, SITE=SITE) if name == "BPC-157" else ""}{sold}
 
 <h2>Other peptides at the FDA</h2>
 <ul class="links small">{others}</ul>

@@ -779,6 +779,102 @@ def build(b):
             body,
         )
 
+    # Sermorelin vs Ipamorelin / CJC-1295 cost and FDA compounding difference (25 Dec 2026).
+    if "Sermorelin" in by_name and ("Ipamorelin" in by_name or "CJC-1295 / ipamorelin" in by_name):
+        serm_c = by_name["Sermorelin"]
+        ipa_c = by_name.get("Ipamorelin")
+        cjc_c = by_name.get("CJC-1295 / ipamorelin")
+        rows_cmp = [
+            f'<tr><td><a href="{own("Sermorelin")}">Sermorelin</a></td><td>{low("Sermorelin")}</td><td>{mid("Sermorelin")}</td><td>{serm_c["clinics"]}</td><td>Pharmacies may compound (from approved drug Geref)</td></tr>'
+        ]
+        if ipa_c:
+            rows_cmp.append(
+                f'<tr><td><a href="{esc(ipa_c["price_page"])}">Ipamorelin</a></td><td>{low("Ipamorelin")}</td><td>{mid("Ipamorelin") or "not enough prices"}</td><td>{ipa_c["clinics"]}</td><td>Proposed off 503A bulks list (Dec 15, 2026)</td></tr>'
+            )
+        if cjc_c:
+            rows_cmp.append(
+                f'<tr><td><a href="{own("CJC-1295 / ipamorelin")}">CJC-1295 / ipamorelin</a></td><td>{low("CJC-1295 / ipamorelin")}</td><td>{mid("CJC-1295 / ipamorelin")}</td><td>{cjc_c["clinics"]}</td><td>No 503A route for CJC-1295; ipamorelin proposed off</td></tr>'
+            )
+        body = f"""<h1>Sermorelin vs ipamorelin (and CJC-1295): which costs less from an online clinic?</h1>
+<p><b>Sermorelin costs less and has a clear compounding route.</b> Sermorelin runs from {low("Sermorelin")} a month ({mid("Sermorelin")} at the middle clinic across {serm_c["clinics"]} US telehealth clinics), compared with {low("CJC-1295 / ipamorelin") if cjc_c else low("Ipamorelin")} a month for CJC-1295 / ipamorelin ({mid("CJC-1295 / ipamorelin") if cjc_c else "varies"} at the middle clinic). {esc(b.best_said(["Sermorelin"]))}</p>
+<div class="card"><table><thead><tr><th>Treatment</th><th>Lowest / 30d</th><th>Middle / 30d</th><th>Clinics</th><th>FDA 503A standing</th></tr></thead><tbody>{"".join(rows_cmp)}</tbody></table></div>
+<h2>Why the FDA difference matters in {b.YEAR}</h2>
+<p>Sermorelin is the active ingredient of Geref, a discontinued FDA-approved drug that was not withdrawn for safety or effectiveness, so licensed 503A compounding pharmacies have a standing route to make it on prescription. On December 15, 2026, the FDA proposed removing ipamorelin from the 503A bulks list, and CJC-1295 has no FDA list or policy allowing compounding. <a href="{PAGE}fda-sermorelin.html">Sermorelin at the FDA</a> and <a href="{PAGE}fda-cjc-1295.html">CJC-1295 at the FDA</a>.</p>
+<h2>Best sermorelin options today</h2>
+{lines(["Sermorelin"])}
+<p><a href="{SITE}/vs/sermorelin-vs-ipamorelin-cjc-1295-cost">Full sermorelin vs ipamorelin / CJC-1295 price breakdown</a>. <a href="{PAGE}sermorelin-vs-tesamorelin-cost.html">Sermorelin vs tesamorelin cost</a>.</p>"""
+        pages["sermorelin-vs-ipamorelin-cost.html"] = (
+            f"Sermorelin vs Ipamorelin Cost Per Month, {when}: Online Clinic Prices and FDA 503A Status",
+            f"Sermorelin starts at {low('Sermorelin')}/mo ({mid('Sermorelin')} middle) vs CJC-1295/ipamorelin from {low('CJC-1295 / ipamorelin') if cjc_c else low('Ipamorelin')}/mo. Verified US clinic prices and FDA compounding rules.",
+            body,
+        )
+
+    # Verified clinic discounts, first-month offers and reader promo codes (25 Dec 2026).
+    intro_offers = []
+    seen_intro = set()
+    for r in sorted(b.prices, key=lambda x: float(x["usd_per_30_days"] or 1e9)):
+        if r["members_only"] != "false" or not r["first_month_as_stated"]:
+            continue
+        k = (r["compound"], r["clinic"])
+        if k in seen_intro:
+            continue
+        seen_intro.add(k)
+        if r["clinic"] in b.LINKED:
+            intro_offers.append(r)
+    code_items = []
+    seen_code_key = set()
+    for (comp, clinic), (code, terms) in sorted(b.CODES.items()):
+        if (comp, clinic) in seen_code_key:
+            continue
+        seen_code_key.add((comp, clinic))
+        slug = b.slug_of.get(comp, "")
+        matches = [r for r in b.by_compound.get(comp, []) if r["clinic"] == clinic and r["members_only"] == "false"]
+        if not matches:
+            continue
+        r = sorted(matches, key=lambda x: float(x["usd_per_30_days"] or 1e9))[0]
+        code_items.append(
+            f'<li><b>{esc(comp)} at <a href="{esc(b.clinic_link(r, slug))}">{esc(clinic)}</a></b>: {esc(b.said_price(comp, r))}. '
+            f'<span class="soft">Read {day(r["read_on"])}.</span></li>'
+        )
+    if intro_offers or code_items:
+        intro_lis = "".join(
+            f'<li><b>{esc(r["compound"])} at <a href="{esc(b.clinic_link(r, b.slug_of.get(r["compound"], "")))}">{esc(r["clinic"])}</a></b>: '
+            f'{esc(b.said_price(r["compound"], r))}. <span class="soft">Read {day(r["read_on"])}.</span></li>'
+            for r in intro_offers[:12]
+        )
+        body = f"""<h1>Verified online peptide clinic discounts, first-month offers and promo codes ({when})</h1>
+<p><b>Every discount and reader code below was verified directly on the clinic&#39;s own page or confirmed in writing by the clinic for PeptideCompare.co readers.</b> Prices show what you pay in month 1 and on renewals so a low first month never hides a higher ongoing bill. Checked to {day(b.newest)}.</p>
+<h2>Verified lower first-month offers (NAD+, sermorelin, glutathione)</h2>
+<ul>{intro_lis}</ul>
+<h2>Active reader promo codes (verified terms)</h2>
+<ul>{"".join(code_items)}</ul>
+<p><a href="{SITE}/prices/deals">All current clinic deals and seasonal offers</a>. <a href="{SITE}/codes">Every verified reader code</a>. <a href="{SITE}/quote-check">Check whether a clinic quote is overpriced</a>.</p>"""
+        pages["peptide-clinic-discounts-codes.html"] = (
+            f"Online Peptide Clinic Discounts and Promo Codes, {when}: NAD+, Sermorelin, Glutathione and BPC-157 Offers",
+            f"Verified first-month offers (NAD+, sermorelin and glutathione from $49 first month) and active reader promo codes for BPC-157, MOTS-c, TB-500, semax and KPV.",
+            body,
+        )
+
+    # Does Ro, Hims, Hers or Noom sell peptides? (25 Dec 2026).
+    hims_rows = [r for r in b.prices if r["clinic"] in ("Hims", "Hers") and r["members_only"] == "false"]
+    hims_summary = "; ".join(f'{r["clinic"]} {r["compound"]} {r["price_as_stated"]}' for r in hims_rows[:6])
+    body = f"""<h1>Does Ro, Hims, Hers or Noom sell peptides (sermorelin, NAD+, BPC-157)?</h1>
+<p><b>Ro and Noom do not publish peptide or NAD+ clinic prices as of {day(b.newest)}.</b> Hims and Hers list NAD+ injections (from $198/mo), sermorelin (from $198/mo), and glutathione (from $148/mo), but do not list BPC-157, TB-500, MOTS-c, or semax. {esc(b.best_said(["Sermorelin", "NAD+", "BPC-157", "Glutathione"]))}</p>
+<h2>Major telehealth brands at a glance</h2>
+<ul>
+<li><b>Ro (ro.co)</b>: no published sermorelin, NAD+, glutathione, or BPC-157 clinic prices on its site (<a href="{SITE}/who-sells-peptides/ro">what Ro&#39;s site shows</a>).</li>
+<li><b>Hims and Hers</b>: {esc(hims_summary) if hims_summary else "NAD+, sermorelin and glutathione listed; no BPC-157 or TB-500"} (<a href="{SITE}/clinics/hims">Hims prices and record</a>, <a href="{SITE}/clinics/hers">Hers prices and record</a>).</li>
+<li><b>Noom</b>: weight-loss and GLP-1 programs; no standalone peptide or NAD+ catalog priced here.</li>
+</ul>
+<h2>Best verified clinics that prescribe sermorelin, NAD+, glutathione and BPC-157 today</h2>
+{lines(["Sermorelin", "NAD+", "Glutathione", "BPC-157"])}
+<p><a href="{SITE}/blog/who-sells-peptides-online-hims-hers-noom-ro">Full breakdown: Hims, Hers, Noom and Ro peptide availability</a>. <a href="{SITE}/who-sells-peptides">Every major brand checked</a>.</p>"""
+    pages["who-sells-peptides-hims-hers-ro-noom.html"] = (
+        f"Does Ro, Hims, Hers or Noom Sell Peptides (Sermorelin, NAD+, BPC-157)? Verified {when} Availability and Prices",
+        f"Ro and Noom publish no peptide or NAD+ prices. Hims and Hers list sermorelin and NAD+ from $198/mo and glutathione from $148/mo, beside lower verified telehealth clinic options.",
+        body,
+    )
+
     return pages
 
 
@@ -808,6 +904,9 @@ ASKED_AS = {
     "peptide-for-hair-loss.html": "Is there a prescription peptide for hair loss?",
     "peptide-for-gut-inflammation.html": "Can a peptide be prescribed for gut inflammation?",
     "peptide-for-sleep.html": "Which peptide is prescribed for sleep?",
+    "sermorelin-vs-ipamorelin-cost.html": "Sermorelin or ipamorelin: which costs less?",
+    "peptide-clinic-discounts-codes.html": "Verified peptide clinic discounts and promo codes",
+    "who-sells-peptides-hims-hers-ro-noom.html": "Does Ro, Hims, Hers or Noom sell peptides?",
 }
 
 
