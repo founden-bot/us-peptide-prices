@@ -1,5 +1,5 @@
-# Weekly refresh of data/*.csv from PeptideCompare.co's open-data snapshot, which the site rebuilds every Monday at 14:17 UTC
-# and publishes to its Hugging Face dataset (peptidecompare/us-peptide-nad-prices), then of the web page built from those files
+# Weekly refresh of data/*.csv from PeptideCompare.co's open-data snapshot, which the site serves itself
+# (https://peptidecompare.co/data/open/prices.csv and its siblings), then of the web page built from those files
 # (docs/, scripts/build_page.py). Commits only when a file changed.
 name: Refresh data
 on:
@@ -18,8 +18,8 @@ jobs:
         run: |
           set -euo pipefail
           for f in prices compounds fda-status research; do
-            # A file Hugging Face will not hand over just now keeps its last copy, and the page is still built (25 Dec 2026: one refusal stopped the whole run).
-            curl -fsSL --retry 4 --retry-all-errors --retry-delay 5 --max-time 60 -o "data/$f.csv.new" "https://huggingface.co/datasets/peptidecompare/us-peptide-nad-prices/resolve/main/$f.csv" || { echo "$f: not downloaded, kept ours"; rm -f "data/$f.csv.new"; continue; }
+            # A file the site does not hand over just now keeps its last copy, and the page is still built.
+            curl -fsSL --retry 3 --retry-delay 20 --max-time 90 -A "us-peptide-prices-refresh/1.0 (+https://github.com/founden-bot/us-peptide-prices)" -o "data/$f.csv.new" "https://peptidecompare.co/data/open/$f.csv" || { echo "::warning::$f: not downloaded, kept the last copy"; rm -f "data/$f.csv.new"; continue; }
             # Keep the old file when the new one is empty or lost its header row.
             if [ "$(wc -l < "data/$f.csv.new")" -gt 1 ] && head -1 "data/$f.csv.new" | grep -q '^compound,'; then
               mv "data/$f.csv.new" "data/$f.csv"
