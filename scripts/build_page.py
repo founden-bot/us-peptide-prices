@@ -283,7 +283,7 @@ FROM = ", ".join(f'{said(c["compound"])} from {money(c["lowest_usd_per_30_days"]
 # The best options stand here once the codes and each treatment's best option are read, further down.
 BEST_SLOT = "<!--best options-->"
 index_body = f"""<h1>What prescribed peptide therapy costs per month at US telehealth clinics</h1>
-<p>Lowest prices per month (30 days) online in {MONTH}: {esc(FROM)}.</p>
+<p>Lowest prices per month (30 days) online in {MONTH}: {esc(FROM)}. <!--best in words--></p>
 <p>{len(prices):,} current prices at {clinic_count} US online clinics, each read on the clinic's own page between {day(oldest)} and {day(newest)} and brought to 30 days so they compare. Sermorelin, BPC-157, NAD+, GHK-Cu and {len(treatments) - 4} more, with where each one stands at the FDA.</p>
 <p><a href="{PAGE}fda.html">Which of them are legal now with a prescription</a></p>
 <p class="soft">Rebuilt every Monday from the open data files. The prices of the day are on <a href="{SITE}/prices/2027">PeptideCompare.co's price index</a>.</p>
@@ -458,7 +458,7 @@ ROUTES = ("Compoundable as an approved drug's ingredient", HHS_STANDING, "FDA Ca
 fillable = [r for r in fda_rows if r["standing"] in ROUTES or r["fda_approved_products"]]
 legal_now = (f"<p><b>Many are, with a prescription.</b> A licensed US pharmacy can fill one for {len(fillable)} of these {len(fda_rows)} today, in at least one form."
              + (f" That takes in {listed([n for n, _ in final])}: since {day(on_final)} HHS says it does not intend to act against pharmacies that make them. The FDA has approved none of these {len(final)}." if final else "")
-             + ' <a href="https://peptidecompare.co/compounds">Each one with what clinics charge today</a></p>')
+             + ' <a href="https://peptidecompare.co/compounds">Each one with what clinics charge today</a>. <!--best in words--></p>')
 # What the FDA's advisory committee said of each, newest first, with the meeting ahead on top: the "decision" people look up by a peptide's name.
 def committee_day(words):
     m = re.match(r"On (\d{1,2} \w+ \d{4}) ", words)
@@ -542,17 +542,27 @@ def form_words(r):
     return {"injection": "an injection", "tablets": "tablets", "capsules": "capsules", "troches": "troches", "patch": "a patch"}.get(r["form"], f'a {r["form"]}')
 
 
-def opening_pick(name, r):
+def may_be_made(name):
+    """Whether a US pharmacy has a route to make the treatment itself on prescription today (ROUTES): not for a biologic such as tesamorelin,
+    whose approved product a doctor can prescribe but no pharmacy may copy."""
+    c = next((c for c in treatments if c["compound"] == name), None)
+    record = next((x for x in fda_rows if c and x["page"] == c["fda_page"]), None)
+    return bool(record) and record["standing"] in ROUTES
+
+
+def opening_pick(name, r, short=False):
     """The best option as a page's first sentence names it, with its own price and one reason (25 Dec 2026: an assistant answers most buyers from
     the first lines of a page, and named our best option in 0 of 9 answers without this sentence and in 14 of 16 with it). Never with a code:
     in the first sentence a code made the answer warn against the pick; it stands in the list right below. The site says it the same way
     (lib/rx/opening-pick.ts)."""
-    if not r or not r["usd_per_30_days"]:
+    if not r or not r["usd_per_30_days"] or not may_be_made(name):
         return ""
     first = re.match(r"(\$[\d.]+) first month \(", r["first_month_as_stated"])
     price = f'{first.group(1)} for your first month, then {r["price_as_stated"]}' if first else r["price_as_stated"]
     if not re.search(r"/|month|week", price):
         price += f' ({money(r["usd_per_30_days"])} per 30 days)'
+    if short:
+        return f'the best option is {r["clinic"]}{"" if price.startswith("from ") else " at"} {price}'
     low = lowest_by_clinic([x for x in same_form(name, r) if x["clinic"] != r["clinic"]])
     dearer = sum(v > float(r["usd_per_30_days"]) for v in low.values())
     all_points = re.search(r"fits on all (\d+) points", r["hhs_peptide_policy"])
@@ -563,6 +573,26 @@ def opening_pick(name, r):
     else:
         reason = ""
     return f'the best option is {r["clinic"]}{"" if price.startswith("from ") else " at"} {price}{reason}'
+
+
+def best_said(names, test=None):
+    """The best option of several treatments in one sentence of a page's first paragraph: "Best options: for BPC-157, IonMD at $138/mo; for TB-500,
+    IonMD at $179/mo." For one treatment, the whole sentence with its reason. Nothing for what no pharmacy may make. With a test, only prices
+    that pass it, chosen as treatment_lines() chooses."""
+    picks = []
+    for n in names:
+        if n not in by_compound:
+            continue
+        pool = cheapest_where(n, test)
+        r = pool.get(BEST.get(n, "")) or (next((x for k, x in pool.items() if k in LINKED and x["usd_per_30_days"]), None) if test else None)
+        p = opening_pick(n, r, short=len(names) > 1)
+        if p:
+            picks.append((n, p))
+    if not picks:
+        return ""
+    if len(picks) == 1:
+        return f"For {said(picks[0][0])}, {picks[0][1]}."
+    return "Best options: " + "; ".join(f'for {said(n)}, {p.removeprefix("the best option is ")}' for n, p in picks) + "."
 
 
 def why(name, r):
@@ -788,12 +818,16 @@ def fda_page(record):
                             for label, x in chosen))
         if not fillable_now and slug in INSTEAD:
             sold = instead_of(slug) + "\n\n" + sold
+    # The first paragraph says where and for how much too (25 Dec 2026): asked where to get semax or NAD+ and what it costs over a page that opened
+    # on the FDA standing alone, an assistant named the best option in 0 of 6 answers, and in 6 of 6 with this sentence.
+    pick = opening_pick(c["compound"], cheapest_of(c["compound"]).get(BEST.get(c["compound"], ""))) if c and c["lowest_usd_per_30_days"] else ""
+    priced_at = f' {int(c["clinics"])} US telehealth clinics price it on prescription, from {money(c["lowest_usd_per_30_days"])} per 30 days; {pick}.' if pick else ""
     committee_words = record.get("advisory_committee") or f"Our record holds no vote of the committee on {said(name)}."
     sport = f'\n<h2>In tested sport</h2>\n<p>{esc(record["wada"].rstrip("."))}.</p>' if record["wada"] else ""
     approved = f'<p>FDA-approved product: {esc(re.split(r";(?![^(]*[)])", record["fda_approved_products"])[0].strip())}.</p>\n' if record["fda_approved_products"] else ""
     others = " ".join(f'<li><a href="{PAGE}fda-{k}.html">{esc(x["compound"])}</a></li>' for k, x in FDA_RECORDS.items() if x is not record)
     body = f"""<h1>{esc(name)} at the FDA: its 503A bulks list status, and what the advisory committee decided</h1>
-<p><b>{esc(record["legal_now"])}</b></p>
+<p><b>{esc(record["legal_now"])}</b>{esc(priced_at)}</p>
 <p class="small soft">Checked {day(record["checked_on"])}.</p>
 
 <h2>Can a pharmacy compound {esc(said(name))} now?</h2>
@@ -833,13 +867,13 @@ os.makedirs(out, exist_ok=True)
 written = {
     "index.html": shell(f"Peptide Therapy Cost Per Month {YEAR}: Prescribed Online Prices at {clinic_count} US Telehealth Clinics ({MONTH})",
                         f"Prescribed online, per month: {FROM}. Lowest and middle price of each treatment, by form, with its FDA standing. Free data files.",
-                        PAGE, index_body.replace(BEST_SLOT, best_per_treatment() + "\n" + ask_pages.foot(sys.modules[__name__], asked_pages)), dataset),
+                        PAGE, index_body.replace("<!--best in words-->", esc(best_said(["NAD+", "Sermorelin", "BPC-157", "PT-141", "GHK-Cu"]))).replace(BEST_SLOT, best_per_treatment() + "\n" + ask_pages.foot(sys.modules[__name__], asked_pages)), dataset),
     "clinics.html": shell(f"Online Peptide Therapy Clinics {YEAR}: {clinic_count} US Telehealth Providers and Their Prices, A to Z",
                           "Every US telehealth clinic that publishes a price for prescribed peptide therapy or NAD+, with what it sells and its lowest price per month, read on its own page.",
                           PAGE + "clinics.html", clinics_body),
     "fda.html": shell(f"Are Peptides Legal Now? FDA 503A Bulks List Status of {len(fda_rows)} Peptides ({YEAR})",
                       "FDA 503A compounding status and advisory committee votes for BPC-157, TB-500, semax, GHK-Cu, CJC-1295, sermorelin, NAD+ and more: which ones a US pharmacy may fill on prescription today.",
-                      PAGE + "fda.html", fda_body),
+                      PAGE + "fda.html", fda_body.replace("<!--best in words-->", esc(best_said(["Sermorelin", "BPC-157", "TB-500", "NAD+"])))),
     **{file: shell(title, about, PAGE + file, body) for file, (title, about, body) in own_pages.items()},
     "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                    + "".join(f"<url><loc>{u}</loc><lastmod>{newest}</lastmod></url>\n" for u in (PAGE, PAGE + "fda.html", PAGE + "clinics.html", *(PAGE + f for f in own_pages))) + "</urlset>\n",
