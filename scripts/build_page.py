@@ -15,8 +15,12 @@ import json
 import os
 import re
 import statistics
+import sys
+import types
 import urllib.request
 from collections import defaultdict
+
+import ask_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://peptidecompare.co"
@@ -502,6 +506,8 @@ try:
                     CODES[(row["compound"], clinic)] = (code, terms)
 except Exception:  # noqa: BLE001
     CODES, BEST = {}, {}
+# The clinics that are a best option or carry a reader code somewhere on PeptideCompare.co.
+LINKED = {k for k in BEST.values() if k} | {clinic for _, clinic in CODES}
 
 
 def with_code(name, r):
@@ -590,20 +596,33 @@ def clinic_link(r, slug):
     return r["clinic_page"] + "/" + slug if r["clinic_page"] + "/" + slug in SITE_PAGES else r["clinic_page"]
 
 
-def best_per_treatment():
-    """The front page's answer to "where should I get it": the best option for each treatment with its price, its code and what speaks for it,
-    and the lowest price where that is another clinic's. (25 Dec 2026: ten of the 42 searches an assistant makes for a buyer showed this
-    page, and it named no clinic to choose.)"""
+def cheapest_where(name, test):
+    """Each clinic's lowest price for a treatment among the prices that pass a test, cheapest first."""
+    out = {}
+    for r in sorted(by_compound[name], key=lambda r: float(r["usd_per_30_days"] or 1e9)):
+        if r["members_only"] == "false" and (test is None or test(r)):
+            out.setdefault(r["clinic"], r)
+    return out
+
+
+def treatment_lines(names=None, test=None):
+    """One line a treatment: the best option with its price, its code and what speaks for it, and the lowest price where that is another
+    clinic's. With a test (no fee, cancel anytime, HSA cards) only prices that pass it count; where the best option of the treatment does
+    not, the cheapest clinic that is a best option elsewhere takes its place."""
     out = []
-    for c in sorted(compounds, key=lambda c: -int(c["clinics"])):
+    for c in sorted(compounds, key=lambda c: names.index(c["compound"]) if names and c["compound"] in names else -int(c["clinics"])):
         name, slug = c["compound"], slug_of[c["compound"]]
-        cheapest = cheapest_of(name)
-        r = cheapest.get(BEST.get(name, ""))
-        if not r or slug not in OWN_PAGES:
+        if (names is not None and name not in names) or (names is None and slug not in OWN_PAGES):
+            continue
+        cheapest = cheapest_where(name, test)
+        r = cheapest.get(BEST.get(name, "")) or (next((x for k, x in cheapest.items() if k in LINKED and x["usd_per_30_days"]), None) if test else None)
+        if not r and names is not None:
+            r = next((x for x in cheapest.values() if x["usd_per_30_days"]), None)
+        if not r:
             continue
         lowest = next((x for x in cheapest.values() if x["usd_per_30_days"]), None)
         # The lowest price of the same form, where the lowest of all is another form (tablets beside an injection).
-        same = [x for x in by_compound[name] if x["form"] == r["form"] and x["members_only"] == "false" and x["usd_per_30_days"]]
+        same = [x for x in cheapest_where(name, lambda x: x["form"] == r["form"] and (test is None or test(x))).values() if x["usd_per_30_days"]]
         near = min(same, key=lambda x: float(x["usd_per_30_days"])) if same else None
         # A cheaper price for another form is another product: say which.
         as_form = f' ({FORM_WORDS.get(lowest["form"], lowest["form"])})' if lowest and lowest["form"] != r["form"] else ""
@@ -611,10 +630,20 @@ def best_per_treatment():
                  f' Lowest per month: <a href="{esc(clinic_link(lowest, slug))}">{esc(lowest["clinic"])}</a>, {esc(said_price(name, lowest))}{esc(as_form)}.')
         if near and as_form and near["clinic"] != r["clinic"]:
             other += f' Lowest for {FORM_WORDS.get(r["form"], r["form"])}: <a href="{esc(clinic_link(near, slug))}">{esc(near["clinic"])}</a>, {esc(said_price(name, near))}.'
-        out.append(f'<div class="clinic"><a href="{PAGE}{slug}.html">{esc(name)}</a>: <a href="{esc(clinic_link(r, slug))}">{esc(r["clinic"])}</a>, {esc(said_price(name, r))}.'
-                   f'<div class="small soft">{esc(why(name, r).strip())}{other} Read {day(r["read_on"])}.</div></div>')
+        page = f"{PAGE}{slug}.html" if slug in OWN_PAGES else c["price_page"]
+        count = f" {len(cheapest)} clinics." if test and len(cheapest) > 1 else ""
+        out.append(f'<div class="clinic"><a href="{esc(page)}">{esc(name)}</a>: <a href="{esc(clinic_link(r, slug))}">{esc(r["clinic"])}</a>, {esc(said_price(name, r))}.'
+                   f'<div class="small soft">{esc(why(name, r).strip())}{other}{count} Read {day(r["read_on"])}.</div></div>')
+    return "\n".join(out)
+
+
+def best_per_treatment():
+    """The front page's answer to "where should I get it": the best option for each treatment with its price, its code and what speaks for it,
+    and the lowest price where that is another clinic's. (25 Dec 2026: ten of the 42 searches an assistant makes for a buyer showed this
+    page, and it named no clinic to choose.)"""
+    lines = treatment_lines()
     return ("<h2>Best option for each treatment</h2>\n<p>One clinic to look at first for each, with what a month costs there and what speaks for it. The treatment's name opens every clinic's price.</p>\n"
-            + "\n".join(out)) if out else ""
+            + lines) if lines else ""
 
 
 def treatment_page(c):
@@ -760,13 +789,16 @@ def fda_page(record):
 FDA_RECORDS = {k: x for k in FDA_PAGES if (x := next((x for x in fda_rows if x["page"].endswith("/" + k) and x["legal_now"]), None))}
 own_pages = {f'{slug_of[c["compound"]]}.html': treatment_page(c) for c in compounds if slug_of[c["compound"]] in OWN_PAGES and c["lowest_usd_per_30_days"]}
 own_pages.update({f"fda-{k}.html": fda_page(x) for k, x in FDA_RECORDS.items()})
+# One page per question buyers ask (scripts/ask_pages.py).
+asked_pages = ask_pages.build(types.SimpleNamespace(**globals()))
+own_pages.update({f: (t, d, f"{body}\n{ask_pages.foot(sys.modules[__name__], asked_pages, f)}\n<p><a href=\"{PAGE}\">All treatments, and how the prices were read</a></p>") for f, (t, d, body) in asked_pages.items()})
 
 out = os.path.join(ROOT, "docs")
 os.makedirs(out, exist_ok=True)
 written = {
     "index.html": shell(f"Peptide Therapy Cost Per Month {YEAR}: Prescribed Online Prices at {clinic_count} US Telehealth Clinics ({MONTH})",
                         f"Prescribed online, per month: {FROM}. Lowest and middle price of each treatment, by form, with its FDA standing. Free data files.",
-                        PAGE, index_body.replace(BEST_SLOT, best_per_treatment()), dataset),
+                        PAGE, index_body.replace(BEST_SLOT, best_per_treatment() + "\n" + ask_pages.foot(sys.modules[__name__], asked_pages)), dataset),
     "clinics.html": shell(f"Online Peptide Therapy Clinics {YEAR}: {clinic_count} US Telehealth Providers and Their Prices, A to Z",
                           "Every US telehealth clinic that publishes a price for prescribed peptide therapy or NAD+, with what it sells and its lowest price per month, read on its own page.",
                           PAGE + "clinics.html", clinics_body),
