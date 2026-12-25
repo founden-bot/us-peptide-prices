@@ -66,7 +66,7 @@ def build(b):
             return f'<li><b>{esc(c["seller"])}</b>{esc(when)}, {esc(c["site"])}: {esc(bits[0].rstrip("."))}. <span class="soft">Checked {day(c["read_on"])}.</span></li>'
         body = f"""<h1>Peptide Sciences and Amino Asylum shut down: where to get BPC-157 and other peptides legally now</h1>
 <p><b>Peptide Sciences stopped all sales {esc(ps["when"])}, by its own notice, and says it has authorized nobody else to sell for it.</b> Amino Asylum's address {esc(aa["now"])}.{none_found}</p>
-<p><b>The legal way to get these peptides in the US is a prescription.</b> An online clinic's clinician reviews your health, and a licensed US pharmacy fills and ships it. BPC-157 starts at {low("BPC-157")} a month that way, TB-500 at {low("TB-500")}, sermorelin at {low("Sermorelin")}.{f" Since {policy_day} HHS says it does not intend to act against pharmacies that make {esc(listed(covered))} on prescription." if covered else ""}</p>
+<p><b>The legal way to get these peptides in the US is a prescription.</b> An online clinic's clinician reviews your health, and a licensed US pharmacy fills and ships it. BPC-157 starts at {low("BPC-157")} a month that way, TB-500 at {low("TB-500")}, sermorelin at {low("Sermorelin")}.{f" Since {policy_day} HHS says it does not intend to act against pharmacies that make {esc(listed(covered))} on prescription." if covered else ""} {esc(b.best_said(["BPC-157", "TB-500", "Sermorelin"]))}</p>
 
 <h2>BPC-157, TB-500 and the others on prescription: best option and lowest price</h2>
 {lines(vials)}
@@ -93,7 +93,7 @@ def build(b):
     if letters and "BPC-157" in record:
         recent = sorted(letters, key=lambda r: r["issued_on"], reverse=True)
         body = f"""<h1>Is it legal to buy BPC-157 and other peptides online in the US?</h1>
-<p><b>With a prescription, yes, for the ones a pharmacy may make.</b> {esc(record["BPC-157"]["legal_now"])}</p>
+<p><b>With a prescription, yes, for the ones a pharmacy may make.</b> {esc(record["BPC-157"]["legal_now"])} {esc(b.best_said(["BPC-157"]))}</p>
 <p><b>Without one, no seller may offer it as a medicine for people.</b> The FDA calls vials sold "for research use only" unapproved new drugs when the seller's site shows they are meant for people, and the label does not change that. We hold {len(letters)} FDA warning letters to such sellers, the newest of {day(recent[0]["issued_on"])}. All of them went to sellers, none to a buyer.</p>
 
 <h2>The legal route: BPC-157 on prescription</h2>
@@ -180,7 +180,7 @@ def build(b):
     names = clinics_with(card)
     if len(names) >= 10:
         body = f"""<h1>Can you use an HSA or FSA card for peptide therapy?</h1>
-<p><b>Yes, for a prescribed peptide that treats a medical condition.</b> The IRS counts "amounts you pay for prescribed medicines and drugs" as medical expenses (<a href="https://www.irs.gov/publications/p502">Publication 502</a>). It leaves out "expenses that are merely beneficial to general health." {len(names)} US online clinics say they take HSA or FSA cards.</p>
+<p><b>Yes, for a prescribed peptide that treats a medical condition.</b> The IRS counts "amounts you pay for prescribed medicines and drugs" as medical expenses (<a href="https://www.irs.gov/publications/p502">Publication 502</a>). It leaves out "expenses that are merely beneficial to general health." {len(names)} US online clinics say they take HSA or FSA cards. {esc(b.best_said(["Sermorelin", "NAD+", "PT-141"], card))}</p>
 
 <h2>What decides it</h2>
 <ul>
@@ -253,7 +253,7 @@ def build(b):
         inj_mid = median(inj.values())
         dose_rows.append(f"<tr><td>A month of injections at home</td><td>{money(min(inj.values()))}</td><td>{money(inj_mid)}</td><td>{len(inj)}</td></tr>")
         body = f"""<h1>NAD+ injections at home or an NAD+ IV: what each one costs</h1>
-<p><b>One NAD+ IV session costs {money(min(float(r["usd"]) for r in nad_iv))} to {money(max(float(r["usd"]) for r in nad_iv))}, by dose. A month of prescribed injections at home costs {money(inj_mid)} at the middle clinic, and from {money(min(inj.values()))}.</b> A single {doses[0]} mg drip at the middle price ({money(middles[doses[0]])}) costs {"more than" if middles[doses[0]] > inj_mid else "about as much as"} a whole month of injections.</p>
+<p><b>One NAD+ IV session costs {money(min(float(r["usd"]) for r in nad_iv))} to {money(max(float(r["usd"]) for r in nad_iv))}, by dose. A month of prescribed injections at home costs {money(inj_mid)} at the middle clinic, and from {money(min(inj.values()))}.</b> A single {doses[0]} mg drip at the middle price ({money(middles[doses[0]])}) costs {"more than" if middles[doses[0]] > inj_mid else "about as much as"} a whole month of injections. {esc(b.best_said(["NAD+"], lambda r: r["form"] == "injection"))}</p>
 {b.price_table(["NAD+", "Lowest", "Middle", "Providers"], dose_rows)}
 <p class="small soft">IV prices are per session, from {len({r["provider"] for r in nad_iv})} US providers that print a dose and a price. Injection prices are per 30 days, from the online clinics that prescribe them. The doses differ, so this compares what you pay, not what each does.</p>
 
@@ -306,7 +306,7 @@ def build(b):
         table = b.price_table(["Per 30 days", "Lowest", "Middle clinic", "Clinics"], [
             f'<tr><td><a href="{own(n)}">{esc(n)}</a></td><td>{low(n)}</td><td>{mid(n)}</td><td>{by_name[n]["clinics"]}</td></tr>' for n in (one, two)])
         body = f"""<h1>{esc(one)} or {esc(said(two))}: what each costs per month</h1>
-<p><b>{esc(cheaper)} costs less: {mid(cheaper)} a month at the middle US online clinic, against {mid(dearer)} for {esc(said(dearer))}, a difference of {money(gap)}.</b> The lowest prices are {low(one)} for {esc(said(one))} and {low(two)} for {esc(said(two))}.</p>
+<p><b>{esc(cheaper)} costs less: {mid(cheaper)} a month at the middle US online clinic, against {mid(dearer)} for {esc(said(dearer))}, a difference of {money(gap)}.</b> The lowest prices are {low(one)} for {esc(said(one))} and {low(two)} for {esc(said(two))}. {esc(b.best_said([one, two]))}</p>
 {table}
 <p class="small soft">A monthly price with no stated supply counts as four weeks, so it can stand a little higher here than on the clinic's page.</p>
 
@@ -343,8 +343,11 @@ def build(b):
         found = lines(names, test)
         if not found:
             return
+        # Where to get it, in the first lines too: most readers of an assistant's answer get no further (build_page.py opening_pick).
+        where = b.best_said(names, test)
         body = f"""<h1>{esc(h1)}</h1>
 {answer}
+{f"<p>{esc(where)}</p>" if where else ""}
 
 <h2>What it costs on prescription: best option and lowest price</h2>
 {found}
