@@ -28,7 +28,7 @@ jobs:
             fi
           done
           # What buyers ask beside the price (scripts/ask_pages.py): kept as they are while the site does not serve one, or serves another table.
-          for f in delivery iv-prices closures warning-letters states; do
+          for f in delivery iv-prices closures warning-letters states clinic-records pharmacies; do
             curl -fsSL --retry 2 --retry-delay 10 --max-time 60 -A "us-peptide-prices-refresh/1.0 (+https://github.com/founden-bot/us-peptide-prices)" -o "data/$f.csv.new" "https://peptidecompare.co/data/open/$f.csv" || { rm -f "data/$f.csv.new"; continue; }
             if [ "$(wc -l < "data/$f.csv.new")" -gt 5 ] && [ "$(head -1 "data/$f.csv.new")" = "$(head -1 "data/$f.csv")" ]; then mv "data/$f.csv.new" "data/$f.csv"; else rm -f "data/$f.csv.new"; fi
           done
