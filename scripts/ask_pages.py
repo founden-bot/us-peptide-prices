@@ -564,6 +564,87 @@ def build(b):
             pages["legit-bpc-157-clinics.html"] = (
                 f"Legit BPC-157 Telehealth Clinics, {when}: Which Name Their Pharmacy, and Which Have an FDA Warning Letter",
                 f"{len(top)} US telehealth clinics price BPC-157. {len(full)} show every point of HHS's policy a page can state. Their prices, the pharmacy each names, and the {len(wrote)} with an FDA warning letter on record.", body)
+
+    # 17. HHS's final policy on compounding six peptides. WHY (25 Dec 2026): in 44 of the 64 buyers' questions the assistant also looked up where the
+    # FDA and HHS stand, 69 searches in all, and this site stood in none of those on BPC-157 or the policy. Most pages found there still tell the
+    # October draft. Written from HHS's own text (Federal Register document 2026-26219) and the draft (91 FR 68526), both read whole.
+    if b.final and all(n in by_name and record.get(n) for n in covered):
+        FORMS = {"BPC-157": "acetate; injection, by mouth or on the skin", "TB-500": "acetate; injection", "MOTS-c": "acetate; injection", "KPV": "acetate; by mouth or on the skin, no injection",
+                 "Semax": "free base; nasal spray", "Epitalon": "acetate; injection, in courses with an end"}
+        vote = lambda n: (lambda m: f"{m.group(2)} to {m.group(3)}" + (" for" if m.group(4) == "for" else " against") if m else "")(re.match(r"On (\d+ \w+ \d{4}) .*? voted (\d+) to (\d+) (for|against)", record[n]["advisory_committee"]))  # noqa: E731
+        order = [n for n in ("BPC-157", "TB-500", "MOTS-c", "KPV", "Semax", "Epitalon") if n in covered and n in FORMS]
+        fda_link = lambda n: f'{PAGE}fda-{record[n]["page"].rsplit("/", 1)[-1]}.html' if f'{record[n]["page"].rsplit("/", 1)[-1]}' in b.FDA_RECORDS else record[n]["page"]  # noqa: E731
+        table = "".join(f'<tr><td><a href="{esc(fda_link(n))}">{esc(n)}</a></td><td>{esc(FORMS[n])}</td><td>{esc(vote(n))}</td><td>{esc(by_name[n]["clinics"])}, <a href="{esc(own(n))}">from {low(n)} per 30 days</a></td></tr>' for n in order)
+        off = [r["compound"] for r in b.fda_rows if "FDA proposed on" in r["compounding_503a_summary"]]
+        route = [n for n in fill if n not in covered and standing(by_name[n]) in b.ROUTES][:6]
+        picks = "".join(f'<div class="clinic">{esc(n)}, {label[0].lower() + label[1:]}: <a href="{esc(b.clinic_link(x, b.slug_of[n]))}">{esc(x["clinic"])}</a> <div class="small soft">{esc(x["product"])}: {esc(b.said_price(n, x))}.{esc(b.why(n, x))} Read {day(x["read_on"])}.</div></div>'
+                        for n in order if n != "BPC-157" for label, x in b.best_options(n, b.cheapest_of(n))[:1])
+        lead_clinics = both([f'<a href="{esc(b.clinic_link(r, b.slug_of["BPC-157"]))}">{esc(r["clinic"])}</a> ({esc(short_price(r))})' for r in full]) if full else ""
+        body = f"""<h1>HHS's final policy on compounding peptides, {policy_day}: what it covers, its eleven conditions, and what changed from the October draft</h1>
+<p><b>Until an FDA rule decides, HHS does not intend to act against a state-licensed pharmacy that compounds BPC-157, TB-500, MOTS-c, KPV, semax or epitalon under section 503A, when all eleven conditions of its policy are met.</b> The final version was published on {policy_day} (Federal Register document 2026-26219) and replaces the draft of October 30, 2026 (91 FR 68526). None of the six is on the FDA's 503A bulks list, and none is FDA-approved.</p>
+{f'<p><b>For a patient</b> it means a clinician can prescribe one and a licensed pharmacy can fill it, for you by name. Of the {len(by_points)} US online clinics that price BPC-157, {lead_clinics} {"shows" if len(full) == 1 else "show"} on their own page every point of the policy a page can state.</p>' if full else ""}
+
+<h2>The six peptides: form covered, committee vote and price</h2>
+<table><thead><tr><th>Peptide</th><th>Covered as</th><th>FDA advisers, July 2026</th><th>Clinics that price it, any form</th></tr></thead><tbody>{table}</tbody></table>
+<p>The FDA's Pharmacy Compounding Advisory Committee voted on 23 and 24 July 2026 on whether each belongs on the 503A bulks list. The FDA's own reviewers had advised against all six. The committee advises: a listing takes an FDA rule, and none has followed. <a href="{PAGE}fda.html#votes">Its votes on every peptide</a></p>
+
+<h2>The eleven conditions</h2>
+<ol>
+<li><b>On the list.</b> The peptide is one of the six in Appendix A.</li>
+<li><b>The right substance and route.</b> It is the salt or base named above, given the way named above.</li>
+<li><b>A certificate of analysis</b>, in English, with test results for identity, purity, strength and contaminants.</li>
+<li><b>A registered maker.</b> The factory that made the ingredient is registered with the FDA and has an inspection on record. Nothing marked "research use only" qualifies.</li>
+<li><b>Side effects reported.</b> Serious ones, and serious quality problems, go to the FDA and the states concerned.</li>
+<li><b>Products reported</b> twice a year, with the name of each telehealth platform they are sold through.</li>
+<li><b>A full label:</b> the pharmacy, the maker of the ingredient, the date made, lot number, use-by date, every ingredient, and the words "This is a compounded drug product. Not for resale."</li>
+<li><b>One active ingredient.</b> A vial that mixes BPC-157 with TB-500 falls outside, though both are on the list.</li>
+<li><b>Proof for capsules and tablets.</b> The pharmacy holds documents showing that its own formula gets enough of the peptide into the body.</li>
+<li><b>A plain syringe.</b> The only device allowed with it is a syringe the FDA has cleared, so no injector pen.</li>
+<li><b>The rest of the law.</b> Clean conditions, and a prescription for one named patient.</li>
+</ol>
+
+<h2>What changed from the October draft</h2>
+<ul>
+<li>The draft had ten conditions, the final version has eleven: reporting side effects and reporting products are now separate.</li>
+<li>The draft also covered physicians and federal facilities that compound. The final version covers state-licensed pharmacies only.</li>
+<li>The draft asked the label for that one sentence and for how to report a side effect. The final version adds the pharmacy, the ingredient's maker, dates, lot number and every ingredient.</li>
+<li>Product reports have a rhythm, twice a year, and name the telehealth platform.</li>
+<li>The ingredient's factory needs an inspection on record, and the certificate has to be in English.</li>
+</ul>
+
+<h2>What it does not do</h2>
+<ul>
+<li>It approves nothing. The FDA has not reviewed any of these products for safety, effect or quality.</li>
+<li>It does not cover 503B outsourcing facilities, blends, or vials sold for research.</li>
+<li>It does not bind the states. Kentucky's Board of Pharmacy does not follow it. <a href="{SITE}/clinicians/states">What each state's board says</a></li>
+<li>It can be taken back, in whole or in part, for instance after a safety signal.</li>
+</ul>
+
+<h2>How the six got here</h2>
+<ul>
+<li>September 2023: the FDA puts them in 503A Category 2, substances that may carry significant safety risks.</li>
+<li>April 22, 2026: they leave Category 2, because those who nominated them withdrew.</li>
+<li>July 23 and 24, 2026: the advisory committee votes for each of the six, narrowly.</li>
+<li>October 30, 2026: HHS publishes the draft policy.</li>
+<li>{policy_day}: the final version.</li>
+<li>February 17 and 18, 2027: the committee meets again, on GHK-Cu, LL-37 and dihexa.</li>
+</ul>
+
+<h2>Peptides it does not cover</h2>
+<ul>
+{f'<li>{listed(off)[0].upper() + listed(off)[1:]}: on December 15, 2026 the FDA proposed to keep them off the bulks list. It is a proposal.</li>' if off else ""}
+{f'<li>{listed(route)}: pharmacies can compound these on other grounds, in at least one form.</li>' if route else ""}
+</ul>
+<p><a href="{PAGE}fda.html">The standing of {len(b.fda_rows)} peptides, one by one</a></p>
+
+<h2>Where the covered ones are prescribed online</h2>
+{"".join(full_line(r) for r in full)}
+{picks}
+<p><a href="{SITE}/clinics/hhs-peptide-policy">Every clinic's products, held against the policy point by point</a>. <a href="{PAGE}legit-bpc-157-clinics.html">Which BPC-157 clinics show the most</a>. <a href="{PAGE}bpc-157-compounding-pharmacies.html">Which pharmacies say they make it</a></p>
+<p class="small soft">From HHS's final policy (Federal Register document 2026-26219) and its draft (91 FR 68526), both read whole. Prices from each clinic's own page.</p>"""
+        pages["hhs-final-peptide-policy.html"] = (
+            f"HHS Final Enforcement Discretion Policy, {policy_day}: 503A Compounding of BPC-157, TB-500, KPV, MOTS-c, Semax and Epitalon",
+            f"HHS made its peptide compounding policy final on {policy_day}. The six peptides and forms it covers, its eleven conditions, what changed from the October draft (91 FR 68526), the FDA advisory committee's votes, and what clinics charge.", body)
     return pages
 
 
@@ -577,6 +658,7 @@ ASKED_AS = {
     "legal-to-buy-peptides-online.html": "Is it legal to buy BPC-157 online?",
     "legit-bpc-157-clinics.html": "Which clinics that prescribe BPC-157 are legit?",
     "bpc-157-compounding-pharmacies.html": "Which pharmacies make BPC-157?",
+    "hhs-final-peptide-policy.html": "HHS's final peptide policy: what does it allow?",
     "states.html": "Which clinics ship to my state?",
     "no-membership-fee.html": "Which clinics charge no membership or consult fee?",
     "cancel-anytime.html": "Which clinics can I cancel anytime?",
