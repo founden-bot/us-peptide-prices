@@ -682,6 +682,27 @@ def treatment_page(c):
     return title, about, body
 
 
+# For a peptide no pharmacy may make: what one may make instead, and how the two relate. No best option is named for the peptide itself there
+# (25 Dec 2026: an assistant told its reader not to rely on a pick for something that cannot be filled, and it was right).
+INSTEAD = {
+    "cjc-1295": (["sermorelin"], "CJC-1295 is a changed form of the hormone that tells the body to release its own growth hormone. Sermorelin is a shorter form of the same hormone, and a pharmacy may make it, because it is the ingredient of a drug the FDA approved, Geref, since discontinued."),
+    "selank": (["semax"], "Semax is another peptide clinics prescribe as a nasal spray. It is a different substance with studies of its own, and HHS's policy covers it."),
+}
+
+
+def instead_of(slug):
+    keys, words = INSTEAD[slug]
+    out = []
+    for k in keys:
+        c = next((c for c in treatments if slug_of[c["compound"]] == k), None)
+        record = fda.get(c["fda_page"]) if c else None
+        if not record or record["standing"] not in ROUTES:
+            return ""
+        for label, x in best_options(c["compound"], cheapest_of(c["compound"]))[:2]:
+            out.append(f'<div class="clinic">{esc(c["compound"])}, {label[0].lower() + label[1:]}: <a href="{esc(clinic_link(x, k))}">{esc(x["clinic"])}</a> <div class="small soft">{esc(x["product"])}: {esc(said_price(c["compound"], x))}.{esc(why(c["compound"], x))} Read {day(x["read_on"])}.</div></div>')
+    return f"<h2>What a pharmacy may make instead</h2>\n<p>{esc(words)} A clinician decides whether it suits you.</p>\n" + "\n".join(out)
+
+
 def fda_page(record):
     """One peptide's FDA record: the answer first, then its history a fact at a time, the committee, the FDA's words and what clinics charge."""
     name = record["compound"]
@@ -693,15 +714,18 @@ def fda_page(record):
     if c:
         sells, slug = c["compound"], slug_of[c["compound"]]
         cheapest = cheapest_of(sells)
-        chosen = best_options(sells, cheapest)[:3]
+        fillable_now = record["standing"] in ROUTES or bool(record["fda_approved_products"])
+        chosen = best_options(sells, cheapest)[:3] if fillable_now else []
         every = f"{PAGE}{slug}.html" if slug in OWN_PAGES else c["price_page"]
         n = int(c["clinics"])
         sold = (f'<h2>What {esc(said(sells))} costs on prescription</h2>\n<p>{n} US telehealth clinic{"s publish" if n != 1 else " publishes"} a price for it'
                 + (f', from {money(c["lowest_usd_per_30_days"])} per 30 days' if c["lowest_usd_per_30_days"] else "") + f'. <a href="{esc(every)}">Every clinic\'s price</a></p>\n'
-                + ("" if record["standing"] in ROUTES or record["fda_approved_products"] else
+                + ("" if fillable_now else
                    "<p>These clinics publish a price although no FDA list or policy lets a pharmacy make it today: ask which pharmacy fills it, and on what ground, before you pay.</p>\n")
                 + "\n".join(f'<div class="clinic">{label}: <a href="{esc(clinic_link(x, slug))}">{esc(x["clinic"])}</a> <div class="small soft">{esc(x["product"])}: {esc(said_price(sells, x))}.{esc(why(sells, x))} Read {day(x["read_on"])}.</div></div>'
                             for label, x in chosen))
+        if not fillable_now and slug in INSTEAD:
+            sold = instead_of(slug) + "\n\n" + sold
     committee_words = record.get("advisory_committee") or f"Our record holds no vote of the committee on {said(name)}."
     sport = f'\n<h2>In tested sport</h2>\n<p>{esc(record["wada"].rstrip("."))}.</p>' if record["wada"] else ""
     approved = f'<p>FDA-approved product: {esc(re.split(r";(?![^(]*[)])", record["fda_approved_products"])[0].strip())}.</p>\n' if record["fda_approved_products"] else ""
