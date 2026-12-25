@@ -417,7 +417,7 @@ def build(b):
         code, months = b.with_code("BPC-157", r), int(r["plan_months"] or 1)
         if code.startswith("$"):
             return code
-        return (f'{money(r["usd_per_30_days"])} per 30 days' if r["usd_per_30_days"] else r["price_as_stated"]) + (f" on a {months}-month plan" if months > 1 else "") + (f' for {r["form"]}' if r["form"] not in ("", "injection") else "")
+        return (f'{money(r["usd_per_30_days"])} per 30 days' if r["usd_per_30_days"] else r["price_as_stated"]) + (f" on a {months}-month plan" if months > 1 else "") + ("" if r["form"] in ("", "injection") else " in another form" if r["form"] == "other forms" else f' for {r["form"]}')
 
     def full_line(r):
         """A clinic whose page shows every point, with the pharmacies it names and what speaks for its price."""
