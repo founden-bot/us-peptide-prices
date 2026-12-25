@@ -497,8 +497,13 @@ except Exception:  # noqa: BLE001
 # month) is left out: on 25 Dec 2026 a bare "25% off" stood beside a vial, and it was off the clinic's membership.
 CODES, BEST = {}, {}
 try:
-    with urllib.request.urlopen(urllib.request.Request(f"{SITE}/data/peptide-prices.csv", headers={"User-Agent": "us-peptide-prices build (github.com/founden-bot/us-peptide-prices)"}), timeout=60) as r:
-        for row in csv.DictReader(r.read().decode().splitlines()):
+    override = os.environ.get("PEPTIDE_PRICES_CSV")
+    if override and os.path.exists(override):
+        text = open(override, encoding="utf-8").read()
+    else:
+        with urllib.request.urlopen(urllib.request.Request(f"{SITE}/data/peptide-prices.csv", headers={"User-Agent": "us-peptide-prices build (github.com/founden-bot/us-peptide-prices)"}), timeout=60) as r:
+            text = r.read().decode()
+    for row in csv.DictReader(text.splitlines()):
             BEST[row["compound"]] = row.get("best_linked_clinic") or ""
             for part in filter(None, (row.get("active_reader_codes") or "").split("; ")):
                 clinic, code, terms = (part.split(": ", 2) + ["", ""])[:3]
