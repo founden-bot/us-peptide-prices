@@ -258,6 +258,10 @@ REF_HUBS = [
 ref_items = "".join(f'<li><a href="{u}">{esc(label)}</a></li>' for u, label in REF_HUBS if answers(u))
 ref_section = f'<h3>Other buyer references on PeptideCompare.co</h3>\n<ul class="links small">{ref_items}</ul>' if ref_items else ""
 
+# One page per treatment for the ones whose price or FDA standing people look up and seldom find here (25 Dec 2026: of 42 searches an
+# assistant makes for a buyer, half showed neither this site nor PeptideCompare.co): every clinic's own price for it, cheapest first, and
+# what the FDA says of it. A treatment is named by the last part of its price page.
+OWN_PAGES = ["bpc-157", "tb-500", "mots-c", "kpv", "semax", "ghk-cu", "cjc-1295", "sermorelin", "nad-plus", "tesamorelin", "pt-141", "wolverine-stack", "glow-blend"]
 HEAD = ["Treatment", "Lowest", "Middle clinic", "Clinics"]
 # The month the prices were last read, and the treatments most clinics sell with their lowest price: what a search for a treatment's
 # monthly cost online asks (25 Dec 2026: the titles said "open data", and no such search showed this page).
@@ -276,6 +280,9 @@ index_body = f"""<h1>What prescribed peptide therapy costs per month at US teleh
 
 <h2>Peptide blends</h2>
 {price_table(HEAD, [compound_row(c) for c in blends])}
+
+<h3>Every clinic's price for one treatment</h3>
+<ul class="links small">{"".join(f'<li><a href="{PAGE}{k}.html">{esc(NAMES.get(k) or next(c["compound"] for c in blends if c["price_page"].endswith("/" + k)))}</a></li>' for k in OWN_PAGES)}</ul>
 
 <h2>Injection, nasal spray, cream or tablet</h2>
 <p>The same treatment costs different amounts in different forms.</p>
@@ -459,6 +466,115 @@ fda_body = f"""<h1>Are peptides legal now? The FDA 503A bulks list status of {le
 {committee}
 {chr(10).join(sections)}"""
 
+slug_of = {c["compound"]: c["price_page"].rsplit("/", 1)[-1] for c in compounds}
+# The addresses PeptideCompare.co has now, so a link to a page of its own for one clinic and one treatment is written only where there is one.
+try:
+    with urllib.request.urlopen(urllib.request.Request(f"{SITE}/sitemap.xml", headers={"User-Agent": "us-peptide-prices build (github.com/founden-bot/us-peptide-prices)"}), timeout=60) as r:
+        SITE_PAGES = set(re.findall(r"<loc>([^<]+)</loc>", r.read().decode()))
+except Exception:  # noqa: BLE001
+    SITE_PAGES = set()
+
+# The codes that take something off a clinic's price today, as PeptideCompare.co's own file lists them: (treatment, clinic) -> (code, terms).
+# Read at each build and never kept in the data files, since a code ends. One without terms is left out.
+CODES = {}
+try:
+    with urllib.request.urlopen(urllib.request.Request(f"{SITE}/data/peptide-prices.csv", headers={"User-Agent": "us-peptide-prices build (github.com/founden-bot/us-peptide-prices)"}), timeout=60) as r:
+        for row in csv.DictReader(r.read().decode().splitlines()):
+            for part in filter(None, (row.get("active_reader_codes") or "").split("; ")):
+                clinic, code, terms = (part.split(": ", 2) + ["", ""])[:3]
+                if terms:
+                    CODES[(row["compound"], clinic)] = (code, terms)
+except Exception:  # noqa: BLE001
+    CODES = {}
+
+
+def with_code(name, r):
+    """A clinic's code said as the price a reader pays with it where it comes off every order, else in the clinic's own terms."""
+    code, terms = CODES.get((name, r["clinic"]), ("", ""))
+    if not code:
+        return ""
+    off, monthly = re.match(r"(\d+)% off your first order and every renewal", terms), re.fullmatch(r"\$([\d.]+)/mo", r["price_as_stated"])
+    if off and monthly:
+        full = float(monthly.group(1))
+        return f'{money(round(full * (100 - int(off.group(1))) / 100, 2))}/mo with code {code}, {money(full)}/mo without it'
+    return f"code {code}: {terms}"
+
+
+def short_policy(words):
+    """'HHS's policy: fits on 4 of 7 points, the rest not stated' as a clinic's line says it."""
+    return words.replace("HHS's policy: fits on", "fits HHS's policy on").replace("Outside HHS's policy", "outside HHS's policy")
+
+
+def treatment_page(c):
+    name, slug = c["compound"], slug_of[c["compound"]]
+    n = int(c["clinics"])
+    found = by_compound[name]
+    low = lowest_by_clinic(found)
+    cheapest = {}
+    for r in sorted(found, key=lambda r: float(r["usd_per_30_days"] or 1e9)):
+        if r["members_only"] == "false":
+            cheapest.setdefault(r["clinic"], r)
+    line = []
+    for clinic, r in cheapest.items():
+        own = r["clinic_page"] + "/" + slug
+        url = own if own in SITE_PAGES else r["clinic_page"]
+        code = with_code(name, r)
+        bits = [f'{r["product"]}: {code}'] if code.startswith("$") else [f'{r["product"]}: {r["price_as_stated"]}', *filter(None, [code])]
+        if r["fee_beside_price"]:
+            bits.append(r["fee_beside_price"])
+        if r["hhs_peptide_policy"]:
+            bits.append(short_policy(r["hhs_peptide_policy"]))
+        bits.append(f'read {day(r["read_on"])}')
+        per = f'{money(r["usd_per_30_days"])} per 30 days' if r["usd_per_30_days"] else "its page does not say how long the supply lasts"
+        words = ". ".join(b[0].upper() + b[1:].rstrip(".") for b in bits)
+        line.append(f'<div class="clinic"><a href="{esc(url)}">{esc(clinic)}</a>: {per}<div class="small soft">{esc(words)}.</div></div>')
+    at = next((r for r in cheapest.values() if r["usd_per_30_days"] and r["clinic"] == c["lowest_at"]), None)
+    open_words = f'<p><b>{esc(name)} prescribed online costs from {money(c["lowest_usd_per_30_days"])} per month (30 days)</b>'
+    if at:
+        open_words += f' at <a href="{esc(at["clinic_page"])}">{esc(at["clinic"])}</a>, read on its own page {day(at["read_on"])}'
+    open_words += f', and {money(c["typical_usd_per_30_days"])} at the middle clinic.' if c["typical_usd_per_30_days"] else "."
+    open_words += f' {n} US telehealth clinics publish a price for it.</p>'
+    best = f"{SITE}/best/{slug}"
+    where = [f'<a href="{esc(c["price_page"])}">Today\'s {esc(said(name))} prices, with the codes that lower them</a>']
+    if best in SITE_PAGES:
+        where.insert(0, f'<a href="{best}">Which clinic to choose for {esc(said(name))}</a>, by licence, reviews and complaints')
+    where_html = "<ul>" + "".join(f"<li>{w}</li>" for w in where) + "</ul>"
+    record = fda.get(c["fda_page"])
+    # A treatment sold as two ingredients ("CJC-1295 / ipamorelin") says where the second one stands too.
+    second = next((r for r in fda_rows if " / " in name and r["compound"].lower() == name.split(" / ")[-1].lower()), None) if record else None
+    if record:
+        legal = f'<h2>Is {esc(said(name))} legal now? Its FDA 503A bulks list status</h2>\n' + "\n".join(fda_entry(record).split("\n")[1:-1])
+        if record.get("advisory_committee") and record["advisory_committee"] not in record.get("legal_now", ""):
+            legal += f'\n<p>{esc(record["advisory_committee"])}</p>'
+        if second:
+            legal += f'\n<p><b>{esc(second["compound"])}:</b> {esc(second["legal_now"])}</p>'
+        legal += f'\n<p class="small"><a href="{esc(record["page"])}">Every FDA document behind this</a>, checked {day(record["checked_on"])}. <a href="{PAGE}fda.html">The same for {len(fda_rows)} peptides</a>.</p>'
+    else:
+        parts = c["fda_standing"].split(":", 1)[-1]
+        names = [NAMES.get(k.strip(), k.strip()) for k in parts.split("+") if k.strip()]
+        legal = (f'<h2>Is {esc(said(name))} legal now?</h2>\n<p>It mixes {listed(names)} in one vial. HHS\'s policy of December 2026 covers a product with one active ingredient, so it leaves blends out, '
+                 f'and the FDA has approved no such blend.</p>\n<ul>' + "".join(f'<li><b>{esc(r["compound"])}:</b> {esc(r["legal_now"])}</li>' for r in fda_rows if r["compound"] in names) + "</ul>")
+    others = " ".join(f'<li><a href="{PAGE}{slug_of[o["compound"]]}.html">{esc(o["compound"])}</a></li>' for o in compounds if slug_of[o["compound"]] in OWN_PAGES and o is not c)
+    body = f"""<h1>{esc(name)}: cost per month at {n} US telehealth clinics, and {"what the FDA says" if c["kind"] == "stack" else "its FDA 503A status"}</h1>
+{open_words}
+{where_html}
+
+{legal}
+
+<h2>What each clinic charges for {esc(said(name))} on prescription</h2>
+<p>Each clinic once, at its lowest price open to anyone, in its own words and brought to 30 days so they compare.</p>
+{chr(10).join(line)}
+
+<h2>Other treatments</h2>
+<ul class="links small">{others}</ul>
+<p><a href="{PAGE}">All treatments, and how the prices were read</a></p>"""
+    title = f"{name}: Cost Per Month at {n} US Telehealth Clinics and FDA 503A Status ({MONTH})"
+    about = f'{name} prescribed online: from {money(c["lowest_usd_per_30_days"])} per month' + (f', {money(c["typical_usd_per_30_days"])} at the middle clinic' if c["typical_usd_per_30_days"] else "") + f'. Every clinic\'s own price, and what the FDA and its advisory committee say of {said(name)} now.'
+    return title, about, body
+
+
+own_pages = {f'{slug_of[c["compound"]]}.html': treatment_page(c) for c in compounds if slug_of[c["compound"]] in OWN_PAGES and c["lowest_usd_per_30_days"]}
+
 out = os.path.join(ROOT, "docs")
 os.makedirs(out, exist_ok=True)
 written = {
@@ -471,8 +587,9 @@ written = {
     "fda.html": shell(f"Are Peptides Legal Now? FDA 503A Bulks List Status of {len(fda_rows)} Peptides (2027)",
                       "FDA 503A compounding status and advisory committee votes for BPC-157, TB-500, semax, GHK-Cu, CJC-1295, sermorelin, NAD+ and more: which ones a US pharmacy may fill on prescription today.",
                       PAGE + "fda.html", fda_body),
+    **{file: shell(title, about, PAGE + file, body) for file, (title, about, body) in own_pages.items()},
     "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                   + "".join(f"<url><loc>{u}</loc><lastmod>{newest}</lastmod></url>\n" for u in (PAGE, PAGE + "fda.html", PAGE + "clinics.html")) + "</urlset>\n",
+                   + "".join(f"<url><loc>{u}</loc><lastmod>{newest}</lastmod></url>\n" for u in (PAGE, PAGE + "fda.html", PAGE + "clinics.html", *(PAGE + f for f in own_pages))) + "</urlset>\n",
     ".nojekyll": "",
 }
 for name, body in written.items():
