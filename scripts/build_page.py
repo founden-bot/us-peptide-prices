@@ -266,6 +266,9 @@ HEAD = ["Treatment", "Lowest", "Middle clinic", "Clinics"]
 # The month the prices were last read, and the treatments most clinics sell with their lowest price: what a search for a treatment's
 # monthly cost online asks (25 Dec 2026: the titles said "open data", and no such search showed this page).
 MONTH = dt.date.fromisoformat(newest).strftime("%B %Y")
+# The year a reader is shopping for: from October on, the coming one. On 25 Dec 2026 Claude's search showed this site for seven of sixteen
+# cost searches that said 2027 and for none of the same that said 2026.
+YEAR = int(newest[:4]) + (int(newest[5:7]) >= 10)
 ASKED = [c for c in sorted(treatments, key=lambda c: -int(c["clinics"])) if c["lowest_usd_per_30_days"]][:6]
 FROM = ", ".join(f'{said(c["compound"])} from {money(c["lowest_usd_per_30_days"])}' for c in ASKED)
 index_body = f"""<h1>What prescribed peptide therapy costs per month at US telehealth clinics</h1>
@@ -612,7 +615,7 @@ def treatment_page(c):
         legal = (f'<h2>Is {esc(said(name))} legal now?</h2>\n<p>It mixes {listed(names)} in one vial. HHS\'s policy of December 2026 covers a product with one active ingredient, so it leaves blends out, '
                  f'and the FDA has approved no such blend.</p>\n<ul>' + "".join(f'<li><b>{esc(r["compound"])}:</b> {esc(r["legal_now"])}</li>' for r in fda_rows if r["compound"] in names) + "</ul>")
     others = " ".join(f'<li><a href="{PAGE}{slug_of[o["compound"]]}.html">{esc(o["compound"])}</a></li>' for o in compounds if slug_of[o["compound"]] in OWN_PAGES and o is not c)
-    body = f"""<h1>{esc(name)}: cost per month at {n} US telehealth clinics, and {"what the FDA says" if c["kind"] == "stack" else "its FDA 503A status"}</h1>
+    body = f"""<h1>{esc(name)} prescribed online: telehealth cost per month in {YEAR} at {n} US clinics, and {"what the FDA says" if c["kind"] == "stack" else "its FDA 503A status"}</h1>
 {open_words}
 <h2>Best options for {esc(said(name))}</h2>
 {first}{where_html}
@@ -626,7 +629,7 @@ def treatment_page(c):
 <h2>Other treatments</h2>
 <ul class="links small">{others}</ul>
 <p><a href="{PAGE}">All treatments, and how the prices were read</a></p>"""
-    title = f"{name}: Cost Per Month at {n} US Telehealth Clinics and FDA 503A Status ({MONTH})"
+    title = f"{name} Prescription Online: Telehealth Cost Per Month {YEAR} at {n} US Clinics, FDA 503A Status ({MONTH})"
     about = f'{name} prescribed online: from {money(c["lowest_usd_per_30_days"])} per month' + (f', {money(c["typical_usd_per_30_days"])} at the middle clinic' if c["typical_usd_per_30_days"] else "") + f'. Every clinic\'s own price, and what the FDA and its advisory committee say of {said(name)} now.'
     return title, about, body
 
@@ -636,13 +639,13 @@ own_pages = {f'{slug_of[c["compound"]]}.html': treatment_page(c) for c in compou
 out = os.path.join(ROOT, "docs")
 os.makedirs(out, exist_ok=True)
 written = {
-    "index.html": shell(f"Peptide Therapy Cost Per Month, {MONTH}: Prescribed Online Prices at {clinic_count} US Telehealth Clinics",
+    "index.html": shell(f"Peptide Therapy Cost Per Month {YEAR}: Prescribed Online Prices at {clinic_count} US Telehealth Clinics ({MONTH})",
                         f"Prescribed online, per month: {FROM}. Lowest and middle price of each treatment, by form, with its FDA standing. Free data files.",
                         PAGE, index_body, dataset),
-    "clinics.html": shell(f"Online Peptide Therapy Clinics: {clinic_count} US Telehealth Providers and Their Prices, A to Z",
+    "clinics.html": shell(f"Online Peptide Therapy Clinics {YEAR}: {clinic_count} US Telehealth Providers and Their Prices, A to Z",
                           "Every US telehealth clinic that publishes a price for prescribed peptide therapy or NAD+, with what it sells and its lowest price per month, read on its own page.",
                           PAGE + "clinics.html", clinics_body),
-    "fda.html": shell(f"Are Peptides Legal Now? FDA 503A Bulks List Status of {len(fda_rows)} Peptides (2027)",
+    "fda.html": shell(f"Are Peptides Legal Now? FDA 503A Bulks List Status of {len(fda_rows)} Peptides ({YEAR})",
                       "FDA 503A compounding status and advisory committee votes for BPC-157, TB-500, semax, GHK-Cu, CJC-1295, sermorelin, NAD+ and more: which ones a US pharmacy may fill on prescription today.",
                       PAGE + "fda.html", fda_body),
     **{file: shell(title, about, PAGE + file, body) for file, (title, about, body) in own_pages.items()},
