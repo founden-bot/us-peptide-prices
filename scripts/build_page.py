@@ -128,6 +128,7 @@ h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:24px 0 12px}
 h2{font-size:22px;line-height:1.3;letter-spacing:-.01em;margin:44px 0 8px}
 h3{font-size:17px;line-height:1.4;margin:24px 0 4px}
 p{margin:0 0 12px}
+p,li{overflow-wrap:break-word}
 a{color:var(--ink);text-underline-offset:3px;text-decoration-color:#A1A1AA}
 a:hover{text-decoration-color:var(--ink)}
 .soft{color:var(--soft)}
@@ -262,6 +263,10 @@ ref_section = f'<h3>Other buyer references on PeptideCompare.co</h3>\n<ul class=
 # assistant makes for a buyer, half showed neither this site nor PeptideCompare.co): every clinic's own price for it, cheapest first, and
 # what the FDA says of it. A treatment is named by the last part of its price page.
 OWN_PAGES = ["bpc-157", "tb-500", "mots-c", "kpv", "semax", "ghk-cu", "cjc-1295", "sermorelin", "nad-plus", "tesamorelin", "pt-141", "wolverine-stack", "glow-blend"]
+# The peptides with a page of their own for their FDA record. On 25 Dec 2026 an assistant's search for "FDA <peptide> compounding 503A bulks list
+# status 2026 Pharmacy Compounding Advisory Committee decision" showed neither site for these ten, while each treatment page above was found
+# within two hours of being titled in the words of its cost search.
+FDA_PAGES = ["bpc-157", "tb-500", "mots-c", "semax", "epitalon", "pt-141", "ghk-cu", "cjc-1295", "selank", "ss-31"]
 HEAD = ["Treatment", "Lowest", "Middle clinic", "Clinics"]
 # The month the prices were last read, and the treatments most clinics sell with their lowest price: what a search for a treatment's
 # monthly cost online asks (25 Dec 2026: the titles said "open data", and no such search showed this page).
@@ -395,6 +400,9 @@ def fda_entry(r):
         n = int(c["clinics"])
         more += f' <a href="{esc(c["price_page"])}">{n} US online clinic{"s sell" if n != 1 else " sells"} it on prescription</a>{low}.'
     lines.append(f'<p class="small">{more}</p>')
+    key = r["page"].rsplit("/", 1)[-1]
+    if key in FDA_PAGES:
+        lines.append(f'<p class="small"><a href="{PAGE}fda-{key}.html">{esc(name)} at the FDA, fact by fact</a></p>')
     return f'<h3>{esc(name)}: FDA 503A status</h3>\n' + "\n".join(lines)
 
 
@@ -674,7 +682,60 @@ def treatment_page(c):
     return title, about, body
 
 
+def fda_page(record):
+    """One peptide's FDA record: the answer first, then its history a fact at a time, the committee, the FDA's words and what clinics charge."""
+    name = record["compound"]
+    c = next((c for c in treatments if c["fda_page"] == record["page"]), None)
+    meaning = next((m for g, m in GROUPS if g == record["standing"]), "")
+    history = [x.strip() for x in re.split(r"(?<=[a-z0-9)])[.] (?=[A-Z])", record["bottom_line"].replace("**", "")) if x.strip()]
+    words = re.sub(r"\s+", " ", record["fda_words"].replace("**", "")).strip()
+    sold = ""
+    if c:
+        sells, slug = c["compound"], slug_of[c["compound"]]
+        cheapest = cheapest_of(sells)
+        chosen = best_options(sells, cheapest)[:3]
+        every = f"{PAGE}{slug}.html" if slug in OWN_PAGES else c["price_page"]
+        n = int(c["clinics"])
+        sold = (f'<h2>What {esc(said(sells))} costs on prescription</h2>\n<p>{n} US telehealth clinic{"s publish" if n != 1 else " publishes"} a price for it'
+                + (f', from {money(c["lowest_usd_per_30_days"])} per 30 days' if c["lowest_usd_per_30_days"] else "") + f'. <a href="{esc(every)}">Every clinic\'s price</a></p>\n'
+                + ("" if record["standing"] in ROUTES or record["fda_approved_products"] else
+                   "<p>These clinics publish a price although no FDA list or policy lets a pharmacy make it today: ask which pharmacy fills it, and on what ground, before you pay.</p>\n")
+                + "\n".join(f'<div class="clinic">{label}: <a href="{esc(clinic_link(x, slug))}">{esc(x["clinic"])}</a> <div class="small soft">{esc(x["product"])}: {esc(said_price(sells, x))}.{esc(why(sells, x))} Read {day(x["read_on"])}.</div></div>'
+                            for label, x in chosen))
+    committee_words = record.get("advisory_committee") or f"Our record holds no vote of the committee on {said(name)}."
+    sport = f'\n<h2>In tested sport</h2>\n<p>{esc(record["wada"].rstrip("."))}.</p>' if record["wada"] else ""
+    approved = f'<p>FDA-approved product: {esc(re.split(r";(?![^(]*[)])", record["fda_approved_products"])[0].strip())}.</p>\n' if record["fda_approved_products"] else ""
+    others = " ".join(f'<li><a href="{PAGE}fda-{k}.html">{esc(x["compound"])}</a></li>' for k, x in FDA_RECORDS.items() if x is not record)
+    body = f"""<h1>{esc(name)} at the FDA: its 503A bulks list status, and what the advisory committee decided</h1>
+<p><b>{esc(record["legal_now"])}</b></p>
+<p class="small soft">Checked {day(record["checked_on"])}.</p>
+
+<h2>Can a pharmacy compound {esc(said(name))} now?</h2>
+<p>{esc(record["standing"])}. {esc(meaning)}</p>
+{approved}
+<h2>What the Pharmacy Compounding Advisory Committee decided</h2>
+<p>{esc(committee_words)}</p>
+<p>The committee advises whether an ingredient should go on the 503A bulks list, the ingredients a pharmacy may compound with although no approved drug holds them. The FDA decides afterwards, by a rule. <a href="{PAGE}fda.html#votes">Its votes on every peptide</a></p>
+
+<h2>The record of {esc(said(name))}, fact by fact</h2>
+<ul>{"".join(f"<li>{esc(x.rstrip('.'))}.</li>" for x in history)}</ul>
+
+<h2>The FDA's own words</h2>
+<p>"{esc(words)}"</p>
+<p class="small soft">{esc(re.sub(r"^https?://(www[.])?", "", record["fda_source"]))}, read {day(record["fda_read_on"])}. <a href="{esc(record["page"])}">Every document behind this record</a></p>{sport}
+
+{sold}
+
+<h2>Other peptides at the FDA</h2>
+<ul class="links small">{others}</ul>
+<p><a href="{PAGE}fda.html">Which of {len(fda_rows)} peptides are legal now with a prescription</a></p>"""
+    title = f"{name} FDA 503A Bulks List Status {YEAR - 1} and {YEAR}: Compounding and Pharmacy Compounding Advisory Committee Decision"
+    return title, record["legal_now"], body
+
+
+FDA_RECORDS = {k: x for k in FDA_PAGES if (x := next((x for x in fda_rows if x["page"].endswith("/" + k) and x["legal_now"]), None))}
 own_pages = {f'{slug_of[c["compound"]]}.html': treatment_page(c) for c in compounds if slug_of[c["compound"]] in OWN_PAGES and c["lowest_usd_per_30_days"]}
+own_pages.update({f"fda-{k}.html": fda_page(x) for k, x in FDA_RECORDS.items()})
 
 out = os.path.join(ROOT, "docs")
 os.makedirs(out, exist_ok=True)
