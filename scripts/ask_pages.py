@@ -569,12 +569,12 @@ def build(b):
     # FDA and HHS stand, 69 searches in all, and this site stood in none of those on BPC-157 or the policy. Most pages found there still tell the
     # October draft. Written from HHS's own text (Federal Register document 2026-26219) and the draft (91 FR 68526), both read whole.
     if b.final and all(n in by_name and record.get(n) for n in covered):
-        FORMS = {"BPC-157": "acetate; injection, by mouth or on the skin", "TB-500": "acetate; injection", "MOTS-c": "acetate; injection", "KPV": "acetate; by mouth or on the skin, no injection",
-                 "Semax": "free base; nasal spray", "Epitalon": "acetate; injection, in courses with an end"}
+        FORMS = {"BPC-157": "BPC-157 acetate, as an injection, by mouth or on the skin", "TB-500": "TB-500 acetate, as an injection", "MOTS-c": "MOTS-c acetate, as an injection", "KPV": "KPV acetate, by mouth or on the skin and not as an injection",
+                 "Semax": "semax free base, as a nasal spray", "Epitalon": "epitalon acetate, as an injection, in courses with an end"}
         vote = lambda n: (lambda m: f"{m.group(2)} to {m.group(3)}" + (" for" if m.group(4) == "for" else " against") if m else "")(re.match(r"On (\d+ \w+ \d{4}) .*? voted (\d+) to (\d+) (for|against)", record[n]["advisory_committee"]))  # noqa: E731
         order = [n for n in ("BPC-157", "TB-500", "MOTS-c", "KPV", "Semax", "Epitalon") if n in covered and n in FORMS]
         fda_link = lambda n: f'{PAGE}fda-{record[n]["page"].rsplit("/", 1)[-1]}.html' if f'{record[n]["page"].rsplit("/", 1)[-1]}' in b.FDA_RECORDS else record[n]["page"]  # noqa: E731
-        table = "".join(f'<tr><td><a href="{esc(fda_link(n))}">{esc(n)}</a></td><td>{esc(FORMS[n])}</td><td>{esc(vote(n))}</td><td>{esc(by_name[n]["clinics"])}, <a href="{esc(own(n))}">from {low(n)} per 30 days</a></td></tr>' for n in order)
+        each_one = "".join(f'<li><a href="{esc(fda_link(n))}">{esc(n)}</a>: {esc(FORMS[n])}. Advisers {esc(vote(n))} listing it. {esc(by_name[n]["clinics"])} clinics price it, <a href="{esc(own(n))}">from {low(n)} per 30 days</a>.</li>' for n in order)
         off = [r["compound"] for r in b.fda_rows if "FDA proposed on" in r["compounding_503a_summary"]]
         route = [n for n in fill if n not in covered and standing(by_name[n]) in b.ROUTES][:6]
         picks = "".join(f'<div class="clinic">{esc(n)}, {label[0].lower() + label[1:]}: <a href="{esc(b.clinic_link(x, b.slug_of[n]))}">{esc(x["clinic"])}</a> <div class="small soft">{esc(x["product"])}: {esc(b.said_price(n, x))}.{esc(b.why(n, x))} Read {day(x["read_on"])}.</div></div>'
@@ -585,7 +585,8 @@ def build(b):
 {f'<p><b>For a patient</b> it means a clinician can prescribe one and a licensed pharmacy can fill it, for you by name. Of the {len(by_points)} US online clinics that price BPC-157, {lead_clinics} {"shows" if len(full) == 1 else "show"} on their own page every point of the policy a page can state.</p>' if full else ""}
 
 <h2>The six peptides: form covered, committee vote and price</h2>
-{b.price_table(["Peptide", "Covered as", "FDA advisers, July 2026", "Clinics that price it, any form"], [table])}
+<ul>{each_one}</ul>
+<p class="small soft">Prices for any form a clinic sells, a covered one or not.</p>
 <p>The FDA's Pharmacy Compounding Advisory Committee voted on 23 and 24 July 2026 on whether each belongs on the 503A bulks list. The FDA's own reviewers had advised against all six. The committee advises: a listing takes an FDA rule, and none has followed. <a href="{PAGE}fda.html#votes">Its votes on every peptide</a></p>
 
 <h2>The eleven conditions</h2>
