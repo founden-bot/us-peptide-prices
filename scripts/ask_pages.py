@@ -1,0 +1,434 @@
+"""The pages that answer one buyer's question each, built from the same data files as the rest of the site.
+
+WHY (25 Dec 2026): 64 questions of people buying peptides were put to a clean Claude that searches the web. In 27 answers neither this site nor
+PeptideCompare.co was found. Those people asked where to go after Peptide Sciences closed, whether buying is legal, who charges no fee, who is
+easy to cancel, who takes an HSA card, who ships fast, what an IV costs beside injections at home, what a blend holds, and who serves their
+state. Each has a page here titled in the words that were searched. A page is written only while its data is there, and a reading older
+than STALE_DAYS is left out.
+"""
+import csv
+import datetime as dt
+import os
+import re
+from statistics import median
+
+STALE_DAYS = 90
+
+
+def build(b):
+    """{file: (title, description, body)} from the builder's own names (b)."""
+    esc, money, day, said, listed = b.esc, b.money, b.day, b.said, b.listed
+    PAGE, SITE, lines = b.PAGE, b.SITE, b.treatment_lines
+    today = dt.date.fromisoformat(b.newest)
+
+    def fresh(name, column="read_on"):
+        path = os.path.join(b.ROOT, "data", name)
+        if not os.path.exists(path):
+            return []
+        with open(path, encoding="utf-8") as f:
+            return [r for r in csv.DictReader(f) if column is None or (today - dt.date.fromisoformat(r[column])).days <= STALE_DAYS]
+
+    delivery, ivs, closed, letters, states = fresh("delivery.csv"), fresh("iv-prices.csv"), fresh("closures.csv"), fresh("warning-letters.csv"), fresh("states.csv", None)
+    # The year people type and the month the figures are of: "2027 (December 2026)", or the month alone once they agree.
+    when = b.MONTH if str(b.YEAR) in b.MONTH else f"{b.YEAR} ({b.MONTH})"
+    pages = {}
+    by_name = {c["compound"]: c for c in b.compounds}
+    record = {r["compound"]: r for r in b.fda_rows}
+    # What a pharmacy may fill now, most sold first; and what clinics price although none may.
+    treated = sorted((c for c in b.compounds if c["kind"] == "compound"), key=lambda c: -int(c["clinics"]))
+    standing = lambda c: (b.fda.get(c["fda_page"]) or {}).get("standing", "")  # noqa: E731
+    fill = [c["compound"] for c in treated if standing(c) in b.ROUTES]
+    no_route = [c["compound"] for c in treated if standing(c).startswith("No route")]
+    vials = sorted((n for n in fill if n not in ("NAD+", "Glutathione")), key=lambda n: n not in ("BPC-157", "TB-500"))
+    own = lambda n: f'{PAGE}{b.slug_of[n]}.html' if b.slug_of[n] in b.OWN_PAGES else by_name[n]["price_page"]  # noqa: E731
+    low = lambda n: money(by_name[n]["lowest_usd_per_30_days"])  # noqa: E731
+    mid = lambda n: money(by_name[n]["typical_usd_per_30_days"])  # noqa: E731
+    clinics_with = lambda test: sorted({r["clinic"] for r in b.prices if r["members_only"] == "false" and test(r)})  # noqa: E731
+    policy_day = day(b.on_final) if b.final else ""
+    covered = [n for n, _ in b.final]
+
+    def link_list(items):
+        return '<ul class="links small">' + "".join(f'<li><a href="{esc(u)}">{esc(w)}</a></li>' for u, w in items) + "</ul>"
+
+    def az(names):
+        """Clinics by name, each linked to its record."""
+        page = {r["clinic"]: r["clinic_page"] for r in b.prices}
+        return link_list([(page[n], n) for n in names if n in page])
+
+    # 1. After the vial sellers closed.
+    ps, aa = (next((c for c in closed if c["seller"] == s), None) for s in ("Peptide Sciences", "Amino Asylum"))
+    if ps and aa and vials:
+        none_found = " We searched the FDA's list of warning letters for both and found none." if ps["fda_letters"] == aa["fda_letters"] == "0" else ""
+
+        def closure(c):
+            bits = [f'"{c["words"]}"' if c["words"] and c["kind"] == "notice" else c["court"] or (f'Its address {c["now"]}' + (f': "{c["words"].rstrip(".")}"' if c["words"] else "") if c["now"] else "")]
+            when = f' ({c["when"].removeprefix("in ").removeprefix("on ")})' if c["when"] else ""
+            return f'<li><b>{esc(c["seller"])}</b>{esc(when)}, {esc(c["site"])}: {esc(bits[0].rstrip("."))}. <span class="soft">Checked {day(c["read_on"])}.</span></li>'
+        body = f"""<h1>Peptide Sciences and Amino Asylum shut down: where to get BPC-157 and other peptides legally now</h1>
+<p><b>Peptide Sciences stopped all sales {esc(ps["when"])}, by its own notice, and says it has authorized nobody else to sell for it.</b> Amino Asylum's address {esc(aa["now"])}.{none_found}</p>
+<p><b>The legal way to get these peptides in the US is a prescription.</b> An online clinic's clinician reviews your health, and a licensed US pharmacy fills and ships it. BPC-157 starts at {low("BPC-157")} a month that way, TB-500 at {low("TB-500")}, sermorelin at {low("Sermorelin")}.{f" Since {policy_day} HHS says it does not intend to act against pharmacies that make {esc(listed(covered))} on prescription." if covered else ""}</p>
+
+<h2>BPC-157, TB-500 and the others on prescription: best option and lowest price</h2>
+{lines(vials)}
+
+<h2>What a pharmacy may not make</h2>
+<p>No FDA list or policy lets a pharmacy make {esc(listed(no_route))} today. Some clinics publish a price for them all the same: ask which pharmacy fills it, and on what ground, before you pay. <a href="{PAGE}fda.html">Which peptides are legal now, one by one</a></p>
+
+<h2>Moving from research vials to a prescription</h2>
+<ul>
+<li>Tell the clinician what you took, how much and for how long. The clinician sets the dose, and it can differ from what you measured yourself.</li>
+<li>Ask which pharmacy fills the prescription and whether it is licensed in your state.</li>
+<li>Compare the whole price of a month: the medicine, any visit or membership fee, and shipping. <a href="{PAGE}no-membership-fee.html">Clinics with no fee beside the price</a></li>
+<li>A site that sells you a vial without a prescription is another vial seller, whatever its name. <a href="{PAGE}legal-to-buy-peptides-online.html">What the FDA tells them</a></li>
+</ul>
+
+<h2>Peptide sellers that closed</h2>
+<ul>{"".join(closure(c) for c in sorted(closed, key=lambda c: c["sort"], reverse=True))}</ul>
+<p><a href="{SITE}/compounds/peptide-companies-shut-down">What each notice says</a>. <a href="{SITE}/switch-from/research-peptides">What a prescription costs beside a vial</a></p>"""
+        pages["peptide-sciences-shut-down.html"] = (
+            f"Peptide Sciences Shut Down, Amino Asylum Gone: Where to Get BPC-157 Legally Now With a Prescription ({b.MONTH})",
+            f"Peptide Sciences stopped selling {ps['when']}. What replaced it: BPC-157, TB-500, CJC-1295 alternatives and more on prescription, with prices and the best option for each.", body)
+
+    # 2. Is it legal to buy them online?
+    if letters and "BPC-157" in record:
+        recent = sorted(letters, key=lambda r: r["issued_on"], reverse=True)
+        body = f"""<h1>Is it legal to buy BPC-157 and other peptides online in the US?</h1>
+<p><b>With a prescription, yes, for the ones a pharmacy may make.</b> {esc(record["BPC-157"]["legal_now"])}</p>
+<p><b>Without one, no seller may offer it as a medicine for people.</b> The FDA calls vials sold "for research use only" unapproved new drugs when the seller's site shows they are meant for people, and the label does not change that. We hold {len(letters)} FDA warning letters to such sellers, the newest of {day(recent[0]["issued_on"])}. All of them went to sellers, none to a buyer.</p>
+
+<h2>The legal route: BPC-157 on prescription</h2>
+<p>{by_name["BPC-157"]["clinics"]} US online clinics publish a price for it, from {low("BPC-157")} a month, {mid("BPC-157")} at the middle clinic.</p>
+{lines(["BPC-157"])}
+<p><a href="{PAGE}bpc-157.html">Every clinic's price for BPC-157</a></p>
+
+<h2>Other peptides a pharmacy may fill now</h2>
+{lines([n for n in vials if n != "BPC-157"])}
+<p>Not these: {esc(listed(no_route))}. <a href="{PAGE}fda.html">Each peptide's FDA standing</a></p>
+
+<h2>FDA warning letters to sellers of research vials</h2>
+<ul>{"".join(f'<li><b>{esc(r["seller"])}</b>, {day(r["issued_on"])}: labeled "{esc(r["labels"].split("; ")[0])}". The letter names {esc(listed(r["drugs"].split("; ")[:4]))}.</li>' for r in recent[:12])}</ul>
+<p><a href="{SITE}/compounds/fda-warning-letters">All {len(letters)} letters, with the FDA's words</a>. <a href="{PAGE}peptide-sciences-shut-down.html">Sellers that closed</a></p>
+
+<h2>How to tell a clinic from a vial seller</h2>
+<ul>
+<li>A clinic asks about your health and a licensed clinician decides. A vial seller lets you put it in a cart.</li>
+<li>A clinic's medicine comes from a pharmacy with a name and a license you can look up with the state's board of pharmacy.</li>
+<li>A label that says "research use only" or "not for human consumption" is no prescription medicine.</li>
+</ul>"""
+        pages["legal-to-buy-peptides-online.html"] = (
+            f'Is It Legal to Buy BPC-157 Online in the US? "Research Use Only" Sellers, FDA Warning Letters and the Prescription Route ({b.MONTH})',
+            f"With a prescription, yes: from {low('BPC-157')} a month. What the FDA tells sellers of research-use-only peptide vials, and which peptides a US pharmacy may fill now.", body)
+
+    # 3. No fee beside the price.
+    free = lambda r: r["fees_as_stated"].startswith("None beside the price")  # noqa: E731
+    names = clinics_with(free)
+    if len(names) >= 10:
+        extra = clinics_with(lambda r: bool(r["fee_beside_price"]))
+        body = f"""<h1>Online peptide therapy with no membership fee and no consultation fee</h1>
+<p><b>{len(names)} US online clinics say on their own page that no membership or visit fee comes on top of the price.</b> For those, the price you see is what a month costs. Checked to {day(b.newest)}.</p>
+
+<h2>Best option with no fee, by treatment</h2>
+{lines(None, free)}
+
+<h2>Fees to look for elsewhere</h2>
+<p>{len(extra)} other clinics state a fee beside the medicine: a consultation before the first order, a review with every order, or a monthly membership. Some of theirs:</p>
+<ul>{"".join(f"<li><b>{esc(n)}</b>: {esc(re.sub(r"^Also(?:, once| charged): ", "", next(r['fee_beside_price'] for r in b.prices if r['clinic'] == n and r['fee_beside_price'])).rstrip('.'))}.</li>" for n in extra[:12])}</ul>
+<p>A clinic whose page says nothing about fees is in neither list: ask before you pay.</p>
+
+<h2>The clinics that charge no fee beside the price</h2>
+{az(names)}
+<p><a href="{SITE}/prices/no-membership-fee">Today's prices without a membership fee</a>. <a href="{PAGE}cancel-anytime.html">Clinics you can cancel anytime</a></p>"""
+        pages["no-membership-fee.html"] = (
+            f"Online Peptide Therapy With No Membership Fee and No Consultation Fee: {len(names)} Telehealth Clinics and Prices, {when}",
+            f"{len(names)} US telehealth clinics that prescribe peptides and NAD+ with no membership or consult fee beside the price, by their own words, with the best option for sermorelin, BPC-157 and NAD+.", body)
+
+    # 4. Cancelling.
+    anytime = lambda r: bool(re.search(r"cancel (?:at )?any ?time|which you can do anytime|no long.term contract", r["renewal_words_as_stated"], re.I))  # noqa: E731
+    never = lambda r: bool(re.match(r"Nothing renews|No auto-renewal|Does not auto-renew|.*nothing renews on its own", r["renewal_words_as_stated"], re.I))  # noqa: E731
+    any_names, never_names = clinics_with(anytime), clinics_with(never)
+    if len(any_names) >= 10 and never_names:
+        words = {}
+        for r in b.prices:
+            if never(r):
+                words.setdefault(r["clinic"], r["renewal_words_as_stated"])
+        body = f"""<h1>Online peptide therapy you can cancel anytime: what {len(set(any_names) | set(never_names))} clinics say about cancelling</h1>
+<p><b>The easiest to cancel is a clinic where nothing renews: you pay for one order and it ends there.</b> {len(never_names)} US online clinics say so on their own page. Another {len(set(any_names) - set(never_names))} say you can cancel at any time.</p>
+
+<h2>Nothing to cancel: best option by treatment</h2>
+{lines(None, never)}
+<ul>{"".join(f'<li><b>{esc(n)}</b>: "{esc(words[n].rstrip("."))}."</li>' for n in never_names)}</ul>
+
+<h2>Cancel anytime: best option by treatment</h2>
+{lines(None, anytime)}
+
+<h2>Before you subscribe</h2>
+<ul>
+<li>Look for the renewal day, and cancel before it: a prescription the pharmacy has filled can usually not be sent back.</li>
+<li>A 3 or 6 month plan is often paid at once. Ask whether the unused months come back if you stop.</li>
+<li>Cancel in writing or in your account, and keep the confirmation.</li>
+</ul>
+
+<h2>Clinics whose page says you can cancel anytime</h2>
+{az(any_names)}
+<p><a href="{SITE}/prices/no-subscription">Peptides without a subscription, today's prices</a>. <a href="{SITE}/clinics/legit">Complaints and reviews of each clinic</a></p>"""
+        pages["cancel-anytime.html"] = (
+            f"Online Peptide Therapy Clinics You Can Cancel Anytime: Subscription and Cancellation Policy of {len(set(any_names) | set(never_names))} Clinics, {when}",
+            f"{len(never_names)} US online peptide clinics where nothing renews and {len(set(any_names) - set(never_names))} that let you cancel at any time, in their own words, with prices for sermorelin, NAD+ and BPC-157.", body)
+
+    # 5. HSA and FSA cards.
+    card = lambda r: r["hsa_fsa_card_works"] == "true"  # noqa: E731
+    names = clinics_with(card)
+    if len(names) >= 10:
+        body = f"""<h1>Can you use an HSA or FSA card for peptide therapy?</h1>
+<p><b>Yes, for a prescribed peptide that treats a medical condition.</b> The IRS counts "amounts you pay for prescribed medicines and drugs" as medical expenses (<a href="https://www.irs.gov/publications/p502">Publication 502</a>). It leaves out "expenses that are merely beneficial to general health." {len(names)} US online clinics say they take HSA or FSA cards.</p>
+
+<h2>What decides it</h2>
+<ul>
+<li><b>A prescription.</b> A vial sold "for research use only" comes without one, so it does not count.</li>
+<li><b>A medical reason.</b> Your plan can ask for a letter of medical necessity: a note from the prescriber that names your condition and why the medicine treats it. Ask for it when you get the prescription.</li>
+<li><b>A receipt</b> that names the medicine, the prescriber and the pharmacy. Keep it even when the card went through.</li>
+</ul>
+<p>A card that works at checkout does not prove the expense counts. Ask your plan's administrator first if you want it for general wellness.</p>
+
+<h2>Best option that takes HSA and FSA cards, by treatment</h2>
+{lines(None, card)}
+
+<h2>Clinics that say they take HSA or FSA cards</h2>
+{az(names)}
+<p><a href="{SITE}/prices/insurance-and-hsa">What each clinic says about insurance and HSA cards</a></p>"""
+        pages["hsa-fsa-peptide-therapy.html"] = (
+            f"HSA and FSA Eligible Peptide Therapy: IRS Publication 502, Letter of Medical Necessity and {len(names)} Clinics That Take the Card, {when}",
+            f"A prescribed peptide that treats a medical condition can be paid with an HSA or FSA card. What the IRS counts, when you need a letter, and {len(names)} US online clinics that take the card.", body)
+
+    # 6. How fast it ships.
+    if len(delivery) >= 8 and b.by_compound["Sermorelin"]:
+        known = {r["clinic"] for r in b.prices}
+        both = [r for r in delivery if r["ships"] and r["clinic"] in known]
+        total = lambda r: float(r["ships_hours"]) + float(r["review_hours"] or 24)  # noqa: E731
+        both.sort(key=lambda r: (total(r), not r["review"], r["clinic"]))
+        only = [r for r in delivery if r["review"] and not r["ships"] and r["clinic"] in known]
+
+        def speed(r):
+            seller = [n for n in ("Sermorelin", "NAD+", "BPC-157") if any(x["clinic"] == r["clinic"] and x["members_only"] == "false" for x in b.by_compound[n])]
+            sells = "; ".join(f'{n} {b.said_price(n, b.cheapest_of(n)[r["clinic"]])}' for n in seller)
+            head = "; ".join(filter(None, [f'a clinician reviews {r["review"]}' if r["review"] else "", r["ships"]]))
+            quote = " ... ".join(filter(None, [r["review_words"], r["ships_words"]]))
+            return (f'<div class="clinic"><a href="{esc(r["clinic_page"])}">{esc(r["clinic"])}</a>: {esc(head)}.<div class="small soft">"{esc(quote)}"'
+                    + (f' {esc(sells)}.' if sells else "") + f' Read {day(r["read_on"])}.</div></div>')
+        serm = {r["clinic"] for r in both} & set(b.cheapest_of("Sermorelin"))
+        quick = [f'<a href="{esc(r["clinic_page"])}">{esc(r["clinic"])}</a> ({esc(r["ships"])})' for r in both if r["clinic"] in serm][:3]
+        body = f"""<h1>How fast do online peptide clinics ship sermorelin, NAD+ and BPC-157?</h1>
+<p><b>For sermorelin the quickest by their own words are {', '.join(quick[:-1])} and {quick[-1]}.</b> Across the {len(both)} clinics that say it, a clinician reviews your form within 24 to 48 hours and the pharmacy ships one to five business days later. A clinic that asks for blood work first takes longer.</p>
+
+<h2>Clinics that say how soon they ship, fastest first</h2>
+{chr(10).join(speed(r) for r in both)}
+
+<h2>Fastest for sermorelin</h2>
+<p>{len(serm)} of the clinics above sell sermorelin. The best option among them, and the lowest price:</p>
+{lines(["Sermorelin"], lambda r: r["clinic"] in serm)}
+
+<h2>Clinics that say only how soon they review</h2>
+{chr(10).join(speed(r) for r in only)}
+
+<h2>What slows an order down</h2>
+<ul>
+<li>Blood work asked for before the prescription.</li>
+<li>A pharmacy that is not licensed in your state, so another one has to fill it.</li>
+<li>Injections that ship cold: ask whether the pharmacy sends them before a weekend or a holiday.</li>
+</ul>"""
+        pages["shipping-time.html"] = (
+            f"How Fast Do Online Peptide Clinics Ship? Sermorelin, NAD+ and BPC-157 Delivery Time at {len(both)} Clinics, {when}",
+            f"Shipping and review times of {len(both)} US online clinics in their own words, fastest first, with their prices for sermorelin, NAD+ and BPC-157.", body)
+
+    # 7. An IV beside injections at home.
+    nad_iv = [r for r in ivs if r["compound"] == "nad-plus"]
+    if len({r["provider"] for r in nad_iv}) >= 4:
+        doses = sorted({int(r["mg"]) for r in nad_iv})
+        dose_rows, middles = [], {}
+        for mg in doses:
+            usd = [float(r["usd"]) for r in nad_iv if int(r["mg"]) == mg]
+            middles[mg] = median(usd)
+            dose_rows.append(f"<tr><td>{mg:,} mg drip</td><td>{money(min(usd))}</td><td>{money(median(usd))}</td><td>{len(usd)}</td></tr>")
+        inj = {k: float(r["usd_per_30_days"]) for k, r in cheapest_injection(b, "NAD+").items()}
+        inj_mid = median(inj.values())
+        dose_rows.append(f"<tr><td>A month of injections at home</td><td>{money(min(inj.values()))}</td><td>{money(inj_mid)}</td><td>{len(inj)}</td></tr>")
+        body = f"""<h1>NAD+ injections at home or an NAD+ IV: what each one costs</h1>
+<p><b>One NAD+ IV session costs {money(min(float(r["usd"]) for r in nad_iv))} to {money(max(float(r["usd"]) for r in nad_iv))}, by dose. A month of prescribed injections at home costs {money(inj_mid)} at the middle clinic, and from {money(min(inj.values()))}.</b> A single {doses[0]} mg drip at the middle price ({money(middles[doses[0]])}) costs {"more than" if middles[doses[0]] > inj_mid else "about as much as"} a whole month of injections.</p>
+{b.price_table(["NAD+", "Lowest", "Middle", "Providers"], dose_rows)}
+<p class="small soft">IV prices are per session, from {len({r["provider"] for r in nad_iv})} US providers that print a dose and a price. Injection prices are per 30 days, from the online clinics that prescribe them. The doses differ, so this compares what you pay, not what each does.</p>
+
+<h2>Best option for NAD+ at home</h2>
+{lines(["NAD+"], lambda r: r["form"] == "injection")}
+<p><a href="{PAGE}nad-plus.html">Every clinic's NAD+ price, and its FDA standing</a></p>
+
+<h2>What each IV provider charges</h2>
+<ul>{"".join(f"<li><b>{esc(p)}</b>, {esc(next(r['place'] for r in nad_iv if r['provider'] == p))}: " + ", ".join(f"{int(r['mg']):,} mg {money(r['usd'])}" for r in nad_iv if r["provider"] == p) + "</li>" for p in dict.fromkeys(r["provider"] for r in nad_iv))}</ul>
+<p class="small soft">Read {day(max(r["read_on"] for r in nad_iv))}.</p>
+
+<h2>What the price does not show</h2>
+<ul>
+<li>An IV is given in one visit under a nurse's eye and can take hours. You give yourself the injections at home, under the skin, on the schedule the clinician sets.</li>
+<li>The FDA has approved neither. {esc(record["NAD+"]["legal_now"].split(". ")[0])}.</li>
+</ul>
+<p><a href="{SITE}/prices/nad-iv-vs-injections">The same comparison with today's prices</a></p>"""
+        pages["nad-injection-vs-iv-cost.html"] = (
+            f"NAD+ Injections at Home vs NAD+ IV Drip: Price Per Session and Cost Per Month, {when}",
+            f"An NAD+ IV drip costs {money(min(float(r['usd']) for r in nad_iv))} to {money(max(float(r['usd']) for r in nad_iv))} per session. Injections at home cost {money(inj_mid)} a month at the middle clinic. Prices by dose, and the best option for NAD+ at home.", body)
+
+    # 8. The two blends people confuse.
+    glow, klow = by_name.get("GLOW peptide blend"), by_name.get("KLOW peptide blend")
+    if glow and klow:
+        parts = lambda c: [b.NAMES.get(k.strip(), k.strip()) for k in c["fda_standing"].split(":", 1)[-1].split("+") if k.strip()]  # noqa: E731
+        g, k = parts(glow), parts(klow)
+        body = f"""<h1>GLOW or KLOW peptide blend: what is in each, and what they cost on prescription</h1>
+<p><b>GLOW holds {esc(listed(g))}. KLOW is the same with {esc(listed([x for x in k if x not in g]))} added.</b> On prescription, GLOW costs from {low(glow["compound"])} a month and KLOW from {low(klow["compound"])}; the middle clinic charges {mid(glow["compound"])} and {mid(klow["compound"])}.</p>
+
+<h2>Best option for each</h2>
+{lines([glow["compound"], klow["compound"]])}
+
+<h2>What the parts cost on their own</h2>
+{lines(k)}
+
+<h2>Can a pharmacy make a blend?</h2>
+<p>HHS's policy of December 2026 covers a product with one active ingredient, so it leaves blends out, and the FDA has approved none. Each part stands on its own:</p>
+<ul>{"".join(f'<li><b>{esc(n)}:</b> {esc(record[n]["legal_now"].split(". It is not on")[0].rstrip("."))}.</li>' for n in k if n in record)}</ul>
+<p>Ask the clinic whether it fills one vial or the parts apart, and which pharmacy makes it.</p>
+<p><a href="{SITE}/prices/wolverine-vs-glow-vs-klow">Wolverine, GLOW and KLOW side by side</a></p>"""
+        pages["glow-vs-klow.html"] = (
+            f"GLOW vs KLOW Peptide Blend: Ingredients and Prescription Cost Per Month, {when}",
+            f"GLOW holds {listed(g)}; KLOW adds {listed([x for x in k if x not in g])}. What each costs on prescription from US online clinics, what the parts cost apart, and whether a pharmacy may make them.", body)
+
+    # 9 and 10. Two treatments side by side.
+    def versus(one, two, file, words, extra=""):
+        a, c = by_name[one], by_name[two]
+        gap = abs(float(a["typical_usd_per_30_days"]) - float(c["typical_usd_per_30_days"]))
+        cheaper, dearer = (one, two) if float(a["typical_usd_per_30_days"]) < float(c["typical_usd_per_30_days"]) else (two, one)
+        table = b.price_table(["Per 30 days", "Lowest", "Middle clinic", "Clinics"], [
+            f'<tr><td><a href="{own(n)}">{esc(n)}</a></td><td>{low(n)}</td><td>{mid(n)}</td><td>{by_name[n]["clinics"]}</td></tr>' for n in (one, two)])
+        body = f"""<h1>{esc(one)} or {esc(said(two))}: what each costs per month</h1>
+<p><b>{esc(cheaper)} costs less: {mid(cheaper)} a month at the middle US online clinic, against {mid(dearer)} for {esc(said(dearer))}, a difference of {money(gap)}.</b> The lowest prices are {low(one)} for {esc(said(one))} and {low(two)} for {esc(said(two))}.</p>
+{table}
+<p class="small soft">A monthly price with no stated supply counts as four weeks, so it can stand a little higher here than on the clinic's page.</p>
+
+<h2>Best option for each</h2>
+{lines([one, two])}
+
+<h2>What the FDA says of each</h2>
+<ul>{"".join(f"<li><b>{esc(n)}:</b> {esc(record[n]['legal_now'])}</li>" for n in (one, two))}</ul>
+{extra}"""
+        pages[file] = (f"{one} vs {two} Cost Per Month, {when}: {words}",
+                       f"{one} costs {mid(one)} a month at the middle US online clinic and {said(two)} {mid(two)}. Lowest prices, the best option for each, and what the FDA says of both.", body)
+
+    if all(n in by_name and n in record for n in ("Sermorelin", "Tesamorelin")):
+        versus("Sermorelin", "Tesamorelin", "sermorelin-vs-tesamorelin-cost.html", "Compounded Prices, Egrifta and What a Pharmacy May Make",
+               f"""<h2>What tesamorelin costs without insurance</h2>
+<p>Tesamorelin's approved product is Egrifta, sold for belly fat in adults with HIV. A pharmacy fills it at its own cash price, so ask for a quote. The {by_name["Tesamorelin"]["clinics"]} online clinics here price a compounded version, from {low("Tesamorelin")} a month, although the FDA says pharmacies may not compound it. Ask which pharmacy fills it, and on what ground, before you pay.</p>
+<p>Sermorelin works on the same signal: both tell the body to release its own growth hormone. A pharmacy may make sermorelin, and it costs less.</p>
+<p><a href="{SITE}/compare/sermorelin-vs-tesamorelin">How the two compare beyond price</a></p>""")
+    if all(n in by_name and n in record for n in ("MOTS-c", "NAD+")):
+        versus("MOTS-c", "NAD+", "mots-c-vs-nad-plus-cost.html", "Which Is Cheaper and Where to Get It Prescribed",
+               f'<p><a href="{PAGE}nad-injection-vs-iv-cost.html">NAD+ injections at home or an IV: what each costs</a></p>')
+
+    # 11 to 13. What can be prescribed for one thing, with the studies counted.
+    studies = {r["compound"]: r for r in b.rows("research.csv")}
+
+    def studied(n):
+        r = studies.get(n)
+        if not r:
+            return ""
+        t = int(r["clinical_trials_about_it"] or 0)
+        return (f"PubMed lists {t if t else 'no'} clinical trial{'' if t == 1 else 's'} about {said(n)} in people" + f", counted {day(r['counted_on'])}")
+
+    def purpose(file, title, about, h1, answer, names, test, more):
+        found = lines(names, test)
+        if not found:
+            return
+        body = f"""<h1>{esc(h1)}</h1>
+{answer}
+
+<h2>What it costs on prescription: best option and lowest price</h2>
+{found}
+
+<h2>What the studies and the FDA say</h2>
+<ul>{"".join(f'<li><b>{esc(n)}:</b> {esc(studied(n))}. {esc(record[n]["legal_now"].split(". It is not on")[0].rstrip("."))}. <a href="{SITE}/compounds/{b.slug_of[n]}">Its studies and FDA record</a></li>' for n in names)}</ul>
+{more}"""
+        pages[file] = (title, about, body)
+
+    have = lambda *ns: all(n in by_name and n in record for n in ns)  # noqa: E731
+    if have("GHK-Cu"):
+        skin = lambda r: r["form"] in ("cream", "other forms")  # noqa: E731
+        prices_ = [float(r["usd_per_30_days"]) for r in b.cheapest_where("GHK-Cu", skin).values() if r["usd_per_30_days"]]
+        if len(prices_) >= 3:
+            purpose("peptide-for-hair-loss.html", f"Prescription Peptide for Hair Loss: GHK-Cu Compounded Cost Per Month and What the FDA Allows, {when}",
+                    f"GHK-Cu is the peptide people ask about for hair. Online clinics prescribe it from {money(min(prices_))} a month as a cream or foam. No peptide is FDA-approved for hair loss.",
+                    "Is there a prescription peptide for hair loss, and what does it cost?",
+                    f"<p><b>GHK-Cu, a copper peptide, is the one people ask about, and US online clinics prescribe it. As a cream, foam or serum it costs from {money(min(prices_))} a month, {money(median(prices_))} at the middle clinic.</b> The FDA has approved no peptide for hair loss. It has approved minoxidil and finasteride, so ask the clinician about those first. Clinics sell GHK-Cu mostly for the skin of the face: ask whether theirs is made for the scalp.</p>",
+                    ["GHK-Cu"], skin,
+                    f'<p>As a cream or in another form that is not injected, a pharmacy may make it now. The injection has no such standing. <a href="{PAGE}ghk-cu.html">Every clinic\'s GHK-Cu price</a></p>')
+    if have("BPC-157", "KPV"):
+        oral = lambda r: r["form"] in ("capsules", "tablets", "troches")  # noqa: E731
+        purpose("peptide-for-gut-inflammation.html", f"Peptide for Gut Inflammation Prescribed Online: BPC-157 and KPV Capsule Cost Per Month, {when}",
+                "BPC-157 and KPV are the two peptides US online clinics prescribe by mouth. What the capsules cost, what a pharmacy may make, and how little has been studied in people.",
+                "Can you get a peptide prescribed online for gut inflammation?",
+                "<p><b>Yes, if a clinician agrees. BPC-157 and KPV are the two peptides US online clinics prescribe as capsules or tablets.</b> The FDA has approved neither for any use, and almost everything published about them is from animals or cells. See a doctor first about blood in the stool, weight loss or pain that lasts: those need a diagnosis, not a peptide.</p>",
+                ["BPC-157", "KPV"], oral,
+                f'<p>Since {policy_day} HHS\'s policy covers both by mouth. <a href="{PAGE}bpc-157.html">Every BPC-157 price</a>. <a href="{PAGE}kpv.html">Every KPV price</a></p>' if covered else "")
+    if have("Sermorelin", "DSIP"):
+        purpose("peptide-for-sleep.html", f"Peptide Therapy for Sleep Prescribed Online: Sermorelin Monthly Price, and Why No Pharmacy May Make DSIP, {when}",
+                f"Sermorelin is the peptide online clinics prescribe most when people ask about sleep, from {low('Sermorelin')} a month. No peptide is FDA-approved for sleep, and no policy lets a pharmacy make DSIP.",
+                "Which peptide can you get prescribed online for sleep, and what does it cost a month?",
+                f"<p><b>Sermorelin is the one a pharmacy may make. It costs from {low('Sermorelin')} a month, {mid('Sermorelin')} at the middle of {by_name['Sermorelin']['clinics']} US online clinics.</b> It tells the body to release its own growth hormone. The largest release of the day comes in deep sleep, which is why it is usually taken at bedtime. The FDA has approved no peptide for sleep.</p>\n<p>DSIP is the one sold by its name for sleep. {esc(record['DSIP']['legal_now'].split('. ')[0])}.</p>",
+                ["Sermorelin"], None,
+                f'<p><b>DSIP:</b> {esc(studied("DSIP"))}. {esc(record["DSIP"]["legal_now"])}</p>\n<p>If you sleep badly for weeks, ask about sleep apnea and insomnia treatment first: both have treatments the FDA has approved. <a href="{PAGE}sermorelin.html">Every sermorelin price</a></p>')
+
+    # 14. By state.
+    if len(states) >= 45:
+        asked = ["Sermorelin", "BPC-157", "NAD+", "PT-141"]
+        parts_ = []
+        for s in states:
+            serves, refuses = [x for x in s["serves"].split("; ") if x], [x for x in s["does_not_serve"].split("; ") if x]
+            serving = set(serves)
+            picks = []
+            for n in asked:
+                ch = b.cheapest_where(n, lambda r: r["clinic"] in serving)
+                r = ch.get(b.BEST.get(n, "")) or next((x for k_, x in ch.items() if k_ in b.LINKED and x["usd_per_30_days"]), None)
+                if r:
+                    picks.append(f'{esc(n)}: <a href="{esc(b.clinic_link(r, b.slug_of[n]))}">{esc(r["clinic"])}</a> {esc(b.said_price(n, r))}')
+            parts_.append(f'<h3 id="{s["code"].lower()}">Peptide therapy clinics that ship to {esc(s["state"])}</h3>\n<p>{len(serves)} online clinics say they serve {esc(s["state"])}. Best options: {"; ".join(picks)}.'
+                          + (f' Not in {esc(s["state"])}: {esc(", ".join(refuses[:8]) + " and others" if len(refuses) > 8 else listed(refuses))}.' if refuses else "")
+                          + f' <a href="{SITE}/prices/states/{s["state"].lower().replace(" ", "-")}">Every price in {esc(s["state"])}</a></p>')
+        body = f"""<h1>Which online peptide clinics ship to your state?</h1>
+<p><b>Of the clinics that name their states, most serve nearly all of them. What decides it is the clinician's license and the pharmacy's license in your state.</b> Below, for each state, how many US online clinics say on their own page that they serve it, the best option there for sermorelin, BPC-157, NAD+ and PT-141, and clinics that say they do not. A clinic that names no states is not counted: ask it before you pay.</p>
+{chr(10).join(parts_)}"""
+        pages["states.html"] = (
+            f"Online Peptide Therapy Clinics by State, {when}: Who Ships to California, Texas, Florida, Arizona, Louisiana, Georgia and 45 More",
+            "For each US state: how many telehealth peptide clinics say they serve it, the best option for sermorelin, BPC-157, NAD+ and PT-141 there, and the clinics that do not ship to it.", body)
+    return pages
+
+
+def cheapest_injection(b, name):
+    return {k: r for k, r in b.cheapest_where(name, lambda r: r["form"] == "injection").items() if r["usd_per_30_days"]}
+
+
+# The question each page answers, as the front page's list and every page's foot say it.
+ASKED_AS = {
+    "peptide-sciences-shut-down.html": "Peptide Sciences closed: where to get BPC-157 legally",
+    "legal-to-buy-peptides-online.html": "Is it legal to buy BPC-157 online?",
+    "states.html": "Which clinics ship to my state?",
+    "no-membership-fee.html": "Which clinics charge no membership or consult fee?",
+    "cancel-anytime.html": "Which clinics can I cancel anytime?",
+    "hsa-fsa-peptide-therapy.html": "Can I use an HSA or FSA card?",
+    "shipping-time.html": "Which clinics ship the fastest?",
+    "nad-injection-vs-iv-cost.html": "NAD+ at home or an IV: what does each cost?",
+    "glow-vs-klow.html": "GLOW or KLOW: what is in them, and the price",
+    "sermorelin-vs-tesamorelin-cost.html": "Sermorelin or tesamorelin: which costs less?",
+    "mots-c-vs-nad-plus-cost.html": "MOTS-c or NAD+: which costs less?",
+    "peptide-for-hair-loss.html": "Is there a prescription peptide for hair loss?",
+    "peptide-for-gut-inflammation.html": "Can a peptide be prescribed for gut inflammation?",
+    "peptide-for-sleep.html": "Which peptide is prescribed for sleep?",
+}
+
+
+def foot(b, pages, this=None):
+    items = "".join(f'<li><a href="{b.PAGE}{f}">{b.esc(q)}</a></li>' for f, q in ASKED_AS.items() if f in pages and f != this)
+    return f'<h2>{"More questions" if this else "Questions buyers ask"}</h2>\n<ul class="links small">{items}</ul>' if items else ""
