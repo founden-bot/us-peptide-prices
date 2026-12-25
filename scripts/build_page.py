@@ -242,7 +242,7 @@ for c in sorted(treatments, key=lambda c: -int(c["clinics"]))[:10]:
     record = fda.get(c["fda_page"])
     if record and record["standing"]:
         text += f' At the FDA, checked {day(record["checked_on"])}: {esc(standing_words(record["standing"]))}.'
-    questions.append(f'<h3>What does {esc(said(name))} cost online per month?</h3>\n<p>{text} More: <a href="{SITE}/cheapest/{slug}">the cheapest clinics for {esc(said(name))}</a>, '
+    questions.append(f'<h3>What does prescribed {esc(said(name))} cost per month online?</h3>\n<p>{text} More: <a href="{SITE}/cheapest/{slug}">the cheapest clinics for {esc(said(name))}</a>, '
                      f'<a href="{SITE}/cost/{slug}">what 3, 6 and 12 months cost</a>.</p>')
 
 REF_HUBS = [
@@ -259,7 +259,13 @@ ref_items = "".join(f'<li><a href="{u}">{esc(label)}</a></li>' for u, label in R
 ref_section = f'<h3>Other buyer references on PeptideCompare.co</h3>\n<ul class="links small">{ref_items}</ul>' if ref_items else ""
 
 HEAD = ["Treatment", "Lowest", "Middle clinic", "Clinics"]
-index_body = f"""<h1>What US online clinics charge for prescribed peptides and NAD+</h1>
+# The month the prices were last read, and the treatments most clinics sell with their lowest price: what a search for a treatment's
+# monthly cost online asks (25 Dec 2026: the titles said "open data", and no such search showed this page).
+MONTH = dt.date.fromisoformat(newest).strftime("%B %Y")
+ASKED = [c for c in sorted(treatments, key=lambda c: -int(c["clinics"])) if c["lowest_usd_per_30_days"]][:6]
+FROM = ", ".join(f'{said(c["compound"])} from {money(c["lowest_usd_per_30_days"])}' for c in ASKED)
+index_body = f"""<h1>What prescribed peptide therapy costs per month at US telehealth clinics</h1>
+<p>Lowest prices per month (30 days) online in {MONTH}: {esc(FROM)}.</p>
 <p>{len(prices):,} current prices at {clinic_count} US online clinics, each read on the clinic's own page between {day(oldest)} and {day(newest)} and brought to 30 days so they compare. Sermorelin, BPC-157, NAD+, GHK-Cu and {len(treatments) - 4} more, with where each one stands at the FDA.</p>
 <p><a href="{PAGE}fda.html">Which of them are legal now with a prescription</a></p>
 <p class="soft">Rebuilt every Monday from the open data files. The prices of the day are on <a href="{SITE}/prices/2027">PeptideCompare.co's price index</a>.</p>
@@ -327,7 +333,7 @@ for (name, url), found in sorted(clinics.items(), key=lambda kv: kv[0][0].lower(
     letters[first if first.isalpha() else "0-9"].append(
         f'<div class="clinic"><a href="{esc(url)}">{esc(name)}</a><div class="small soft">{" · ".join(items)}</div></div>')
 keys = sorted(letters)
-clinics_body = f"""<h1>{clinic_count} US online clinics that prescribe peptides or NAD+, with prices</h1>
+clinics_body = f"""<h1>{clinic_count} US telehealth clinics that prescribe peptide therapy or NAD+ online, with prices</h1>
 <p>What each clinic sells and its lowest price for it per 30 days, read on its own page between {day(oldest)} and {day(newest)}. A treatment without a figure is one whose page does not say how long the supply lasts. Each name opens the clinic's record on PeptideCompare.co: every price in its words, its fees, the states it serves and what is on file about it.</p>
 <p><a href="{PAGE}">Back to prices by treatment</a></p>
 <nav class="jump">{"".join(f'<a href="#{k}">{k}</a>' for k in keys)}</nav>
@@ -456,11 +462,11 @@ fda_body = f"""<h1>Are peptides legal now? The FDA 503A bulks list status of {le
 out = os.path.join(ROOT, "docs")
 os.makedirs(out, exist_ok=True)
 written = {
-    "index.html": shell(f"US peptide and NAD+ prices at {clinic_count} online clinics: open data",
-                        f"What {clinic_count} US online clinics charge per 30 days for sermorelin, BPC-157, NAD+, GHK-Cu and more: lowest price, middle price and FDA standing. Free data files.",
+    "index.html": shell(f"Peptide Therapy Cost Per Month, {MONTH}: Prescribed Online Prices at {clinic_count} US Telehealth Clinics",
+                        f"Prescribed online, per month: {FROM}. Lowest and middle price of each treatment, by form, with its FDA standing. Free data files.",
                         PAGE, index_body, dataset),
-    "clinics.html": shell(f"{clinic_count} US online peptide clinics and their prices, A to Z",
-                          f"Every US online clinic in the peptide and NAD+ price data, with what it sells and its lowest price per 30 days, read on its own page.",
+    "clinics.html": shell(f"Online Peptide Therapy Clinics: {clinic_count} US Telehealth Providers and Their Prices, A to Z",
+                          "Every US telehealth clinic that publishes a price for prescribed peptide therapy or NAD+, with what it sells and its lowest price per month, read on its own page.",
                           PAGE + "clinics.html", clinics_body),
     "fda.html": shell(f"Are Peptides Legal Now? FDA 503A Bulks List Status of {len(fda_rows)} Peptides (2027)",
                       "FDA 503A compounding status and advisory committee votes for BPC-157, TB-500, semax, GHK-Cu, CJC-1295, sermorelin, NAD+ and more: which ones a US pharmacy may fill on prescription today.",
