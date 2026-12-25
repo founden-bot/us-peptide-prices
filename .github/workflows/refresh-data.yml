@@ -18,7 +18,8 @@ jobs:
         run: |
           set -euo pipefail
           for f in prices compounds fda-status research; do
-            curl -fsSL -o "data/$f.csv.new" "https://huggingface.co/datasets/peptidecompare/us-peptide-nad-prices/resolve/main/$f.csv"
+            # A file Hugging Face will not hand over just now keeps its last copy, and the page is still built (25 Dec 2026: one refusal stopped the whole run).
+            curl -fsSL --retry 4 --retry-all-errors --retry-delay 5 --max-time 60 -o "data/$f.csv.new" "https://huggingface.co/datasets/peptidecompare/us-peptide-nad-prices/resolve/main/$f.csv" || { echo "$f: not downloaded, kept ours"; rm -f "data/$f.csv.new"; continue; }
             # Keep the old file when the new one is empty or lost its header row.
             if [ "$(wc -l < "data/$f.csv.new")" -gt 1 ] && head -1 "data/$f.csv.new" | grep -q '^compound,'; then
               mv "data/$f.csv.new" "data/$f.csv"
