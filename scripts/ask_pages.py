@@ -28,7 +28,7 @@ def build(b):
         with open(path, encoding="utf-8") as f:
             return [r for r in csv.DictReader(f) if column is None or (today - dt.date.fromisoformat(r[column])).days <= STALE_DAYS]
 
-    delivery, ivs, closed, letters, states = fresh("delivery.csv"), fresh("iv-prices.csv"), fresh("closures.csv"), fresh("warning-letters.csv"), fresh("states.csv", None)
+    delivery, ivs, closed, letters, states, lab_reqs = fresh("delivery.csv"), fresh("iv-prices.csv"), fresh("closures.csv"), fresh("warning-letters.csv"), fresh("states.csv", None), fresh("lab-requirements.csv")
     # The year people type and the month the figures are of: "2027 (December 2026)", or the month alone once they agree.
     when = b.MONTH if str(b.YEAR) in b.MONTH else f"{b.YEAR} ({b.MONTH})"
     pages = {}
@@ -728,6 +728,57 @@ def build(b):
         pages["sermorelin-cost.html"] = cost_page("Sermorelin", "Sermorelin", "sermorelin", None)
     if have("NAD+"):
         pages["nad-injection-cost.html"] = cost_page("NAD+", "NAD+ Injection", "NAD+ injections", "injection")
+
+    # Lab requirements, upfront bloodwork fees, and recent-lab acceptance (25 Dec 2026).
+    if len(lab_reqs) >= 10:
+        no_lab_rows = [r for r in lab_reqs if r["labs_required"] == "not-required"]
+        incl_rows = [r for r in lab_reqs if r["lab_fee_kind"] == "included"]
+        zero_shock_names = {r["clinic"] for r in no_lab_rows} | {r["clinic"] for r in incl_rows}
+        own_rows = [r for r in lab_reqs if r["accepts_own_labs"] == "yes"]
+        extra_rows = [r for r in lab_reqs if r["lab_fee_kind"] == "extra"]
+        priced_extra = sorted(
+            [r for r in extra_rows if r["required_lab_usd"] or r["if_ordered_lab_usd"]],
+            key=lambda r: float(r["required_lab_usd"] or r["if_ordered_lab_usd"]),
+        )
+        lab_date = max((r["read_on"] for r in lab_reqs if r.get("read_on")), default=b.newest)
+        extra_lis = "".join(
+            f'<li><a href="{esc(r["clinic_page"])}"><b>{esc(r["clinic"])}</b></a>: '
+            f'{money(r["required_lab_usd"]) + " required upfront" if r["required_lab_usd"] else money(r["if_ordered_lab_usd"]) + " if clinician orders labs"}. '
+            f'<span class="soft">{esc(r["summary"])}, read {day(r["read_on"])}.</span></li>'
+            for r in priced_extra[:12]
+        )
+        own_lis = "".join(
+            f'<li><a href="{esc(r["clinic_page"])}"><b>{esc(r["clinic"])}</b></a>: '
+            f'{esc(r["summary"])}. <span class="soft">Read {day(r["read_on"])}.</span></li>'
+            for r in own_rows[:12]
+        )
+        body = f"""<h1>Which online peptide clinics require bloodwork (and what baseline labs cost up front)</h1>
+<p><b>Across {len(lab_reqs)} US online peptide clinics with published lab policies here, {len(no_lab_rows)} state no baseline bloodwork is required to start, {len(incl_rows)} include baseline labs in their plan price, {len(extra_rows)} bill lab panels separately, and {len(own_rows)} explicitly accept recent bloodwork you already have.</b> Checked to {day(lab_date)}.</p>
+<p>Got a clinic quote with an upfront lab or consult fee? <a href="{SITE}/quote-check">Check whether your month-1 peptide clinic quote is overpriced</a> and build a shareable month-1 comparison card, or <a href="{SITE}/prices/lab-requirements">filter every clinic by lab policy and true month-1 cost</a>.</p>
+
+<h2>Best option with no upfront lab fee, by treatment</h2>
+<p>Clinics whose own pages state either no baseline bloodwork is required or baseline labs are included in the plan price.</p>
+{lines(None, lambda r: r["clinic"] in zero_shock_names)}
+
+<h2>Clinics that accept recent bloodwork you already have</h2>
+<p>{len(own_rows)} clinics state on their own site that you can upload or share recent lab results from your doctor or a direct-access lab:</p>
+<ul>{own_lis}</ul>
+<p>When a clinic accepts outside labs, standalone cash IGF-1 tests start under $40 in most US states (restrictions apply in NY, NJ, and RI). <a href="{SITE}/lab-tests/igf-1">Compare direct cash IGF-1 blood test prices</a>.</p>
+
+<h2>Stated upfront or optional clinic lab panel fees</h2>
+<p>Where a clinic publishes a separate dollar fee for baseline bloodwork, stated fees run from $49 to $349:</p>
+<ul>{extra_lis}</ul>
+<p>Clinics whose pages say nothing about lab work are omitted here rather than assumed to waive labs.</p>
+
+<h2>Clinics that state no baseline labs are required</h2>
+{az([r["clinic"] for r in no_lab_rows])}
+<p><a href="{SITE}/prices/lab-requirements">Full clinic-by-clinic lab requirements table and quotes</a>. <a href="{SITE}/quote-check">Month-1 quote check card</a>. <a href="{PAGE}no-membership-fee.html">Clinics with no membership fee</a>.</p>"""
+        pages["peptide-clinic-lab-requirements.html"] = (
+            f"Which Online Peptide Clinics Require Bloodwork? No-Lab Clinics, Lab Fees & Own-Lab Policies, {when}",
+            f"{len(no_lab_rows)} US peptide telehealth clinics require no baseline bloodwork, {len(incl_rows)} include labs, and {len(own_rows)} accept recent labs you already have. Verified lab fees ($49 to $349) and true month-1 options.",
+            body,
+        )
+
     return pages
 
 
@@ -745,6 +796,7 @@ ASKED_AS = {
     "states.html": "Which clinics ship to my state?",
     "sermorelin-cost.html": "How much does sermorelin cost per month?",
     "nad-injection-cost.html": "How much do NAD+ injections cost per month?",
+    "peptide-clinic-lab-requirements.html": "Which peptide clinics require bloodwork (and what do labs cost)?",
     "no-membership-fee.html": "Which clinics charge no membership or consult fee?",
     "cancel-anytime.html": "Which clinics can I cancel anytime?",
     "hsa-fsa-peptide-therapy.html": "Can I use an HSA or FSA card?",
