@@ -960,43 +960,45 @@ def build(b):
     for r in sorted(b.prices, key=lambda x: float(x["usd_per_30_days"] or 1e9)):
         if r["members_only"] != "false" or not r["first_month_as_stated"]:
             continue
+        if not b.said_price(r["compound"], r).count("first month"):  # A first month the page does not put a price on is no lower first month.
+            continue
         k = (r["compound"], r["clinic"])
         if k in seen_intro:
             continue
         seen_intro.add(k)
         if r["clinic"] in b.LINKED:
             intro_offers.append(r)
-    code_items = []
-    seen_code_key = set()
+    # One entry per clinic: its code, what it takes off, its own code page on PeptideCompare.co, then the prices the code goes with.
+    codes_by_clinic = {}
     for (comp, clinic), (code, terms) in sorted(b.CODES.items()):
-        if (comp, clinic) in seen_code_key:
-            continue
-        seen_code_key.add((comp, clinic))
-        slug = b.slug_of.get(comp, "")
-        matches = [r for r in b.by_compound.get(comp, []) if r["clinic"] == clinic and r["members_only"] == "false"]
-        if not matches:
-            continue
-        r = sorted(matches, key=lambda x: float(x["usd_per_30_days"] or 1e9))[0]
-        code_items.append(
-            f'<li><b>{esc(comp)} at <a href="{esc(b.clinic_link(r, slug))}">{esc(clinic)}</a></b>: {esc(b.said_price(comp, r))}. '
-            f'<span class="soft">Read {day(r["read_on"])}.</span></li>'
-        )
+        rows = [r for r in b.by_compound.get(comp, []) if r["clinic"] == clinic and r["members_only"] == "false" and r["usd_per_30_days"]]
+        if rows:
+            codes_by_clinic.setdefault((clinic, code, terms), []).append((comp, min(rows, key=lambda x: float(x["usd_per_30_days"]))))
+    code_items = []
+    for (clinic, code, terms), found in sorted(codes_by_clinic.items(), key=lambda kv: (-len(kv[1]), kv[0][0].lower())):
+        page = found[0][1]["clinic_page"] + "/promo-code"
+        name = f'<a href="{esc(page)}">{esc(clinic)} promo code</a>' if page in b.SITE_PAGES else f"{esc(clinic)} promo code"
+        prices = "; ".join(f'<a href="{esc(b.clinic_link(r, b.slug_of.get(comp, "")))}">{esc(comp)}</a> {esc(b.said_price(comp, r).split(", code ")[0].split(" with code ")[0])}'
+                           for comp, r in sorted(found, key=lambda x: float(x[1]["usd_per_30_days"])))
+        code_items.append(f"<h3>{name}: {esc(code)}</h3>\n<p>{esc(terms[:1].upper() + terms[1:])}. {'With the code' if any('$' in b.with_code(c, r)[:1] for c, r in found) else 'Prices before the code'}: {prices}. "
+                          f'<span class="soft">Prices read {" to ".join(day(d) for d in sorted({min(r["read_on"] for _, r in found), max(r["read_on"] for _, r in found)}))}.</span></p>')
+    month = re.sub(r"^\d{4} \((.+)\)$", r"\1", when)
     if intro_offers or code_items:
         intro_lis = "".join(
             f'<li><b>{esc(r["compound"])} at <a href="{esc(b.clinic_link(r, b.slug_of.get(r["compound"], "")))}">{esc(r["clinic"])}</a></b>: '
             f'{esc(b.said_price(r["compound"], r))}. <span class="soft">Read {day(r["read_on"])}.</span></li>'
             for r in intro_offers[:12]
         )
-        body = f"""<h1>Verified online peptide clinic discounts, first-month offers and promo codes ({when})</h1>
+        body = f"""<h1>Peptide clinic promo codes and first-month offers, {month}</h1>
 <p><b>Every discount and reader code below was verified directly on the clinic&#39;s own page or confirmed in writing by the clinic for PeptideCompare.co readers.</b> Prices show what you pay in month 1 and on renewals so a low first month never hides a higher ongoing bill. Checked to {day(b.newest)}.</p>
+<h2>Promo codes by clinic: NAD+, sermorelin, glutathione, BPC-157 and more</h2>
+{chr(10).join(code_items)}
 <h2>Verified lower first-month offers (NAD+, sermorelin, glutathione)</h2>
 <ul>{intro_lis}</ul>
-<h2>Active reader promo codes (verified terms)</h2>
-<ul>{"".join(code_items)}</ul>
 <p><a href="{SITE}/prices/deals">All current clinic deals and seasonal offers</a>. <a href="{SITE}/codes">Every verified reader code</a>. <a href="{SITE}/quote-check">Check whether a clinic quote is overpriced</a>.</p>"""
         pages["peptide-clinic-discounts-codes.html"] = (
-            f"Online Peptide Clinic Discounts and Promo Codes, {when}: NAD+, Sermorelin, Glutathione and BPC-157 Offers",
-            f"Verified first-month offers (NAD+, sermorelin and glutathione from $49 first month) and active reader promo codes for BPC-157, MOTS-c, TB-500, semax and KPV.",
+            f"Peptide Clinic Promo Codes, {month}: NAD+, Sermorelin, Glutathione and BPC-157",
+            f"Promo codes for {", ".join(k[0] for k in sorted(codes_by_clinic, key=lambda k: (-len(codes_by_clinic[k]), k[0].lower())))}: what each takes off and the prices it goes with, plus clinics with a lower first month.",
             body,
         )
 
