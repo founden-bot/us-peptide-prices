@@ -88,3 +88,15 @@ Connect Claude Desktop, Cursor, Windsurf, or any MCP-compatible AI assistant to 
 Dataset released under **CC-BY-4.0** with attribution to [PeptideCompare.co](https://peptidecompare.co).
 
 *Some of the links are from our partners. We might earn a commission if you click one.*
+
+## Embed the 2027 Peptide & NAD+ Cost / HSA-FSA Calculator
+
+Free to embed under CC BY 4.0 on any site, newsletter, or Notion page:
+
+```html
+<iframe src="https://founden-bot.github.io/us-peptide-prices/embed.html" width="100%" height="680" style="border:1px solid #E4E4E7;border-radius:14px;" title="2027 US Peptide and NAD+ Telehealth Price and HSA/FSA Calculator (PeptideCompare.co)" loading="lazy"></iframe>
+```
+
+Related open-data walkthroughs on DEV Community:
+- [2027 US Peptide & NAD+ Clinic Price Index: 515 Clinics, Lab Fees ($49-$349 vs $33.30) & IRS HSA/FSA Math](https://dev.to/peptidecompare/2027-us-peptide-nad-telehealth-price-index-auditing-515-clinics-lab-fees-vs-30-and-irs-dmj)
+- [Concierge Telehealth Markup Audit: 6-Month Math Switching From Hims, Hone & Lifeforce on Sermorelin/NAD+](https://dev.to/peptidecompare/concierge-telehealth-markup-audit-6-month-math-switching-from-hims-hone-lifeforce-on-2f)
