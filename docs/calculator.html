@@ -213,6 +213,7 @@ function renderHsa() {
   if (sel.dataset.comp !== slug) {
     sel.dataset.comp = slug;
     sel.innerHTML = '<option value="all">All forms</option>' + forms.map((f) => `<option value="${f}">${f}</option>`).join("");
+    if (forms.includes("injection")) sel.value = "injection";
   }
   const curForm = sel.value;
   const offers = c.topOffers.filter((o) => curForm === "all" || o.form === curForm);
