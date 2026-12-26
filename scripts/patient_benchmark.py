@@ -45,17 +45,24 @@ def build(b):
         w.writerow(COLUMNS)
         w.writerows(rows)
 
+    # The clinics whose price can be compared, as in the spreadsheet: one that names no supply length has no 30-day figure and is not counted here.
+    compared = defaultdict(set)
+    for r in b.prices:
+        if r["usd_per_30_days"] and r["members_only"] != "true":
+            compared[(r["compound"], r["form"])].add(r["clinic"])
+            compared[r["compound"]].add(r["clinic"])
+
     link = lambda c: f'<a href="{b.esc(c["price_page"])}?{b.esc(TAGS)}">{b.esc(c["compound"])}</a>'
 
     def forms(c):
-        """Its forms that three clinics or more price per month, the most sold first: (words, lowest, typical, clinics). A price without its form misleads:
+        """Its forms that three clinics or more price per month, the one most clinics price first: (words, lowest, typical, clinics). A price without its form misleads:
         the lowest NAD+ of all is a nasal spray, and no injection costs that little."""
-        found = [("lozenges (troches)" if form == "troches" else form, *b.form_low[(c["compound"], form)]) for form in b.FORM_ORDER if (c["compound"], form) in b.form_low and form != "other forms"]
+        found = [("lozenges (troches)" if form == "troches" else form, *b.form_low[(c["compound"], form)][:2], len(compared[(c["compound"], form)])) for form in b.FORM_ORDER if (c["compound"], form) in b.form_low and form != "other forms"]
         return sorted(found, key=lambda f: -f[3])
 
     def row(c):
         f = forms(c)
-        form, low, mid, n = f[0] if f else ("any form", c["lowest_usd_per_30_days"], c["typical_usd_per_30_days"], c["clinics"])
+        form, low, mid, n = f[0] if f else ("any form", c["lowest_usd_per_30_days"], c["typical_usd_per_30_days"], len(compared[c["compound"]]))
         return (f'<tr><td>{link(c)}<span class="soft note">{b.esc(form)}</span></td><td>{b.money(low)}</td>'
                 f'<td>{b.money(mid) if mid else "too few"}</td><td>{b.esc(n)}</td></tr>')
 
@@ -63,7 +70,7 @@ def build(b):
         rest = [f"{b.esc(form)} from {b.money(low)}, typically {b.money(mid)}, at {n} clinics" for form, low, mid, n in forms(c)[1:]]
         return f'<p><strong>Other forms a month:</strong> {"; ".join(rest)}.</p>\n' if rest else ""
 
-    head = ["Treatment", "Lowest a month", "Typical a month", "Clinics"]
+    head = ["Treatment", "Lowest a month", "Typical a month", "Clinics compared"]
 
     def says(c):
         r = record.get(c["fda_page"])
@@ -84,7 +91,7 @@ def build(b):
     body = f"""<h1>What prescribed peptides and NAD+ cost without insurance in {b.YEAR}</h1>
 <p>Insurance rarely pays for these treatments, so the clinic's price is what you pay. This is what {len(clinics)} US online clinics state on their own websites, brought to a 30-day supply so they compare. Read between {b.day(b.oldest)} and {b.day(b.newest)}.</p>
 <h2>Treatments a pharmacy may make on prescription</h2>
-<p>"Typical" is the middle clinic: half charge more, half charge less. Each price is for the form most clinics sell. The other forms, and which forms a pharmacy may make, are in its entry below.</p>
+<p>"Typical" is the middle clinic: half charge more, half charge less. Each price is for the form most clinics sell. The other forms, and which forms a pharmacy may make, are in its entry below. A clinic that does not say how long a supply lasts cannot be compared by the month, so it is not counted in this table.</p>
 {b.price_table(head, [row(c) for c in made])}
 <h2>What to check before you pay</h2>
 <ul>
