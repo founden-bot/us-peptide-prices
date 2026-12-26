@@ -161,7 +161,14 @@ ICON = "data:image/svg+xml," + ("%3Csvg xmlns='http://www.w3.org/2000/svg' viewB
         "%3Cpolygon points='29.75,18.5 29.75,54.5 14.16,45.5 14.16,27.5'/%3E%3Cpolygon points='34.25,9.5 49.84,18.5 49.84,36.5 34.25,45.5'/%3E%3C/g%3E%3C/svg%3E")
 
 
+# Pages whose main version is the site's own page on the same thing, with the day's prices. A test since 26 Dec 2026: in price searches answered
+# from Brave's index these copies stood where the site's page was missing, and an answer that sees only the copy rarely names the site.
+MAIN_VERSION = {"pt-141.html": "/prices/pt-141", "states.html": "/prices/states"}
+
+
 def shell(title, description, url, body, data=None):
+    main = MAIN_VERSION.get(url.rsplit("/", 1)[-1])
+    canonical = SITE + main if main else url
     ld = f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n' if data else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -170,7 +177,7 @@ def shell(title, description, url, body, data=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{canonical}">
 <link rel="icon" href="{ICON}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
