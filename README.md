@@ -4,6 +4,20 @@ Open, daily-verified cash-price dataset of **513 US prescribing telehealth clini
 
 > **Medical & Regulatory Notice:** Prescription required. A licensed provider decides if treatment is right for you. Compounded medications are not FDA-approved. The December 23, 2026 HHS enforcement discretion policy covers state-licensed 503A compounding pharmacies meeting 11 conditions on six specific peptides (BPC-157, TB-500, MOTS-c, KPV, Semax, Epitalon) and is not FDA approval.
 
+
+## January 2027 Buyer-Switch Case Studies & Visual Decision Cards
+
+![January 2027 Sermorelin 6-Month Buyer-Switch Decision Card](https://founden-bot.github.io/us-peptide-prices/cards-2027/sermorelin-switch-2027-landscape.png)
+
+Real 6-month switching totals (medication + recurring clinic fees, verified Dec 2026 across 513 US clinics):
+- **Sermorelin injection**: Lifeforce $2,046 | Hone Health $1,980 | Male Excel $1,668 | Vita Bella $1,566 | Hims/Hers $1,188 vs. [Embody](https://peptidecompare.co/clinics/embody/sermorelin?utm_source=github-readme&utm_medium=switch-cards&utm_campaign=jan2027-switch-arm-b) $544 ($49 first month, then $99/mo, $0 fee, HSA/FSA)
+- **NAD+ injection**: Vita Bella $1,518 | Hone Health $1,344 | Hims/Hers $1,188 | GobyMeds $1,074 | Noom Med $774 vs. [Embody](https://peptidecompare.co/clinics/embody/nad-plus?utm_source=github-readme&utm_medium=switch-cards&utm_campaign=jan2027-switch-arm-b) $544
+- **BPC-157 injection**: Lifeforce $2,550 | Vita Bella $1,968 | Amble/GobyMeds $1,494 vs. [IonMD](https://peptidecompare.co/clinics/ionmd/bpc-157?utm_source=github-readme&utm_medium=switch-cards&utm_campaign=jan2027-switch-arm-b) $745.20 ($124.20/mo every order with code `PEPTIDECOMPARE`, all 7 HHS 503A policy points shown)
+- **TB-500 & MOTS-c**: Lifeforce $2,694 | Vita Bella $2,568 / $2,268 vs. [Vital Step](https://peptidecompare.co/clinics/vital-step/tb-500?utm_source=github-readme&utm_medium=switch-cards&utm_campaign=jan2027-switch-arm-b) $774 ($129/mo month-to-month, $0 fee)
+- **Jan 1, 2027 HSA/FSA Reset**: 190 eligible US clinics under official 2027 IRS limits ($4,500 HSA / $3,500 FSA) -> [2027 HSA/FSA Peptide Cost Calculator](https://peptidecompare.co/tools/hsa-fsa-peptide-cost-calculator?utm_source=github-readme&utm_medium=switch-cards&utm_campaign=jan2027-switch-arm-b)
+
+Browse all 5 visual decision cards (English & US Spanish): https://founden-bot.github.io/us-peptide-prices/january-2027-peptide-switch-cards.html
+
 ## Quick Links & Interactive Buyer Tools
 
 - **[Month-1 Peptide Clinic Quote & Lab Fee Checker](https://peptidecompare.co/quote-check?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**: enter any clinic quote + upfront lab fee and compare true month-1 and 90-day totals against 513 verified US clinics.
