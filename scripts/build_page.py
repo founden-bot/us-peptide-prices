@@ -21,6 +21,7 @@ import urllib.request
 from collections import defaultdict
 
 import ask_pages
+import patient_benchmark
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://peptidecompare.co"
@@ -934,6 +935,7 @@ own_pages = {f'{slug_of[c["compound"]]}.html': treatment_page(c) for c in compou
 own_pages.update({f"fda-{k}.html": fda_page(x) for k, x in FDA_RECORDS.items()})
 # One page per question buyers ask (scripts/ask_pages.py).
 asked_pages = ask_pages.build(types.SimpleNamespace(**globals()))
+own_pages.update(patient_benchmark.build(types.SimpleNamespace(**globals())))
 own_pages.update({f: (t, d, f"{body}\n{ask_pages.foot(sys.modules[__name__], asked_pages, f)}\n<p><a href=\"{PAGE}\">All treatments, and how the prices were read</a></p>") for f, (t, d, body) in asked_pages.items()})
 
 out = os.path.join(ROOT, "docs")
@@ -947,7 +949,7 @@ BY_HAND = [(f, words, on) for f, words, on in (
     ("switch-from-concierge-peptide-clinics-2027.html", "Switching from a concierge or membership clinic", "2026-12-26"),
     ("es-precios-peptidos-estados-unidos.html", "Precios de péptidos en Estados Unidos (en español)", "2026-12-25"),
 ) if os.path.exists(os.path.join(out, f))]
-by_hand_list = '<h3>Longer reads</h3>\n<ul class="links small">' + "".join(f'<li><a href="{PAGE}{f}">{esc(w)}</a></li>' for f, w, _ in BY_HAND) + "</ul>\n" if BY_HAND else ""
+by_hand_list = '<h3>Longer reads</h3>\n<ul class="links small">' + "".join(f'<li><a href="{PAGE}{f}">{esc(w)}</a></li>' for f, w, _ in ((patient_benchmark.FILE, "What each treatment costs without insurance, and what the FDA says", None), *BY_HAND)) + "</ul>\n" if BY_HAND else ""
 written = {
     "index.html": shell(f"Peptide Therapy Cost Per Month {YEAR}: Prescribed Online Prices at {clinic_count} US Telehealth Clinics ({MONTH})",
                         f"Prescribed online, per month: {FROM}. Lowest and middle price of each treatment, by form, with its FDA standing. Free data files.",

@@ -3,6 +3,8 @@
 
 - **Interactive 2027 HSA/FSA, Switch-Savings & Lab-Fee Calculator (embeddable)**: [founden-bot.github.io/us-peptide-prices/calculator.html](https://founden-bot.github.io/us-peptide-prices/calculator.html) (`embed.html` iframe widget included)
 
+- **Cash prices without insurance, one plain page for patients** (no clinic recommended, no codes, each FDA position with its source, rebuilt every Monday): [cash-prices-without-insurance-2027.html](https://founden-bot.github.io/us-peptide-prices/cash-prices-without-insurance-2027.html), and [the prices behind it, one row per clinic](data/clinic-cash-prices.csv)
+
 ## December 26, 2026 Benchmarks: Legitimacy, Lab Testing & 2027 Cash Pricing
 
 - **2027 Peptide Clinic Legitimacy & FDA Warning Letters Audit (513 Clinics)**: [Web Report](https://founden-bot.github.io/us-peptide-prices/peptide-clinic-legitimacy-fda-warning-letters-2027.html) | [Live Checker](https://peptidecompare.co/clinics/legit?utm_source=github&utm_medium=repo&utm_campaign=jan2027-reach-arm) | [Telehealth FDA Letters (60)](https://peptidecompare.co/clinics/fda-warning-letters?utm_source=github&utm_medium=repo&utm_campaign=jan2027-reach-arm) | [RUO Seller FDA Letters (19)](https://peptidecompare.co/compounds/fda-warning-letters?utm_source=github&utm_medium=repo&utm_campaign=jan2027-reach-arm)
