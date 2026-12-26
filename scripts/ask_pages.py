@@ -44,7 +44,8 @@ def build(b):
     no_route = [c["compound"] for c in treated if standing(c).startswith("No route")]
     vials = sorted((n for n in fill if n not in ("NAD+", "Glutathione")), key=lambda n: n not in ("BPC-157", "TB-500"))
     own = lambda n: f'{PAGE}{b.slug_of[n]}.html' if b.slug_of[n] in b.OWN_PAGES else by_name[n]["price_page"]  # noqa: E731
-    low = lambda n: money(by_name[n]["lowest_usd_per_30_days"])  # noqa: E731
+    # An injection is what people expect, so only another form is named: "$69 (tablets)".
+    low = lambda n: money(by_name[n]["lowest_usd_per_30_days"]) + (f" ({b.low_form(by_name[n])})" if b.low_form(by_name[n]) not in ("", "injection") else "")  # noqa: E731
     mid = lambda n: money(by_name[n]["typical_usd_per_30_days"])  # noqa: E731
     clinics_with = lambda test: sorted({r["clinic"] for r in b.prices if r["members_only"] == "false" and test(r)})  # noqa: E731
     policy_day = day(b.on_final) if b.final else ""
