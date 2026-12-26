@@ -251,6 +251,7 @@ for c in sorted(treatments, key=lambda c: -int(c["clinics"]))[:10]:
                      f'<a href="{SITE}/cost/{slug}">what 3, 6 and 12 months cost</a>.</p>')
 
 REF_HUBS = [
+    (f"{SITE}/tools/hsa-fsa-peptide-cost-calculator", "2027 HSA and FSA peptide cost calculator"),
     (f"{SITE}/who-sells-peptides", "Which major brands sell peptides"),
     (f"{SITE}/clinics/legit", "Online peptide clinics: public records and reviews"),
     (f"{SITE}/prices/no-subscription", "Peptides without a subscription"),
@@ -600,6 +601,40 @@ def best_said(names, test=None):
     return "Best options: " + "; ".join(f'for {said(n)}, {p.removeprefix("the best option is ")}' for n, p in picks) + "."
 
 
+def pick_linked(said_html, r, slug):
+    """An escaped opening_pick() sentence with the clinic it names as a link to PeptideCompare.co's page of that clinic and treatment."""
+    lead = "the best option is "
+    if not r or lead + esc(r["clinic"]) not in said_html:
+        return said_html
+    return said_html.replace(lead + esc(r["clinic"]), f'{lead}<a href="{esc(clinic_link(r, slug))}">{esc(r["clinic"])}</a>', 1)
+
+
+def best_linked(names, test=None):
+    """best_said() as HTML, each clinic's name a link to PeptideCompare.co's page of that clinic and treatment. (26 Dec 2026: the opening named the
+    clinic to choose without a way to open it, so a reader on a phone had to scroll past the first screen.)"""
+    out = esc(best_said(names, test))
+    at = 0
+    if len([n for n in names if n in by_compound]) == 1:
+        n = next(n for n in names if n in by_compound)
+        pool = cheapest_where(n, test)
+        r = pool.get(BEST.get(n, "")) or (next((x for k, x in pool.items() if k in LINKED and x["usd_per_30_days"]), None) if test else None)
+        return pick_linked(out, r, slug_of[n])
+    for n in names:
+        if n not in by_compound:
+            continue
+        pool = cheapest_where(n, test)
+        r = pool.get(BEST.get(n, "")) or (next((x for k, x in pool.items() if k in LINKED and x["usd_per_30_days"]), None) if test else None)
+        # The clinic's name after this treatment's own "for ...", so two treatments at one clinic each open their own page.
+        start = out.find(f"or {esc(said(n))}, ", at)
+        found = out.find(esc(r["clinic"]), start) if r and start >= 0 and opening_pick(n, r, short=True) else -1
+        if found < 0:
+            continue
+        link = f'<a href="{esc(clinic_link(r, slug_of[n]))}">{esc(r["clinic"])}</a>'
+        out = out[:found] + link + out[found + len(esc(r["clinic"])):]
+        at = found + len(link)
+    return out
+
+
 def why(name, r):
     """What speaks for a clinic's price, each a fact of the data: how many clinics charge more for the same form, a first month nobody beats,
     and what its own page says of fees, renewal and HSA or FSA cards. (25 Dec 2026: asked over these pages, an assistant left out a best
@@ -735,7 +770,7 @@ def treatment_page(c):
     open_words += f', and {money(c["typical_usd_per_30_days"])} at the middle clinic' if c["typical_usd_per_30_days"] else ""
     # None for a peptide no pharmacy may make, nor for a pre-mixed blend, which HHS's policy leaves out.
     pick = opening_pick(name, cheapest.get(BEST.get(name, ""))) if c["kind"] != "stack" and slug not in INSTEAD else ""
-    open_words += f"; {esc(pick)}." if pick else "."
+    open_words += f"; {pick_linked(esc(pick), cheapest.get(BEST.get(name, '')), slug)}." if pick else "."
     open_words += f' {n} US telehealth clinics publish a price for it.</p>'
     first = "".join(f'<div class="clinic">{label}: <a href="{esc(link(r))}">{esc(r["clinic"])}</a> <div class="small soft">{esc(r["product"])}: {esc(said_price(name, r))}.{esc(why(name, r))} Read {day(r["read_on"])}.</div></div>\n'
                     for label, r in best_options(name, cheapest))
@@ -864,7 +899,7 @@ def fda_page(record):
     approved = f'<p>FDA-approved product: {esc(re.split(r";(?![^(]*[)])", record["fda_approved_products"])[0].strip())}.</p>\n' if record["fda_approved_products"] else ""
     others = " ".join(f'<li><a href="{PAGE}fda-{k}.html">{esc(x["compound"])}</a></li>' for k, x in FDA_RECORDS.items() if x is not record)
     body = f"""<h1>{esc(name)} at the FDA: its 503A bulks list status, and what the advisory committee decided</h1>
-<p><b>{esc(record["legal_now"])}</b>{esc(priced_at)}</p>
+<p><b>{esc(record["legal_now"])}</b>{pick_linked(esc(priced_at), cheapest_of(c["compound"]).get(BEST.get(c["compound"], "")), slug_of[c["compound"]]) if c and pick else ""}</p>
 <p class="small soft">Checked {day(record["checked_on"])}.</p>
 
 <h2>Can a pharmacy compound {esc(said(name))} now?</h2>
@@ -903,19 +938,30 @@ own_pages.update({f: (t, d, f"{body}\n{ask_pages.foot(sys.modules[__name__], ask
 
 out = os.path.join(ROOT, "docs")
 os.makedirs(out, exist_ok=True)
+# Pages in docs/ that no script writes: (file, what the front page calls it, the day it was last changed). The front page and the sitemap name them
+# from here. (26 Dec 2026: they had been typed into the two built files, which the Monday rebuild writes over.)
+BY_HAND = [(f, words, on) for f, words, on in (
+    ("peptide-clinic-legitimacy-fda-warning-letters-2027.html", "Which clinics hold an FDA warning letter or a legitimacy seal", "2026-12-26"),
+    ("peptide-bloodwork-igf1-lab-test-prices-2027.html", "What IGF-1 and peptide bloodwork costs at a lab", "2026-12-26"),
+    ("january-2027-peptide-switch-cards.html", "What five people would save by switching clinic", "2026-12-26"),
+    ("switch-from-concierge-peptide-clinics-2027.html", "Switching from a concierge or membership clinic", "2026-12-26"),
+    ("es-precios-peptidos-estados-unidos.html", "Precios de péptidos en Estados Unidos (en español)", "2026-12-25"),
+) if os.path.exists(os.path.join(out, f))]
+by_hand_list = '<h3>Longer reads</h3>\n<ul class="links small">' + "".join(f'<li><a href="{PAGE}{f}">{esc(w)}</a></li>' for f, w, _ in BY_HAND) + "</ul>\n" if BY_HAND else ""
 written = {
     "index.html": shell(f"Peptide Therapy Cost Per Month {YEAR}: Prescribed Online Prices at {clinic_count} US Telehealth Clinics ({MONTH})",
                         f"Prescribed online, per month: {FROM}. Lowest and middle price of each treatment, by form, with its FDA standing. Free data files.",
-                        PAGE, index_body.replace("<!--best in words-->", esc(best_said(["NAD+", "Sermorelin", "BPC-157", "PT-141", "GHK-Cu"]))).replace(BEST_SLOT, best_per_treatment() + "\n" + ask_pages.foot(sys.modules[__name__], asked_pages)), dataset),
+                        PAGE, index_body.replace("<!--best in words-->", best_linked(["NAD+", "Sermorelin", "BPC-157", "PT-141", "GHK-Cu"])).replace(BEST_SLOT, best_per_treatment() + "\n" + ask_pages.foot(sys.modules[__name__], asked_pages) + "\n" + by_hand_list), dataset),
     "clinics.html": shell(f"Online Peptide Therapy Clinics {YEAR}: {clinic_count} US Telehealth Providers and Their Prices, A to Z",
                           "Every US telehealth clinic that publishes a price for prescribed peptide therapy or NAD+, with what it sells and its lowest price per month, read on its own page.",
                           PAGE + "clinics.html", clinics_body),
     "fda.html": shell(f"Are Peptides Legal Now? FDA 503A Bulks List Status of {len(fda_rows)} Peptides ({YEAR})",
                       "FDA 503A compounding status and advisory committee votes for BPC-157, TB-500, semax, GHK-Cu, CJC-1295, sermorelin, NAD+ and more: which ones a US pharmacy may fill on prescription today.",
-                      PAGE + "fda.html", fda_body.replace("<!--best in words-->", esc(best_said(["Sermorelin", "BPC-157", "TB-500", "NAD+"])))),
+                      PAGE + "fda.html", fda_body.replace("<!--best in words-->", best_linked(["Sermorelin", "BPC-157", "TB-500", "NAD+"]))),
     **{file: shell(title, about, PAGE + file, body) for file, (title, about, body) in own_pages.items()},
     "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                   + "".join(f"<url><loc>{u}</loc><lastmod>{newest}</lastmod></url>\n" for u in (PAGE, PAGE + "fda.html", PAGE + "clinics.html", *(PAGE + f for f in own_pages))) + "</urlset>\n",
+                   + "".join(f"<url><loc>{u}</loc><lastmod>{newest}</lastmod></url>\n" for u in (PAGE, PAGE + "fda.html", PAGE + "clinics.html", *(PAGE + f for f in own_pages)))
+                   + "".join(f"<url><loc>{PAGE}{f}</loc><lastmod>{on}</lastmod></url>\n" for f, _, on in BY_HAND) + "</urlset>\n",
     ".nojekyll": "",
 }
 for name, body in written.items():

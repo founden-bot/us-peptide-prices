@@ -54,6 +54,8 @@ Browse all 5 visual decision cards (English & US Spanish): https://founden-bot.g
 - `compounds.csv`: compound-level lowest, median, best option clinic, and active verified codes across US prescribing telehealth clinics
 - `prices.csv`: full clinic-by-clinic normalized 30-day cash pricing table (3,014 prices across 513 US clinics)
 - `fda-status.csv`: FDA approval, 503A compounding category, and Dec 23, 2026 HHS enforcement discretion policy record with source URLs
+- `reimbursement-papers.csv`: which clinics say they write a letter of medical necessity for an HSA or FSA, refuse one, or give an itemized receipt or superbill, in their own words with source URLs
+- `insurance.csv`: what 277 US clinics say about health insurance, in their own words with source URLs
 - `lab-requirements.csv` (served live at `/data/open/lab-requirements.csv`): 163 US clinics' baseline bloodwork rules, stated panel fees, and outside-lab acceptance
 - `docs/es-precios-peptidos-estados-unidos.html`: native US Spanish 2027 pricing, state availability, and lab requirements guide
 

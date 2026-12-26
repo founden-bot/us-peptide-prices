@@ -29,6 +29,9 @@ def build(b):
             return [r for r in csv.DictReader(f) if column is None or (today - dt.date.fromisoformat(r[column])).days <= STALE_DAYS]
 
     delivery, ivs, closed, letters, states, lab_reqs = fresh("delivery.csv"), fresh("iv-prices.csv"), fresh("closures.csv"), fresh("warning-letters.csv"), fresh("states.csv", None), fresh("lab-requirements.csv")
+    # What each clinic says about the papers an HSA or FSA asks for, and about insurance (26 Dec 2026), only for clinics that price something now.
+    priced_now = {r["clinic"] for r in b.prices}
+    papers, insurance = ([r for r in fresh(f) if r["clinic"] in priced_now] for f in ("reimbursement-papers.csv", "insurance.csv"))
     # The year people type and the month the figures are of: "2027 (December 2026)", or the month alone once they agree.
     when = b.MONTH if str(b.YEAR) in b.MONTH else f"{b.YEAR} ({b.MONTH})"
     pages = {}
@@ -66,7 +69,7 @@ def build(b):
             return f'<li><b>{esc(c["seller"])}</b>{esc(when)}, {esc(c["site"])}: {esc(bits[0].rstrip("."))}. <span class="soft">Checked {day(c["read_on"])}.</span></li>'
         body = f"""<h1>Peptide Sciences and Amino Asylum shut down: where to get BPC-157 and other peptides legally now</h1>
 <p><b>Peptide Sciences stopped all sales {esc(ps["when"])}, by its own notice, and says it has authorized nobody else to sell for it.</b> Amino Asylum's address {esc(aa["now"])}.{none_found}</p>
-<p><b>The legal way to get these peptides in the US is a prescription.</b> An online clinic's clinician reviews your health, and a licensed US pharmacy fills and ships it. BPC-157 starts at {low("BPC-157")} a month that way, TB-500 at {low("TB-500")}, sermorelin at {low("Sermorelin")}.{f" Since {policy_day} HHS says it does not intend to act against pharmacies that make {esc(listed(covered))} on prescription." if covered else ""} {esc(b.best_said(["BPC-157", "TB-500", "Sermorelin"]))}</p>
+<p><b>The legal way to get these peptides in the US is a prescription.</b> An online clinic's clinician reviews your health, and a licensed US pharmacy fills and ships it. BPC-157 starts at {low("BPC-157")} a month that way, TB-500 at {low("TB-500")}, sermorelin at {low("Sermorelin")}.{f" Since {policy_day} HHS says it does not intend to act against pharmacies that make {esc(listed(covered))} on prescription." if covered else ""} {b.best_linked(["BPC-157", "TB-500", "Sermorelin"])}</p>
 
 <h2>BPC-157, TB-500 and the others on prescription: best option and lowest price</h2>
 {lines(vials)}
@@ -93,7 +96,7 @@ def build(b):
     if letters and "BPC-157" in record:
         recent = sorted(letters, key=lambda r: r["issued_on"], reverse=True)
         body = f"""<h1>Is it legal to buy BPC-157 and other peptides online in the US?</h1>
-<p><b>With a prescription, yes, for the ones a pharmacy may make.</b> {esc(record["BPC-157"]["legal_now"])} {esc(b.best_said(["BPC-157"]))}</p>
+<p><b>With a prescription, yes, for the ones a pharmacy may make.</b> {esc(record["BPC-157"]["legal_now"])} {b.best_linked(["BPC-157"])}</p>
 <p><b>Without one, no seller may offer it as a medicine for people.</b> The FDA calls vials sold "for research use only" unapproved new drugs when the seller's site shows they are meant for people, and the label does not change that. We hold {len(letters)} FDA warning letters to such sellers, the newest of {day(recent[0]["issued_on"])}. All of them went to sellers, none to a buyer.</p>
 
 <h2>The legal route: BPC-157 on prescription</h2>
@@ -175,20 +178,57 @@ def build(b):
             f"Online Peptide Therapy Clinics You Can Cancel Anytime: Subscription and Cancellation Policy of {len(set(any_names) | set(never_names))} Clinics, {when}",
             f"{len(never_names)} US online peptide clinics where nothing renews and {len(set(any_names) - set(never_names))} that let you cancel at any time, in their own words, with prices for sermorelin, NAD+ and BPC-157.", body)
 
-    # 5. HSA and FSA cards.
+    # 5. HSA and FSA cards. The 2027 limits are the IRS's own (Rev. Proc. 2026-24 and 2026-35, read 26 Dec 2026).
     card = lambda r: r["hsa_fsa_card_works"] == "true"  # noqa: E731
     names = clinics_with(card)
-    if len(names) >= 10:
-        body = f"""<h1>Can you use an HSA or FSA card for peptide therapy?</h1>
-<p><b>Yes, for a prescribed peptide that treats a medical condition.</b> The IRS counts "amounts you pay for prescribed medicines and drugs" as medical expenses (<a href="https://www.irs.gov/publications/p502">Publication 502</a>). It leaves out "expenses that are merely beneficial to general health." {len(names)} US online clinics say they take HSA or FSA cards. {esc(b.best_said(["Sermorelin", "NAD+", "PT-141"], card))}</p>
+    writes = [r for r in papers if r["letter_of_medical_necessity"] == "yes"]
+    refuses = [r for r in papers if r["letter_of_medical_necessity"] == "no"]
+    receipts = [r for r in papers if r["itemized_receipt"] == "yes"]
+    limits = """<ul>
+<li><b>HSA</b> (with a high-deductible health plan): up to $4,500 for yourself or $9,000 for a family in 2027, and $1,000 more from age 55. (<a href="https://www.irs.gov/pub/irs-drop/rp-26-24.pdf">IRS Rev. Proc. 2026-24</a>)</li>
+<li><b>Health FSA:</b> up to $3,500 from your pay in 2027. A plan may let you carry $700 into the next year. (<a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">IRS Rev. Proc. 2026-35</a>)</li>
+</ul>"""
 
-<h2>What decides it</h2>
+    def three_months(name):
+        """The card-taking pick of a treatment and what its first three months cost, as (row, dollars), or None where a price cannot be added up."""
+        pool = b.cheapest_where(name, card)
+        r = pool.get(b.BEST.get(name, "")) or next((x for k, x in pool.items() if k in b.LINKED and x["usd_per_30_days"]), None)
+        monthly = r and re.fullmatch(r"(?:from )?\$([\d.]+)/mo", r["price_as_stated"])
+        if not monthly or r["fee_beside_price"]:
+            return None
+        first = re.match(r"\$([\d.]+) first month \(", r["first_month_as_stated"])
+        month = float(monthly.group(1))
+        return r, round((float(first.group(1)) if first else month) + 2 * month, 2)
+
+    if len(names) >= 10:
+        # 24% income tax and 7.65% payroll tax: what a dollar put in through an employer's plan is spared of.
+        spared = 0.24 + 0.0765
+        sums = [(n, *t) for n in ("NAD+", "Sermorelin", "BPC-157", "TB-500", "Glutathione", "PT-141") if n in b.by_compound and (t := three_months(n))]
+        table = "".join(f'<tr><td><a href="{esc(b.clinic_link(r, b.slug_of[n]))}">{esc(n)}</a><span class="soft">{esc(r["clinic"])}</span></td><td>{"from " if r["price_as_stated"].startswith("from") else ""}{money(total)}</td><td>{money(round(total * (1 - spared), 2))}</td></tr>' for n, r, total in sums)
+        letter_page = f'<a href="{PAGE}letter-of-medical-necessity-peptide-therapy.html">What the letter must say, a template, and the {len(writes)} clinics that say they give one</a>' if writes else ""
+        body = f"""<h1>Is NAD+, sermorelin or BPC-157 HSA and FSA eligible?</h1>
+<p><b>Yes, when it is prescribed to treat a medical condition. No, when it is for energy, healthy aging or general wellness.</b> The IRS counts "amounts you pay for prescribed medicines and drugs" as medical expenses (<a href="https://www.irs.gov/publications/p502">Publication 502</a>), and leaves out "expenses that are merely beneficial to general health." {len(names)} US online clinics say they take HSA or FSA cards. {b.best_linked(["Sermorelin", "NAD+", "BPC-157"], card)}</p>
+
+<h2>NAD+ injections, sermorelin and BPC-157, one by one</h2>
 <ul>
-<li><b>A prescription.</b> A vial sold "for research use only" comes without one, so it does not count.</li>
-<li><b>A medical reason.</b> Your plan can ask for a letter of medical necessity: a note from the prescriber that names your condition and why the medicine treats it. Ask for it when you get the prescription.</li>
-<li><b>A receipt</b> that names the medicine, the prescriber and the pharmacy. Keep it even when the card went through.</li>
+<li><b>NAD+:</b> eligible when a clinician prescribes it for a condition they diagnosed. NAD+ bought as a supplement counts only if a medical practitioner recommends it "as treatment for a specific medical condition diagnosed by a physician" (<a href="https://www.irs.gov/individuals/frequently-asked-questions-about-medical-expenses-related-to-nutrition-wellness-and-general-health">IRS</a>).</li>
+<li><b>Sermorelin:</b> the same rule. It is prescription-only, so what your plan checks is the medical reason.</li>
+<li><b>BPC-157:</b> on prescription, the same rule. A vial sold "for research use only" comes without a prescription, so it does not count.</li>
 </ul>
-<p>A card that works at checkout does not prove the expense counts. Ask your plan's administrator first if you want it for general wellness.</p>
+
+<h2>What your plan can ask for</h2>
+<ul>
+<li><b>The prescription.</b></li>
+<li><b>An itemized receipt</b> that names the medicine, the date and the price. Keep it even when the card went through.{f" {len(receipts)} clinics say they give one." if receipts else ""}</li>
+<li><b>A letter of medical necessity:</b> your clinician names the condition and why the medicine treats it. {letter_page}</li>
+</ul>
+<p>A card that works at checkout does not prove the expense counts, and compounded medicines are not FDA-approved, so a plan can look at them more closely. Ask your plan's administrator first.</p>
+
+<h2>2027 HSA and FSA limits</h2>
+{limits}
+{f"""<h2>Three months, paid with money before tax</h2>
+<div class="card"><table><thead><tr><th>Treatment</th><th>3 months</th><th>After tax saved</th></tr></thead><tbody>{table}</tbody></table></div>
+<p class="small soft">An example at a 24% income tax rate, with 7.65% payroll tax saved too because the money goes in through an employer's plan. Yours can differ. <a href="{SITE}/tools/hsa-fsa-peptide-cost-calculator">Work it out for your own tax rate and state</a></p>""" if len(sums) >= 3 else ""}
 
 <h2>Best option that takes HSA and FSA cards, by treatment</h2>
 {lines(None, card)}
@@ -197,8 +237,104 @@ def build(b):
 {az(names)}
 <p><a href="{SITE}/prices/insurance-and-hsa">What each clinic says about insurance and HSA cards</a></p>"""
         pages["hsa-fsa-peptide-therapy.html"] = (
-            f"HSA and FSA Eligible Peptide Therapy: IRS Publication 502, Letter of Medical Necessity and {len(names)} Clinics That Take the Card, {when}",
-            f"A prescribed peptide that treats a medical condition can be paid with an HSA or FSA card. What the IRS counts, when you need a letter, and {len(names)} US online clinics that take the card.", body)
+            f"Is NAD+, Sermorelin or BPC-157 HSA and FSA Eligible? IRS Publication 502 Rules, 2027 Limits and {len(names)} Clinics That Take the Card",
+            f"Prescribed NAD+, sermorelin and BPC-157 are HSA and FSA eligible when they treat a medical condition, not for general wellness. What your plan can ask for, the 2027 limits, and {len(names)} US online clinics that take the card.", body)
+
+    # 5b. The letter itself (26 Dec 2026: nobody who answers "letter of medical necessity template peptide therapy" says which clinics write one).
+    def in_words(rs):
+        return "<ul>" + "".join(f'<li><b><a href="{esc(r["clinic_page"])}">{esc(r["clinic"])}</a></b>: "{esc(r["words"])}" <span class="soft">Read {day(r["read_on"])}.</span></li>' for r in rs) + "</ul>"
+
+    if len(writes) >= 5 and len(names) >= 10:
+        no_super = [r for r in papers if r["itemized_receipt"] == "no superbill"]
+        by_letter = {r["clinic"] for r in writes}
+        plain = [r for r in receipts if r["clinic"] not in by_letter and r["letter_of_medical_necessity"] != "no"]
+        body = f"""<h1>Letter of medical necessity for peptide therapy: a template, and the clinics that write one</h1>
+<p><b>Your HSA or FSA plan can ask for this letter before it pays for sermorelin, NAD+ or BPC-157.</b> The clinician who prescribes the medicine writes and signs it. It names the condition they diagnosed and says how the medicine treats it. {len(writes)} US online clinics say on their own page that they give one: {esc(b.listed([r["clinic"] for r in writes]))}.</p>
+<p>{b.best_linked(["Sermorelin", "NAD+", "BPC-157"], card)} Each of these takes HSA or FSA cards. Where a clinic's page says nothing about a letter, ask before you pay.</p>
+
+<h2>What the letter must say</h2>
+<p>This is what one FSA administrator's form asks for (<a href="https://sisc.kern.org/wp-content/uploads/2026/07/Letter-of-Medical-Necessity-2027.pdf">Navia, for SISC</a>). Your plan can have its own form, so ask for that first.</p>
+<ul>
+<li>The patient's name and the date</li>
+<li>The diagnosis</li>
+<li>The treatment, with the day it starts and the day it ends</li>
+<li>How the treatment relates to the diagnosed condition</li>
+<li>The clinician's signature, the state of their license, and how to reach them</li>
+</ul>
+
+<h2>Letter of medical necessity template</h2>
+<p>Only your clinician can fill this in and sign it, and only if they agree that it is true.</p>
+<div class="card" style="padding:16px 18px">
+<p>Date: ____</p>
+<p>Patient: ____ &nbsp; Plan member: ____</p>
+<p>To the plan administrator:</p>
+<p>I am licensed in the state of ____ and I treat this patient. I have diagnosed ____ (ICD-10 code ____).</p>
+<p>I have prescribed ____ (medicine, dose, how it is taken) to treat this condition, from ____ to ____.</p>
+<p>It relates to the diagnosis as follows: ____.</p>
+<p>It is prescribed to treat this condition, not for general health.</p>
+<p>Name, license number, address, phone: ____</p>
+<p>Signature: ____</p>
+</div>
+
+<h2>When a letter does not help</h2>
+<p>A letter does not turn wellness into medical care. The IRS warns that a doctor's note "based merely on self-reported health information" does not turn "non-medical food, wellness and exercise expenses into medical expenses" (<a href="https://www.irs.gov/newsroom/irs-alert-beware-of-companies-misrepresenting-nutrition-wellness-and-general-health-expenses-as-medical-care-for-fsas-hsas-hras-and-msas">IRS</a>). By that rule NAD+ for energy, or sermorelin for healthy aging, is not medical care, with a note or without one.</p>
+
+<h2>Clinics that say they give the letter</h2>
+{in_words(writes)}
+
+{f"""<h2>Clinics that say they do not</h2>
+{in_words(refuses)}""" if refuses else ""}
+
+{f"""<h2>Clinics that give an itemized receipt or superbill</h2>
+<p>A plan that pays you back wants one. These say they give it:</p>
+<ul>{"".join(f'<li><a href="{esc(r["clinic_page"])}">{esc(r["clinic"])}</a>{esc(", " + r["how_to_get_it"]) if r["how_to_get_it"] else ""}</li>' for r in plain)}</ul>
+{f"<p>{esc(b.listed([r['clinic'] for r in no_super]))} say they give no superbill.</p>" if len(no_super) > 1 else ""}""" if len(plain) >= 5 else ""}
+
+<h2>Best option that takes HSA and FSA cards, by treatment</h2>
+{lines(["Sermorelin", "NAD+", "BPC-157", "TB-500", "Glutathione", "PT-141"], card)}
+<p><a href="{PAGE}hsa-fsa-peptide-therapy.html">Is NAD+, sermorelin or BPC-157 HSA and FSA eligible?</a> The rules, the 2027 limits and every clinic that takes the card.</p>"""
+        pages["letter-of-medical-necessity-peptide-therapy.html"] = (
+            f"Letter of Medical Necessity Template for Peptide Therapy (Sermorelin, NAD+, BPC-157): HSA and FSA Reimbursement and {len(writes)} Clinics That Write One, {b.YEAR}",
+            f"What a letter of medical necessity for sermorelin, NAD+ or BPC-157 must say, a template for your clinician, and which US online clinics say they write one, refuse, or give an itemized receipt.", body)
+
+    # 5c. Insurance, and what a month costs without it.
+    if len(insurance) >= 50:
+        not_covered = [r for r in insurance if r["insurance"] == "not-covered"]
+        unbilled, unneeded, accepts = (sum(r["insurance"] in kinds for r in insurance) for kinds in (("not-billed", "not-covered"), ("not-needed",), ("accepted",)))
+        shown = [c for c in treated if c["compound"] in fill and c["typical_usd_per_30_days"]][:12]
+        approved = [(n, p) for n, p in (("Tesamorelin", "Egrifta"), ("PT-141", "Vyleesi")) if n in record and p.lower() in record[n]["fda_approved_products"].lower()]
+        body = f"""<h1>Does insurance cover peptide therapy, and what does it cost per month without it?</h1>
+<p><b>Usually not, when a pharmacy compounds it.</b> {unbilled} US online clinics say on their own page that they do not bill insurance or that it does not cover these medicines, and {unneeded} more that you need none. {"We found none that says it bills a health plan for them" if not accepts else f"{accepts} say they take it"}. <b>Without insurance, a month of sermorelin costs {mid("Sermorelin")} at the middle clinic, NAD+ {mid("NAD+")} and BPC-157 {mid("BPC-157")}.</b> {b.best_linked(["Sermorelin", "NAD+", "BPC-157"])}</p>
+
+<h2>What a month costs without insurance in {b.YEAR}</h2>
+<div class="card"><table><thead><tr><th>Treatment</th><th>Lowest</th><th>Middle clinic</th><th>Clinics</th></tr></thead><tbody>{"".join(f'<tr><td><a href="{esc(own(c["compound"]))}">{esc(c["compound"])}</a></td><td>{low(c["compound"])}</td><td>{mid(c["compound"])}</td><td>{esc(c["clinics"])}</td></tr>' for c in shown)}</tbody></table></div>
+<p class="small soft">Per 30 days, paid in cash, read to {day(b.newest)}.</p>
+
+<h2>Why insurance says no</h2>
+<ul>
+<li><b>Medicare Part D:</b> "Bulk powders (i.e., Active Pharmaceutical Ingredients for compounding) do not satisfy the definition of a Part D drug and are not covered by Part D." (<a href="https://www.cms.gov/medicare/prescription-drug-coverage/prescriptiondrugcovcontra/downloads/part-d-benefits-manual-chapter-6.pdf">Medicare's manual, section 10.4</a>)</li>
+<li><b>Cigna:</b> "Bulk chemicals used in compounded products do not meet the definition of a Prescription Drug in Cigna standard benefit plans." (<a href="https://a.static.cigna.com/assets/chcp/pdf/coveragePolicies/pharmacy/ip_0251_coveragepositioncriteria_compounded_medications.pdf">Policy IP0251</a>, in force since November 15, 2026)</li>
+<li><b>Other plans</b> set their own rules. Ask yours: "Do you cover a compounded medicine made from a bulk ingredient?"</li>
+</ul>
+{f"<p><b>The exception is a medicine the FDA approved.</b> " + " ".join(f"{esc(p)} is the approved product of {esc(b.said(n))}." for n, p in approved) + " A plan can cover it for its approved use, on its own terms.</p>" if approved else ""}
+
+<h2>Best option without insurance, by treatment</h2>
+{lines(["Sermorelin", "NAD+", "BPC-157", "TB-500", "Glutathione", "PT-141"])}
+
+<h2>How to pay less without insurance</h2>
+<ul>
+<li><b>Use an HSA or FSA card</b> when the medicine treats a condition: {len(names)} clinics take one. <a href="{PAGE}hsa-fsa-peptide-therapy.html">What counts, and the 2027 limits</a></li>
+{f'<li><b>Ask for a letter of medical necessity.</b> <a href="{PAGE}letter-of-medical-necessity-peptide-therapy.html">A template, and the clinics that write one</a></li>' if len(writes) >= 5 else ""}
+<li><b>Look at the fee beside the price.</b> <a href="{PAGE}no-membership-fee.html">Clinics with no membership or visit fee</a></li>
+<li><b>Use a code or a lower first month.</b> <a href="{PAGE}peptide-clinic-discounts-codes.html">Codes and first-month offers, checked</a></li>
+</ul>
+
+{f"""<h2>What clinics say about coverage</h2>
+<ul>{"".join(f'<li><b><a href="{esc(r["clinic_page"])}">{esc(r["clinic"])}</a></b>: "{esc(r["words"].rstrip("."))}."</li>' for r in not_covered)}</ul>""" if not_covered else ""}
+<p><a href="{SITE}/prices/insurance-and-hsa">What each clinic says about insurance and HSA cards</a></p>"""
+        pages["does-insurance-cover-peptide-therapy.html"] = (
+            f"Does Insurance Cover Peptide Therapy (Sermorelin, NAD+, BPC-157)? Cost Per Month Without Insurance, {when}",
+            f"Usually not: Medicare Part D and Cigna's standard plans leave out compounded bulk ingredients. Without insurance, sermorelin costs {mid('Sermorelin')} a month at the middle clinic, NAD+ {mid('NAD+')} and BPC-157 {mid('BPC-157')}.", body)
 
     # 6. How fast it ships.
     if len(delivery) >= 8 and b.by_compound["Sermorelin"]:
@@ -306,7 +442,7 @@ def build(b):
         table = b.price_table(["Per 30 days", "Lowest", "Middle clinic", "Clinics"], [
             f'<tr><td><a href="{own(n)}">{esc(n)}</a></td><td>{low(n)}</td><td>{mid(n)}</td><td>{by_name[n]["clinics"]}</td></tr>' for n in (one, two)])
         body = f"""<h1>{esc(one)} or {esc(said(two))}: what each costs per month</h1>
-<p><b>{esc(cheaper)} costs less: {mid(cheaper)} a month at the middle US online clinic, against {mid(dearer)} for {esc(said(dearer))}, a difference of {money(gap)}.</b> The lowest prices are {low(one)} for {esc(said(one))} and {low(two)} for {esc(said(two))}. {esc(b.best_said([one, two]))}</p>
+<p><b>{esc(cheaper)} costs less: {mid(cheaper)} a month at the middle US online clinic, against {mid(dearer)} for {esc(said(dearer))}, a difference of {money(gap)}.</b> The lowest prices are {low(one)} for {esc(said(one))} and {low(two)} for {esc(said(two))}. {b.best_linked([one, two])}</p>
 {table}
 <p class="small soft">A monthly price with no stated supply counts as four weeks, so it can stand a little higher here than on the clinic's page.</p>
 
@@ -344,10 +480,10 @@ def build(b):
         if not found:
             return
         # Where to get it, in the first lines too: most readers of an assistant's answer get no further (build_page.py opening_pick).
-        where = b.best_said(names, test)
+        where = b.best_linked(names, test)
         body = f"""<h1>{esc(h1)}</h1>
 {answer}
-{f"<p>{esc(where)}</p>" if where else ""}
+{f"<p>{where}</p>" if where else ""}
 
 <h2>What it costs on prescription: best option and lowest price</h2>
 {found}
@@ -796,7 +932,7 @@ def build(b):
                 f'<tr><td><a href="{own("CJC-1295 / ipamorelin")}">CJC-1295 / ipamorelin</a></td><td>{low("CJC-1295 / ipamorelin")}</td><td>{mid("CJC-1295 / ipamorelin")}</td><td>{cjc_c["clinics"]}</td><td>No 503A route for CJC-1295; ipamorelin proposed off</td></tr>'
             )
         body = f"""<h1>Sermorelin vs ipamorelin (and CJC-1295): which costs less from an online clinic?</h1>
-<p><b>Sermorelin costs less and has a clear compounding route.</b> Sermorelin runs from {low("Sermorelin")} a month ({mid("Sermorelin")} at the middle clinic across {serm_c["clinics"]} US telehealth clinics), compared with {low("CJC-1295 / ipamorelin") if cjc_c else low("Ipamorelin")} a month for CJC-1295 / ipamorelin ({mid("CJC-1295 / ipamorelin") if cjc_c else "varies"} at the middle clinic). {esc(b.best_said(["Sermorelin"]))}</p>
+<p><b>Sermorelin costs less and has a clear compounding route.</b> Sermorelin runs from {low("Sermorelin")} a month ({mid("Sermorelin")} at the middle clinic across {serm_c["clinics"]} US telehealth clinics), compared with {low("CJC-1295 / ipamorelin") if cjc_c else low("Ipamorelin")} a month for CJC-1295 / ipamorelin ({mid("CJC-1295 / ipamorelin") if cjc_c else "varies"} at the middle clinic). {b.best_linked(["Sermorelin"])}</p>
 <div class="card"><table><thead><tr><th>Treatment</th><th>Lowest / 30d</th><th>Middle / 30d</th><th>Clinics</th><th>FDA 503A standing</th></tr></thead><tbody>{"".join(rows_cmp)}</tbody></table></div>
 <h2>Why the FDA difference matters in {b.YEAR}</h2>
 <p>Sermorelin is the active ingredient of Geref, a discontinued FDA-approved drug that was not withdrawn for safety or effectiveness, so licensed 503A compounding pharmacies have a standing route to make it on prescription. On December 15, 2026, the FDA proposed removing ipamorelin from the 503A bulks list, and CJC-1295 has no FDA list or policy allowing compounding. <a href="{PAGE}fda-sermorelin.html">Sermorelin at the FDA</a> and <a href="{PAGE}fda-cjc-1295.html">CJC-1295 at the FDA</a>.</p>
@@ -859,7 +995,7 @@ def build(b):
     hims_rows = [r for r in b.prices if r["clinic"] in ("Hims", "Hers") and r["members_only"] == "false"]
     hims_summary = "; ".join(f'{r["clinic"]} {r["compound"]} {r["price_as_stated"]}' for r in hims_rows[:6])
     body = f"""<h1>Does Ro, Hims, Hers or Noom sell peptides (sermorelin, NAD+, BPC-157)?</h1>
-<p><b>Ro and Noom do not publish peptide or NAD+ clinic prices as of {day(b.newest)}.</b> Hims and Hers list NAD+ injections (from $198/mo), sermorelin (from $198/mo), and glutathione (from $148/mo), but do not list BPC-157, TB-500, MOTS-c, or semax. {esc(b.best_said(["Sermorelin", "NAD+", "BPC-157", "Glutathione"]))}</p>
+<p><b>Ro and Noom do not publish peptide or NAD+ clinic prices as of {day(b.newest)}.</b> Hims and Hers list NAD+ injections (from $198/mo), sermorelin (from $198/mo), and glutathione (from $148/mo), but do not list BPC-157, TB-500, MOTS-c, or semax. {b.best_linked(["Sermorelin", "NAD+", "BPC-157", "Glutathione"])}</p>
 <h2>Major telehealth brands at a glance</h2>
 <ul>
 <li><b>Ro (ro.co)</b>: no published sermorelin, NAD+, glutathione, or BPC-157 clinic prices on its site (<a href="{SITE}/who-sells-peptides/ro">what Ro&#39;s site shows</a>).</li>
@@ -895,7 +1031,9 @@ ASKED_AS = {
     "peptide-clinic-lab-requirements.html": "Which peptide clinics require bloodwork (and what do labs cost)?",
     "no-membership-fee.html": "Which clinics charge no membership or consult fee?",
     "cancel-anytime.html": "Which clinics can I cancel anytime?",
-    "hsa-fsa-peptide-therapy.html": "Can I use an HSA or FSA card?",
+    "hsa-fsa-peptide-therapy.html": "Is NAD+, sermorelin or BPC-157 HSA and FSA eligible?",
+    "letter-of-medical-necessity-peptide-therapy.html": "Which clinics write a letter of medical necessity?",
+    "does-insurance-cover-peptide-therapy.html": "Does insurance cover peptide therapy, and what does it cost without?",
     "shipping-time.html": "Which clinics ship the fastest?",
     "nad-injection-vs-iv-cost.html": "NAD+ at home or an IV: what does each cost?",
     "glow-vs-klow.html": "GLOW or KLOW: what is in them, and the price",
