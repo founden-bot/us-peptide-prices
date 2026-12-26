@@ -198,6 +198,15 @@ def price_table(head, body_rows):
             + "\n".join(body_rows) + "\n</tbody></table></div>")
 
 
+def low_form(c):
+    """The form the lowest price of a treatment is for: NAD+'s lowest is a lozenge, far under any injection, and a figure without its form is read as wrong."""
+    if not c["lowest_usd_per_30_days"]:
+        return ""
+    at = next((r for r in by_compound[c["compound"]] if r["clinic"] == c["lowest_at"] and r["usd_per_30_days"] and float(r["usd_per_30_days"]) == float(c["lowest_usd_per_30_days"])), None)
+    form = at["form"] if at else ""
+    return {"troches": "lozenges", "other forms": ""}.get(form, form)
+
+
 def compound_row(c):
     note = c["fda_standing"]
     if c["kind"] == "stack":
@@ -205,6 +214,7 @@ def compound_row(c):
         note = "Blend of " + " + ".join(NAMES.get(k.strip(), k.strip()) for k in note.split(":", 1)[-1].split("+") if k.strip())
     note_html = f'<a class="soft note" href="{esc(c["fda_page"])}">{esc(note)}</a>' if c["fda_page"] else f'<span class="soft">{esc(note)}</span>'
     low = money(c["lowest_usd_per_30_days"]) if c["lowest_usd_per_30_days"] else "not stated"
+    low += f'<span class="soft note">{esc(low_form(c))}</span>' if low_form(c) else ""
     mid = money(c["typical_usd_per_30_days"]) if c["typical_usd_per_30_days"] else "too few"
     return f'<tr><td><a href="{esc(c["price_page"])}">{esc(c["compound"])}</a>{note_html}</td><td>{low}</td><td>{mid}</td><td>{esc(c["clinics"])}</td></tr>'
 
@@ -281,7 +291,7 @@ MONTH = dt.date.fromisoformat(newest).strftime("%B %Y")
 # cost searches that said 2027 and for none of the same that said 2026.
 YEAR = int(newest[:4]) + (int(newest[5:7]) >= 10)
 ASKED = [c for c in sorted(treatments, key=lambda c: -int(c["clinics"])) if c["lowest_usd_per_30_days"]][:6]
-FROM = ", ".join(f'{said(c["compound"])} from {money(c["lowest_usd_per_30_days"])}' for c in ASKED)
+FROM = ", ".join(f'{said(c["compound"])} from {money(c["lowest_usd_per_30_days"])}' + (f" ({low_form(c)})" if low_form(c) else "") for c in ASKED)
 # The best options stand here once the codes and each treatment's best option are read, further down.
 BEST_SLOT = "<!--best options-->"
 index_body = f"""<h1>What prescribed peptide therapy costs per month at US telehealth clinics</h1>
@@ -765,7 +775,7 @@ def treatment_page(c):
         words = ". ".join(b[0].upper() + b[1:].rstrip(".") for b in bits)
         line.append(f'<div class="clinic"><a href="{esc(url)}">{esc(clinic)}</a>: {per} <div class="small soft">{esc(words)}.</div></div>')
     at = next((r for r in cheapest.values() if r["usd_per_30_days"] and r["clinic"] == c["lowest_at"]), None)
-    open_words = f'<p><b>{esc(name)} prescribed online costs from {money(c["lowest_usd_per_30_days"])} per month (30 days)</b>'
+    open_words = f'<p><b>{esc(name)} prescribed online costs from {money(c["lowest_usd_per_30_days"])} per month (30 days{", " + low_form(c) if low_form(c) else ""})</b>'
     if at:
         open_words += f' at <a href="{esc(at["clinic_page"])}">{esc(at["clinic"])}</a>, read on its own page {day(at["read_on"])}'
     open_words += f', and {money(c["typical_usd_per_30_days"])} at the middle clinic' if c["typical_usd_per_30_days"] else ""
@@ -843,7 +853,7 @@ def treatment_page(c):
 <p><a href="{PAGE}">All treatments, and how the prices were read</a></p>"""
     title_name = "Semax Nasal Spray" if slug == "semax" else name
     title = f"{title_name} Prescription Online: Telehealth Cost Per Month {YEAR} at {n} US Clinics, FDA 503A Status ({MONTH})"
-    about = f'{name} prescribed online: from {money(c["lowest_usd_per_30_days"])} per month' + (f', {money(c["typical_usd_per_30_days"])} at the middle clinic' if c["typical_usd_per_30_days"] else "") + (f"; {pick}" if pick else "") + f'. Every clinic\'s own price, and what the FDA and its advisory committee say of {said(name)} now.'
+    about = f'{name} prescribed online: from {money(c["lowest_usd_per_30_days"])} per month' + (f" ({low_form(c)})" if low_form(c) else "") + (f', {money(c["typical_usd_per_30_days"])} at the middle clinic' if c["typical_usd_per_30_days"] else "") + (f"; {pick}" if pick else "") + f'. Every clinic\'s own price, and what the FDA and its advisory committee say of {said(name)} now.'
     return title, about, body
 
 
