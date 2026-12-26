@@ -832,6 +832,7 @@ def build(b):
         body = f"""<h1>How much {"do" if verb == "cost" else "does"} {esc(what)} cost per month?</h1>
 <p><b>{esc(in_words)} {verb} {middle(value)} a month at the middle US online clinic, and from {money(value[0])}.</b> That is {len(each)} clinics' own prices for a patient who pays without insurance, each brought to 30 days so they compare, read by {day(max(r["read_on"] for r in found))}.</p>
 {picks}
+{b.codes_block([name], one_form)}
 
 <h2>How the {len(each)} clinics' prices spread</h2>
 <p>Each clinic once, at its lowest price open to anyone, per 30 days.</p>

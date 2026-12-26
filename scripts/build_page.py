@@ -764,6 +764,29 @@ def best_per_treatment():
             + lines) if lines else ""
 
 
+def codes_block(names, form=None):
+    """The codes clinics gave PeptideCompare.co's readers for these treatments, each opening that clinic's code page there: for one treatment the price
+    a reader pays with it, for several what the code takes off and what it goes with. Only a code whose page is open to everyone, and nothing
+    where there is none. (27 Dec 2026: of the 57 pages here, one led to a clinic's code page.)"""
+    found = {}
+    for n in names:
+        for clinic, r in cheapest_where(n, lambda x: form in (None, x["form"])).items() if n in by_compound else ():
+            page = r["clinic_page"] + "/promo-code"
+            if (n, clinic) in CODES and r["usd_per_30_days"] and page in SITE_PAGES:
+                found.setdefault((clinic, page, *CODES[(n, clinic)]), []).append((n, r))
+    if not found:
+        return ""
+    if len(names) == 1:
+        items = "".join(f'<li><a href="{esc(page)}">{esc(clinic)} promo code</a>: {esc(r["product"])}, {esc(said_price(n, r))}. <span class="soft">Price read {day(r["read_on"])}.</span></li>'
+                        for (clinic, page, _, _), [(n, r)] in sorted(found.items(), key=lambda kv: float(kv[1][0][1]["usd_per_30_days"])))
+        head = f"Promo codes for {esc(said(names[0]))}"
+    else:
+        items = "".join(f'<li><a href="{esc(page)}">{esc(clinic)} promo code</a>: {esc(code)}, {esc(terms)}. For {listed([n for n, _ in rows_])}.</li>'
+                        for (clinic, page, code, terms), rows_ in sorted(found.items(), key=lambda kv: (-len(kv[1]), kv[0][0].lower())))
+        head = "Promo codes for peptide and NAD+ clinics"
+    return f'<h2>{head}</h2>\n<ul>{items}</ul>\n<p><a href="{PAGE}peptide-clinic-discounts-codes.html">Every code and lower first month, with the prices they go with</a></p>'
+
+
 def treatment_page(c):
     name, slug = c["compound"], slug_of[c["compound"]]
     n = int(c["clinics"])
@@ -847,6 +870,7 @@ def treatment_page(c):
 {open_words}
 <h2>Best options for {esc(said(name))}</h2>
 {first}{where_html}
+{codes_block([name])}
 {oral_block}
 
 {legal}
@@ -971,7 +995,7 @@ by_hand_list = '<h3>Longer reads</h3>\n<ul class="links small">' + "".join(f'<li
 written = {
     "index.html": shell(f"Peptide Therapy Cost Per Month {YEAR}: Prescribed Online Prices at {clinic_count} US Telehealth Clinics ({MONTH})",
                         f"Prescribed online, per month: {FROM}. Lowest and middle price of each treatment, by form, with its FDA standing. Free data files.",
-                        PAGE, index_body.replace("<!--best in words-->", best_linked(["NAD+", "Sermorelin", "BPC-157", "PT-141", "GHK-Cu"])).replace(BEST_SLOT, best_per_treatment() + "\n" + ask_pages.foot(sys.modules[__name__], asked_pages) + "\n" + by_hand_list), dataset),
+                        PAGE, index_body.replace("<!--best in words-->", best_linked(["NAD+", "Sermorelin", "BPC-157", "PT-141", "GHK-Cu"])).replace(BEST_SLOT, best_per_treatment() + "\n" + codes_block([c["compound"] for c in treatments]) + "\n" + ask_pages.foot(sys.modules[__name__], asked_pages) + "\n" + by_hand_list), dataset),
     "clinics.html": shell(f"Online Peptide Therapy Clinics {YEAR}: {clinic_count} US Telehealth Providers and Their Prices, A to Z",
                           "Every US telehealth clinic that publishes a price for prescribed peptide therapy or NAD+, with what it sells and its lowest price per month, read on its own page.",
                           PAGE + "clinics.html", clinics_body),
