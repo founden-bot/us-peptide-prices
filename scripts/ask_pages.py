@@ -803,7 +803,7 @@ def build(b):
         value = sorted(float(r["usd_per_30_days"]) for r in each.values())
         link = lambda r: f'<a href="{esc(b.clinic_link(r, slug))}">{esc(r["clinic"])}</a>'  # noqa: E731
         picks = "".join(f'<div class="clinic">{label}: {link(r)} <div class="small soft">{esc(r["product"])}: {esc(b.said_price(name, r))}.{esc(b.why(name, r))} Read {day(r["read_on"])}.</div></div>' for label, r in b.best_options(name, each))
-        spread = "".join(f"<li>{label}: {n} clinics</li>" for lo, hi, label in BANDS if (n := sum(lo <= v < hi for v in value)))
+        spread = "".join(f"<li>{label}: {n} clinic{'' if n == 1 else 's'}</li>" for lo, hi, label in BANDS if (n := sum(lo <= v < hi for v in value)))
         forms_ = []
         for key, label in FORM_NAMES.items():
             of = b.lowest_by_clinic([r for r in b.by_compound[name] if r["form"] == key])
@@ -859,12 +859,20 @@ def build(b):
 <h2>Can a pharmacy make it for you?</h2>
 <p>{esc(record[name]["legal_now"]) if record.get(name) else ""} <a href="{esc(fda_page_)}">{esc(name)} at the FDA</a></p>
 <p><a href="{SITE}/prices/{slug}">Today's prices, with the codes that lower them</a>. <a href="{PAGE}states.html">Which clinics ship to your state</a></p>"""
-        return (f"{titled} Cost Per Month, {b.MONTH if str(b.YEAR) in b.MONTH else f'{b.MONTH} and {b.YEAR}'}: Prices at {len(each)} US Online Clinics Compared, From {money(value[0])}",
+        when_ = b.MONTH if str(b.YEAR) in b.MONTH else f"{b.MONTH} and {b.YEAR}"
+        # Read again on 26 Dec 2026: with "NAD+ Injection Cost Per Month ... Compared" the page stood in 3 of 10 NAD+ price searches. The seven it missed say
+        # "at home", "cheapest" or "online prescription", and sermorelin's say "monthly cost", so the title says those words too.
+        title = (f"{titled}s at Home: Cost Per Month, {when_}. Cheapest Online Prescription Prices at {len(each)} US Telehealth Clinics" if one_form == "injection"
+                 else f"{titled} Monthly Cost, {when_}: Online Prescription Prices Per Month at {len(each)} US Telehealth Clinics, Cheapest First")
+        return (title,
                 f"What {what} {verb} a month at {len(each)} US telehealth clinics: {money(value[0])} at the lowest, {middle(value)} in the middle. By form, first month, plan length and fees, each price read on the clinic's own page.", body)
     if have("Sermorelin"):
         pages["sermorelin-cost.html"] = cost_page("Sermorelin", "Sermorelin", "sermorelin", None)
     if have("NAD+"):
         pages["nad-injection-cost.html"] = cost_page("NAD+", "NAD+ Injection", "NAD+ injections", "injection")
+    # 26 Dec 2026: "online telehealth glutathione injection prescription at-home price per month" showed ten clinics' own pages and no comparison.
+    if have("Glutathione"):
+        pages["glutathione-injection-cost.html"] = cost_page("Glutathione", "Glutathione Injection", "glutathione injections", "injection")
 
     # Lab requirements, upfront bloodwork fees, and recent-lab acceptance (25 Dec 2026).
     if len(lab_reqs) >= 10:
@@ -1029,6 +1037,7 @@ ASKED_AS = {
     "states.html": "Which clinics ship to my state?",
     "sermorelin-cost.html": "How much does sermorelin cost per month?",
     "nad-injection-cost.html": "How much do NAD+ injections cost per month?",
+    "glutathione-injection-cost.html": "How much do glutathione injections cost per month?",
     "peptide-clinic-lab-requirements.html": "Which peptide clinics require bloodwork (and what do labs cost)?",
     "no-membership-fee.html": "Which clinics charge no membership or consult fee?",
     "cancel-anytime.html": "Which clinics can I cancel anytime?",
