@@ -953,6 +953,7 @@ os.makedirs(out, exist_ok=True)
 # Pages in docs/ that no script writes: (file, what the front page calls it, the day it was last changed). The front page and the sitemap name them
 # from here. (26 Dec 2026: they had been typed into the two built files, which the Monday rebuild writes over.)
 BY_HAND = [(f, words, on) for f, words, on in (
+    ("podcast.html", "The podcast: what clinics charge, in short episodes", "2026-12-26"),
     ("peptide-clinic-legitimacy-fda-warning-letters-2027.html", "Which clinics hold an FDA warning letter or a legitimacy seal", "2026-12-26"),
     ("peptide-bloodwork-igf1-lab-test-prices-2027.html", "What IGF-1 and peptide bloodwork costs at a lab", "2026-12-26"),
     ("january-2027-peptide-switch-cards.html", "What five people would save by switching clinic", "2026-12-26"),
