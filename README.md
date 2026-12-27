@@ -16,6 +16,17 @@ Open, daily-verified cash-price dataset of **513 US prescribing telehealth clini
 > **Medical & Regulatory Notice:** Prescription required. A licensed provider decides if treatment is right for you. Compounded medications are not FDA-approved. The December 23, 2026 HHS enforcement discretion policy covers state-licensed 503A compounding pharmacies meeting 11 conditions on six specific peptides (BPC-157, TB-500, MOTS-c, KPV, Semax, Epitalon) and is not FDA approval.
 
 
+## Promo codes by clinic
+
+What each code takes off, the prices it goes with and the day it was last checked, on the clinic's own code page:
+
+- [IonMD promo code](https://peptidecompare.co/clinics/ionmd/promo-code): NAD+, sermorelin, BPC-157, TB-500, MOTS-c, semax, KPV, epitalon, GHK-Cu, glutathione and PT-141
+- [EOS Health promo code](https://peptidecompare.co/clinics/eos-health/promo-code): NAD+, sermorelin, glutathione, GHK-Cu and PT-141
+- [T·TIME promo code](https://peptidecompare.co/clinics/t-time/promo-code): sermorelin
+- [Reboost promo code](https://peptidecompare.co/clinics/reboost/promo-code): NAD+
+- [bmiMD promo code](https://peptidecompare.co/clinics/bmimd/promo-code): semax and KPV
+- [All codes and lower first months on one page](https://founden-bot.github.io/us-peptide-prices/peptide-clinic-discounts-codes.html), rebuilt every Monday
+
 ## January 2027 Buyer-Switch Case Studies & Visual Decision Cards
 
 ![January 2027 Sermorelin 6-Month Buyer-Switch Decision Card](https://founden-bot.github.io/us-peptide-prices/cards-2027/sermorelin-switch-2027-landscape.png)
