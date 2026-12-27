@@ -1008,7 +1008,24 @@ written = {
                    + "".join(f"<url><loc>{PAGE}{f}</loc><lastmod>{on}</lastmod></url>\n" for f, _, on in BY_HAND) + "</urlset>\n",
     ".nojekyll": "",
 }
+CODE_SAID = re.compile(rf'(<a href="{re.escape(SITE)}/clinics/([a-z0-9-]+)(?:/[^"]*)?">[^<]*</a>(?:\s*<div class="small soft">)?(?:(?!</?(?:a|div|p|li|ul|td|tr|h[1-6])[ >]).){{0,240}}?)\bcode (?=[A-Z][A-Z0-9]{{5,}}\b)', re.S)
+
+
+def code_links(body):
+    """The first time a page says a clinic's code, the words open that clinic's own code page (what it takes off, its terms, the prices with it).
+    Only a code page that is open to everyone. (27 Dec 2026: 34 of the 64 pages here said a code and led to none.)"""
+    done = set()
+
+    def link(m):
+        page = f"{SITE}/clinics/{m.group(2)}/promo-code"
+        if m.group(2) in done or page not in SITE_PAGES or f'href="{page}"' in body:
+            return m.group(0)
+        done.add(m.group(2))
+        return f'{m.group(1)}<a href="{page}">promo code</a> '
+    return CODE_SAID.sub(link, body)
+
+
 for name, body in written.items():
     with open(os.path.join(out, name), "w", encoding="utf-8") as f:
-        f.write(body)
+        f.write(code_links(body) if name.endswith(".html") else body)
 print(f"{len(prices)} prices, {clinic_count} clinics, {len(form_rows)} form rows, {len(questions)} questions; read {oldest} to {newest}")
