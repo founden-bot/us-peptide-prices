@@ -266,7 +266,7 @@ for c in sorted(treatments, key=lambda c: -int(c["clinics"]))[:10]:
     if record and record["standing"]:
         text += f' At the FDA, checked {day(record["checked_on"])}: {esc(standing_words(record["standing"]))}.'
     questions.append(f'<h3>What does prescribed {esc(said(name))} cost per month online?</h3>\n<p>{text} More: <a href="{SITE}/cheapest/{slug}">the cheapest clinics for {esc(said(name))}</a>, '
-                     f'<a href="{SITE}/cost/{slug}">what 3, 6 and 12 months cost</a>.</p>')
+                     f'<a href="{SITE}/how-much/{slug}">what 3, 6 and 12 months cost</a>.</p>')
 
 REF_HUBS = [
     (f"{SITE}/tools/hsa-fsa-peptide-cost-calculator", "2027 HSA and FSA peptide cost calculator"),

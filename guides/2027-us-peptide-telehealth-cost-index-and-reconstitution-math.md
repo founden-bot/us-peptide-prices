@@ -60,7 +60,7 @@ Across 510 clinic listings that publish 3-, 6-, and 12-month upfront plans besid
 - **Glutathione 12-month plans** average a **31% median monthly discount**.
 - **28-day billing cycles** effectively charge **13.04 cycles per year** instead of 12 — adding roughly **8.7%** to the true annual bill relative to a 30-day calendar month.
 
-Compare true 1-, 3-, 6-, and 12-month totals on our compound protocol pages (such as [Sermorelin protocol cost](https://peptidecompare.co/cost/sermorelin), [NAD+ protocol cost](https://peptidecompare.co/cost/nad-plus), and [BPC-157 protocol cost](https://peptidecompare.co/cost/bpc-157)) or check [month-to-month plans](https://peptidecompare.co/prices/month-to-month) and [no-membership-fee clinics](https://peptidecompare.co/prices/no-membership-fee).
+Compare true 1-, 3-, 6-, and 12-month totals on our compound protocol pages (such as [Sermorelin protocol cost](https://peptidecompare.co/how-much/sermorelin), [NAD+ protocol cost](https://peptidecompare.co/how-much/nad-plus), and [BPC-157 protocol cost](https://peptidecompare.co/how-much/bpc-157)) or check [month-to-month plans](https://peptidecompare.co/prices/month-to-month) and [no-membership-fee clinics](https://peptidecompare.co/prices/no-membership-fee).
 
 ## 4. Querying Live Clinic Prices via Open REST API & Remote MCP Server
 
