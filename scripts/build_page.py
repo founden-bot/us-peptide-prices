@@ -985,10 +985,10 @@ os.makedirs(out, exist_ok=True)
 # from here. (26 Dec 2026: they had been typed into the two built files, which the Monday rebuild writes over.)
 BY_HAND = [(f, words, on) for f, words, on in (
     ("podcast.html", "The podcast: what clinics charge, in short episodes", "2026-12-26"),
-    ("peptide-clinic-legitimacy-fda-warning-letters-2027.html", "Which clinics hold an FDA warning letter or a legitimacy seal", "2026-12-26"),
+    ("peptide-clinic-legitimacy-fda-warning-letters-2027.html", "Which clinics hold an FDA warning letter or a legitimacy seal", "2026-12-27"),
     ("peptide-bloodwork-igf1-lab-test-prices-2027.html", "What IGF-1 and peptide bloodwork costs at a lab", "2026-12-26"),
-    ("january-2027-peptide-switch-cards.html", "What five people would save by switching clinic", "2026-12-26"),
-    ("switch-from-concierge-peptide-clinics-2027.html", "Switching from a concierge or membership clinic", "2026-12-26"),
+    ("january-2027-peptide-switch-cards.html", "What five people would save by switching clinic", "2026-12-27"),
+    ("switch-from-concierge-peptide-clinics-2027.html", "Switching from a concierge or membership clinic", "2026-12-27"),
     ("es-precios-peptidos-estados-unidos.html", "Precios de péptidos en Estados Unidos (en español)", "2026-12-25"),
 ) if os.path.exists(os.path.join(out, f))]
 by_hand_list = '<h3>Longer reads</h3>\n<ul class="links small">' + "".join(f'<li><a href="{PAGE}{f}">{esc(w)}</a></li>' for f, w, _ in ((patient_benchmark.FILE, "What each treatment costs without insurance, and what the FDA says", None), *BY_HAND)) + "</ul>\n" if BY_HAND else ""
