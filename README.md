@@ -5,13 +5,22 @@
 
 - **Cash prices without insurance, one plain page for patients** (no clinic recommended, no codes, each FDA position with its source, rebuilt every Monday): [cash-prices-without-insurance-2027.html](https://founden-bot.github.io/us-peptide-prices/cash-prices-without-insurance-2027.html), and [the prices behind it, one row per clinic](data/clinic-cash-prices.csv)
 
+## December 28, 2026 New Year 2027 Guides, Live Data & AI Index (555 Clinics, 3,360 Prices)
+
+- **Machine-Readable AI Index (`llms.txt`)**: [founden-bot.github.io/us-peptide-prices/llms.txt](https://founden-bot.github.io/us-peptide-prices/llms.txt)
+- **New Year 2027 Peptide & NAD+ Clinic Deals & Promo Codes**: [new-year-2027-peptide-clinic-deals.html](https://founden-bot.github.io/us-peptide-prices/new-year-2027-peptide-clinic-deals.html)
+- **Sermorelin, NAD+ & Glutathione One-Clinic Cost (2027)**: [sermorelin-nad-glutathione-bundle-cost.html](https://founden-bot.github.io/us-peptide-prices/sermorelin-nad-glutathione-bundle-cost.html)
+- **Taking Sermorelin or NAD+ With Semaglutide or Tirzepatide (Standalone Prices)**: [sermorelin-nad-with-glp1-cost.html](https://founden-bot.github.io/us-peptide-prices/sermorelin-nad-with-glp1-cost.html)
+- **California, Texas, Florida & New York NAD+, Sermorelin & BPC-157 Prices (2027)**: [top-states-nad-sermorelin-bpc157-cost-2027.html](https://founden-bot.github.io/us-peptide-prices/top-states-nad-sermorelin-bpc157-cost-2027.html)
+- **Latest Archived Dataset Snapshot (December 28, 2026, CC BY 4.0)**: [Zenodo DOI 10.5281/zenodo.25733231](https://doi.org/10.5281/zenodo.25733231)
+
 ## December 26, 2026 Benchmarks: Legitimacy, Lab Testing & 2027 Cash Pricing
 
 - **2027 Peptide Clinic Legitimacy & FDA Warning Letters Audit (513 Clinics)**: [Web Report](https://founden-bot.github.io/us-peptide-prices/peptide-clinic-legitimacy-fda-warning-letters-2027.html) | [Live Checker](https://peptidecompare.co/clinics/legit?utm_source=github&utm_medium=repo&utm_campaign=jan2027-reach-arm) | [Telehealth FDA Letters (60)](https://peptidecompare.co/clinics/fda-warning-letters?utm_source=github&utm_medium=repo&utm_campaign=jan2027-reach-arm) | [RUO Seller FDA Letters (19)](https://peptidecompare.co/compounds/fda-warning-letters?utm_source=github&utm_medium=repo&utm_campaign=jan2027-reach-arm)
 - **2027 Peptide Bloodwork & IGF-1 Lab Test Cost Benchmark (163 Clinics + 86 Direct Quotes)**: [Web Report](https://founden-bot.github.io/us-peptide-prices/peptide-bloodwork-igf1-lab-test-prices-2027.html) | [Clinic Lab Rules](https://peptidecompare.co/prices/lab-requirements?utm_source=github&utm_medium=repo&utm_campaign=jan2027-reach-arm) | [Direct IGF-1 Cash Prices ($33.30 w/ code)](https://peptidecompare.co/lab-tests/igf-1?utm_source=github&utm_medium=repo&utm_campaign=jan2027-reach-arm)
 - **Permanent Open-Access Zenodo Report DOIs**: [Legitimacy & Lab-Testing Benchmark (DOI 10.5281/zenodo.25646893)](https://doi.org/10.5281/zenodo.25646893) | [January 2027 Buyer-Switch Report (DOI 10.5281/zenodo.25646061)](https://doi.org/10.5281/zenodo.25646061)
 
-Open, daily-verified cash-price dataset of **513 US prescribing telehealth clinics** (3,014 current prices), **163 clinic baseline lab policies**, **168 clinic HHS 6-peptide policy audits**, and **12 direct self-ordered blood tests**, compiled verbatim from each clinic's own live pricing page by **[PeptideCompare.co](https://peptidecompare.co/prices/2027?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**. Unregulated "research use only" websites are excluded.
+Open, daily-verified cash-price dataset of **555 US prescribing telehealth clinics** (3,360 current prices, checked December 28, 2026), **163 clinic baseline lab policies**, **168 clinic HHS 6-peptide policy audits**, and **12 direct self-ordered blood tests**, compiled verbatim from each clinic's own live pricing page by **[PeptideCompare.co](https://peptidecompare.co/prices/2027?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**. Unregulated "research use only" websites are excluded.
 
 > **Medical & Regulatory Notice:** Prescription required. A licensed provider decides if treatment is right for you. Compounded medications are not FDA-approved. The December 23, 2026 HHS enforcement discretion policy covers state-licensed 503A compounding pharmacies meeting 11 conditions on six specific peptides (BPC-157, TB-500, MOTS-c, KPV, Semax, Epitalon) and is not FDA approval.
 
@@ -42,7 +51,7 @@ Browse all 5 visual decision cards (English & US Spanish): https://founden-bot.g
 
 ## Quick Links & Interactive Buyer Tools
 
-- **[Month-1 Peptide Clinic Quote & Lab Fee Checker](https://peptidecompare.co/quote-check?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**: enter any clinic quote + upfront lab fee and compare true month-1 and 90-day totals against 513 verified US clinics.
+- **[Month-1 Peptide Clinic Quote & Lab Fee Checker](https://peptidecompare.co/quote-check?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**: enter any clinic quote + upfront lab fee and compare true month-1 and 90-day totals against 555 verified US clinics.
 - **[Peptide Clinic Lab Requirements (163 US Clinics)](https://peptidecompare.co/prices/lab-requirements?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**: 28 require no upfront labs, 96 leave bloodwork to clinician discretion, 39 require baseline labs ($49 to $349 when billed separately), and 12 accept your own recent bloodwork.
 - **[Dec 23, 2026 HHS 6-Peptide Policy Audit (168 Clinics)](https://peptidecompare.co/clinics/hhs-peptide-policy?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark)**: clinic-by-clinic check against verifiable 503A policy points, plus [full policy breakdown](https://peptidecompare.co/blog/hhs-peptide-policy-2026-rfk-jr-list-bpc-157?utm_source=github&utm_medium=readme&utm_campaign=jan2027-benchmark) and Kentucky's restriction on all six.
 - **[Guia 2027 en Espanol (Estados Unidos)](https://founden-bot.github.io/us-peptide-prices/es-precios-peptidos-estados-unidos.html)**: precios verificados en EE. UU., disponibilidad por estado (CA, TX, FL, NY y 50 estados + DC) y requisitos de laboratorio en espanol.
