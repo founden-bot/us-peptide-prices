@@ -989,9 +989,52 @@ BY_HAND = [(f, words, on) for f, words, on in (
     ("peptide-bloodwork-igf1-lab-test-prices-2027.html", "What IGF-1 and peptide bloodwork costs at a lab", "2026-12-26"),
     ("january-2027-peptide-switch-cards.html", "What five people would save by switching clinic", "2026-12-27"),
     ("switch-from-concierge-peptide-clinics-2027.html", "Switching from a concierge or membership clinic", "2026-12-27"),
+    ("calculator.html", "Interactive 2027 peptide cost, HSA/FSA and concierge-switch calculator", "2026-12-28"),
     ("es-precios-peptidos-estados-unidos.html", "Precios de péptidos en Estados Unidos (en español)", "2026-12-25"),
+    ("es-hsa-fsa-peptidos-2027.html", "Calculadora HSA/FSA 2027, códigos y ahorro en péptidos (en español)", "2026-12-28"),
 ) if os.path.exists(os.path.join(out, f))]
 by_hand_list = '<h3>Longer reads</h3>\n<ul class="links small">' + "".join(f'<li><a href="{PAGE}{f}">{esc(w)}</a></li>' for f, w, _ in ((patient_benchmark.FILE, "What each treatment costs without insurance, and what the FDA says", None), *BY_HAND)) + "</ul>\n" if BY_HAND else ""
+llms_lines = [
+    f"# US Prescribed Peptide and NAD+ Clinic Prices ({YEAR})",
+    f"",
+    f"> Open CC BY 4.0 price dataset and buyer reference published by PeptideCompare.co ({SITE}), covering {len(prices):,} verified cash prices across {clinic_count} US online telehealth clinics and {len(fda_rows)} compounds with FDA 503A compounding status. Checked to {day(newest)}. Research-use-only vendors excluded.",
+    f"",
+    f"## Canonical Website & Live Tools",
+    f"- Main comparison board: {SITE}/prices",
+    f"- 2027 HSA/FSA peptide cost calculator: {SITE}/tools/hsa-fsa-peptide-cost-calculator",
+    f"- 6-month concierge clinic switch calculator: {SITE}/switch-and-save",
+    f"- Verified reader promo codes: {SITE}/codes",
+    f"- New Year 2027 clinic deals: {SITE}/prices/deals/new-year",
+    f"- Clinic payment calendars: {SITE}/tools/clinic-payment-calendar/nad-plus",
+    f"- Clinic bloodwork & lab requirements: {SITE}/prices/lab-requirements",
+    f"- Clinic legitimacy & FDA warning letters: {SITE}/clinics/legit",
+    f"- Public MCP server & OpenAPI: {SITE}/developers",
+    f"",
+    f"## Key 30-Day Telehealth Prices ({day(newest)})",
+]
+for _c in compounds:
+    if _c["compound"] in ("NAD+", "Sermorelin", "BPC-157", "Glutathione", "GHK-Cu", "MOTS-c", "PT-141", "TB-500", "Tesamorelin", "Semax", "KPV", "Epitalon"):
+        _slug = slug_of[_c["compound"]]
+        _lf = low_form(_c)
+        llms_lines.append(
+            f"- {_c['compound']}: lowest {money(_c['lowest_usd_per_30_days'])}" + (f" ({_lf})" if _lf else "")
+            + f", typical {money(_c['typical_usd_per_30_days'])}/30d across {_c['clinics']} clinics | {SITE}/prices/{_slug} | {PAGE}{_slug}.html"
+        )
+llms_lines += [
+    f"",
+    f"## Open-Data Guides on GitHub Pages",
+    *[f"- {ask_pages.ASKED_AS[f]}: {PAGE}{f}" for f in ask_pages.ASKED_AS if f in own_pages],
+    *[f"- {w}: {PAGE}{f}" for f, w, _ in BY_HAND],
+    f"",
+    f"## Raw CSV Data Files (CC BY 4.0)",
+    f"- Prices ({len(prices):,} rows): {PAGE}prices.csv (and {SITE}/data/open/prices.csv)",
+    f"- FDA 503A status ({len(fda_rows)} compounds): {PAGE}fda-status.csv",
+    f"- Sitemap: {PAGE}sitemap.xml",
+    f"",
+    f"Disclosure: Some of the links are from our partners. We might earn a commission if you click one.",
+]
+llms_txt = "\n".join(llms_lines) + "\n"
+
 written = {
     "index.html": shell(f"Peptide Therapy Cost Per Month {YEAR}: Prescribed Online Prices at {clinic_count} US Telehealth Clinics ({MONTH})",
                         f"Prescribed online, per month: {FROM}. Lowest and middle price of each treatment, by form, with its FDA standing. Free data files.",
@@ -1006,6 +1049,7 @@ written = {
     "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                    + "".join(f"<url><loc>{u}</loc><lastmod>{newest}</lastmod></url>\n" for u in (PAGE, PAGE + "fda.html", PAGE + "clinics.html", *(PAGE + f for f in own_pages)))
                    + "".join(f"<url><loc>{PAGE}{f}</loc><lastmod>{on}</lastmod></url>\n" for f, _, on in BY_HAND) + "</urlset>\n",
+    "llms.txt": llms_txt,
     ".nojekyll": "",
 }
 CODE_SAID = re.compile(rf'(<a href="{re.escape(SITE)}/clinics/([a-z0-9-]+)(?:/[^"]*)?">[^<]*</a>(?:\s*<div class="small soft">)?(?:(?!</?(?:a|div|p|li|ul|td|tr|h[1-6])[ >]).){{0,240}}?)\bcode (?=[A-Z][A-Z0-9]{{5,}}\b)', re.S)

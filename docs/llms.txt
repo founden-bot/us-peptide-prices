@@ -1,0 +1,75 @@
+# US Prescribed Peptide and NAD+ Clinic Prices (2027)
+
+> Open CC BY 4.0 price dataset and buyer reference published by PeptideCompare.co (https://peptidecompare.co), covering 3,360 verified cash prices across 555 US online telehealth clinics and 25 compounds with FDA 503A compounding status. Checked to December 28, 2026. Research-use-only vendors excluded.
+
+## Canonical Website & Live Tools
+- Main comparison board: https://peptidecompare.co/prices
+- 2027 HSA/FSA peptide cost calculator: https://peptidecompare.co/tools/hsa-fsa-peptide-cost-calculator
+- 6-month concierge clinic switch calculator: https://peptidecompare.co/switch-and-save
+- Verified reader promo codes: https://peptidecompare.co/codes
+- New Year 2027 clinic deals: https://peptidecompare.co/prices/deals/new-year
+- Clinic payment calendars: https://peptidecompare.co/tools/clinic-payment-calendar/nad-plus
+- Clinic bloodwork & lab requirements: https://peptidecompare.co/prices/lab-requirements
+- Clinic legitimacy & FDA warning letters: https://peptidecompare.co/clinics/legit
+- Public MCP server & OpenAPI: https://peptidecompare.co/developers
+
+## Key 30-Day Telehealth Prices (December 28, 2026)
+- NAD+: lowest $23 (lozenges), typical $167/30d across 510 clinics | https://peptidecompare.co/prices/nad-plus | https://founden-bot.github.io/us-peptide-prices/nad-plus.html
+- Sermorelin: lowest $69 (tablets), typical $181/30d across 461 clinics | https://peptidecompare.co/prices/sermorelin | https://founden-bot.github.io/us-peptide-prices/sermorelin.html
+- Tesamorelin: lowest $123.21 (injection), typical $229/30d across 65 clinics | https://peptidecompare.co/prices/tesamorelin | https://founden-bot.github.io/us-peptide-prices/tesamorelin.html
+- BPC-157: lowest $106.43 (injection), typical $189/30d across 169 clinics | https://peptidecompare.co/prices/bpc-157 | https://founden-bot.github.io/us-peptide-prices/bpc-157.html
+- GHK-Cu: lowest $50 (cream), typical $150/30d across 146 clinics | https://peptidecompare.co/prices/ghk-cu | https://founden-bot.github.io/us-peptide-prices/ghk-cu.html
+- MOTS-c: lowest $106.61 (injection), typical $199/30d across 149 clinics | https://peptidecompare.co/prices/mots-c | https://founden-bot.github.io/us-peptide-prices/mots-c.html
+- Glutathione: lowest $36.33 (injection), typical $129/30d across 323 clinics | https://peptidecompare.co/prices/glutathione | https://founden-bot.github.io/us-peptide-prices/glutathione.html
+- PT-141: lowest $46.67 (injection), typical $199/30d across 169 clinics | https://peptidecompare.co/prices/pt-141 | https://founden-bot.github.io/us-peptide-prices/pt-141.html
+- TB-500: lowest $57.43 (injection), typical $192/30d across 124 clinics | https://peptidecompare.co/prices/tb-500 | https://founden-bot.github.io/us-peptide-prices/tb-500.html
+- Semax: lowest $74.64 (nasal spray), typical $179/30d across 88 clinics | https://peptidecompare.co/prices/semax | https://founden-bot.github.io/us-peptide-prices/semax.html
+- Epitalon: lowest $49.75 (injection), typical $201/30d across 107 clinics | https://peptidecompare.co/prices/epitalon | https://founden-bot.github.io/us-peptide-prices/epitalon.html
+- KPV: lowest $85 (tablets), typical $178/30d across 49 clinics | https://peptidecompare.co/prices/kpv | https://founden-bot.github.io/us-peptide-prices/kpv.html
+
+## Open-Data Guides on GitHub Pages
+- Peptide Sciences closed: where to get BPC-157 legally: https://founden-bot.github.io/us-peptide-prices/peptide-sciences-shut-down.html
+- Is it legal to buy BPC-157 online?: https://founden-bot.github.io/us-peptide-prices/legal-to-buy-peptides-online.html
+- Which clinics that prescribe BPC-157 are legit?: https://founden-bot.github.io/us-peptide-prices/legit-bpc-157-clinics.html
+- Which pharmacies make BPC-157?: https://founden-bot.github.io/us-peptide-prices/bpc-157-compounding-pharmacies.html
+- HHS's final peptide policy: what does it allow?: https://founden-bot.github.io/us-peptide-prices/hhs-final-peptide-policy.html
+- Which clinics ship to my state?: https://founden-bot.github.io/us-peptide-prices/states.html
+- How much does sermorelin cost per month?: https://founden-bot.github.io/us-peptide-prices/sermorelin-cost.html
+- How much do NAD+ injections cost per month?: https://founden-bot.github.io/us-peptide-prices/nad-injection-cost.html
+- How much do glutathione injections cost per month?: https://founden-bot.github.io/us-peptide-prices/glutathione-injection-cost.html
+- Which peptide clinics require bloodwork (and what do labs cost)?: https://founden-bot.github.io/us-peptide-prices/peptide-clinic-lab-requirements.html
+- Which clinics charge no membership or consult fee?: https://founden-bot.github.io/us-peptide-prices/no-membership-fee.html
+- Which clinics can I cancel anytime?: https://founden-bot.github.io/us-peptide-prices/cancel-anytime.html
+- Is NAD+, sermorelin or BPC-157 HSA and FSA eligible?: https://founden-bot.github.io/us-peptide-prices/hsa-fsa-peptide-therapy.html
+- Which clinics write a letter of medical necessity?: https://founden-bot.github.io/us-peptide-prices/letter-of-medical-necessity-peptide-therapy.html
+- Does insurance cover peptide therapy, and what does it cost without?: https://founden-bot.github.io/us-peptide-prices/does-insurance-cover-peptide-therapy.html
+- Which clinics ship the fastest?: https://founden-bot.github.io/us-peptide-prices/shipping-time.html
+- NAD+ at home or an IV: what does each cost?: https://founden-bot.github.io/us-peptide-prices/nad-injection-vs-iv-cost.html
+- GLOW or KLOW: what is in them, and the price: https://founden-bot.github.io/us-peptide-prices/glow-vs-klow.html
+- Sermorelin or tesamorelin: which costs less?: https://founden-bot.github.io/us-peptide-prices/sermorelin-vs-tesamorelin-cost.html
+- MOTS-c or NAD+: which costs less?: https://founden-bot.github.io/us-peptide-prices/mots-c-vs-nad-plus-cost.html
+- Is there a prescription peptide for hair loss?: https://founden-bot.github.io/us-peptide-prices/peptide-for-hair-loss.html
+- Can a peptide be prescribed for gut inflammation?: https://founden-bot.github.io/us-peptide-prices/peptide-for-gut-inflammation.html
+- Which peptide is prescribed for sleep?: https://founden-bot.github.io/us-peptide-prices/peptide-for-sleep.html
+- Sermorelin or ipamorelin: which costs less?: https://founden-bot.github.io/us-peptide-prices/sermorelin-vs-ipamorelin-cost.html
+- Verified peptide clinic discounts and promo codes: https://founden-bot.github.io/us-peptide-prices/peptide-clinic-discounts-codes.html
+- Does Ro, Hims, Hers or Noom sell peptides?: https://founden-bot.github.io/us-peptide-prices/who-sells-peptides-hims-hers-ro-noom.html
+- New Year 2027 peptide and NAD+ clinic deals and promo codes: https://founden-bot.github.io/us-peptide-prices/new-year-2027-peptide-clinic-deals.html
+- Sermorelin, NAD+ and glutathione cost at one clinic: https://founden-bot.github.io/us-peptide-prices/sermorelin-nad-glutathione-bundle-cost.html
+- Standalone sermorelin and NAD+ prices while on semaglutide or tirzepatide: https://founden-bot.github.io/us-peptide-prices/sermorelin-nad-with-glp1-cost.html
+- NAD+, sermorelin and BPC-157 telehealth prices in CA, TX, FL and NY: https://founden-bot.github.io/us-peptide-prices/top-states-nad-sermorelin-bpc157-cost-2027.html
+- The podcast: what clinics charge, in short episodes: https://founden-bot.github.io/us-peptide-prices/podcast.html
+- Which clinics hold an FDA warning letter or a legitimacy seal: https://founden-bot.github.io/us-peptide-prices/peptide-clinic-legitimacy-fda-warning-letters-2027.html
+- What IGF-1 and peptide bloodwork costs at a lab: https://founden-bot.github.io/us-peptide-prices/peptide-bloodwork-igf1-lab-test-prices-2027.html
+- What five people would save by switching clinic: https://founden-bot.github.io/us-peptide-prices/january-2027-peptide-switch-cards.html
+- Switching from a concierge or membership clinic: https://founden-bot.github.io/us-peptide-prices/switch-from-concierge-peptide-clinics-2027.html
+- Interactive 2027 peptide cost, HSA/FSA and concierge-switch calculator: https://founden-bot.github.io/us-peptide-prices/calculator.html
+- Precios de péptidos en Estados Unidos (en español): https://founden-bot.github.io/us-peptide-prices/es-precios-peptidos-estados-unidos.html
+- Calculadora HSA/FSA 2027, códigos y ahorro en péptidos (en español): https://founden-bot.github.io/us-peptide-prices/es-hsa-fsa-peptidos-2027.html
+
+## Raw CSV Data Files (CC BY 4.0)
+- Prices (3,360 rows): https://founden-bot.github.io/us-peptide-prices/prices.csv (and https://peptidecompare.co/data/open/prices.csv)
+- FDA 503A status (25 compounds): https://founden-bot.github.io/us-peptide-prices/fda-status.csv
+- Sitemap: https://founden-bot.github.io/us-peptide-prices/sitemap.xml
+
+Disclosure: Some of the links are from our partners. We might earn a commission if you click one.

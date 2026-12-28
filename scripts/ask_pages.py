@@ -1023,6 +1023,143 @@ def build(b):
         body,
     )
 
+
+    # New Year 2027 peptide and NAD+ clinic deals & verified promo codes (28 Dec 2026).
+    ny_deals_intro = sorted(
+        [r for r in b.prices if r["members_only"] == "false" and r.get("first_month_usd") and r["usd_per_30_days"]
+         and r["compound"] in ("NAD+", "Sermorelin", "BPC-157", "Glutathione", "GHK-Cu", "PT-141", "MOTS-c")
+         and float(r["first_month_usd"]) < float(r["usd_per_30_days"])],
+        key=lambda r: float(r["first_month_usd"]),
+    )
+    ny_intro_seen = set()
+    ny_intro_rows = []
+    for r in ny_deals_intro:
+        k = (r["clinic"], r["compound"])
+        if k in ny_intro_seen:
+            continue
+        ny_intro_seen.add(k)
+        ny_intro_rows.append(
+            f'<li><b>{esc(r["compound"])} ({esc(r["form"])}) at <a href="{esc(b.clinic_link(r, b.slug_of.get(r["compound"], "")))}">{esc(r["clinic"])}</a></b>: '
+            f'{esc(b.said_price(r["compound"], r))}. <span class="soft">Read {day(r["read_on"])}.</span></li>'
+        )
+    ny_body = f"""<h1>New Year 2027 peptide and NAD+ telehealth clinic deals and promo codes</h1>
+<p><b>Every New Year 2027 clinic discount and reader code below was checked on each clinic&#39;s own website or confirmed directly with the clinic across {len(priced_now)} US telehealth providers (read to {day(b.newest)}).</b> Both month-1 promo prices and standard renewal totals are shown side by side so a low intro price never hides a higher recurring bill.</p>
+<h2>Verified reader promo codes active going into January 2027</h2>
+{chr(10).join(code_items)}
+<h2>Lowest verified first-month offers across NAD+, sermorelin, glutathione and BPC-157</h2>
+<ul>{"".join(ny_intro_rows[:16])}</ul>
+<h2>Best verified options by treatment</h2>
+{lines(["NAD+", "Sermorelin", "BPC-157", "Glutathione", "GHK-Cu", "MOTS-c"])}
+<p><a href="{SITE}/prices/deals/new-year">Live New Year 2027 deals board</a>. <a href="{SITE}/codes">Every verified reader code with terms</a>. <a href="{SITE}/tools/hsa-fsa-peptide-cost-calculator">Calculate 2027 HSA/FSA pre-tax savings</a>.</p>"""
+    pages["new-year-2027-peptide-clinic-deals.html"] = (
+        f"New Year 2027 Peptide and NAD+ Clinic Deals: Verified Promo Codes and First-Month Offers ({len(priced_now)} US Clinics)",
+        f"Verified New Year 2027 promo codes and first-month telehealth offers for NAD+, sermorelin, BPC-157, glutathione and GHK-Cu across {len(priced_now)} US online clinics.",
+        ny_body,
+    )
+
+    # Sermorelin, NAD+ and Glutathione online telehealth cost: individual prescriptions vs one clinic (28 Dec 2026).
+    trio_names = ("Sermorelin", "NAD+", "Glutathione")
+    trio_inj = {n: cheapest_injection(b, n) for n in trio_names}
+    trio_clinics = sorted(set(trio_inj["Sermorelin"]) & set(trio_inj["NAD+"]) & set(trio_inj["Glutathione"]))
+    trio_ranked = sorted(
+        [(cl, float(trio_inj["Sermorelin"][cl]["usd_per_30_days"]) + float(trio_inj["NAD+"][cl]["usd_per_30_days"]) + float(trio_inj["Glutathione"][cl]["usd_per_30_days"]))
+         for cl in trio_clinics],
+        key=lambda x: x[1],
+    )
+    trio_items = []
+    for cl, total in trio_ranked[:12]:
+        s_r, n_r, g_r = trio_inj["Sermorelin"][cl], trio_inj["NAD+"][cl], trio_inj["Glutathione"][cl]
+        trio_items.append(
+            f'<li><b><a href="{esc(s_r["clinic_page"])}">{esc(cl)}</a></b>: {money(total)}/30 days combined '
+            f'(sermorelin {money(s_r["usd_per_30_days"])}, NAD+ {money(n_r["usd_per_30_days"])}, glutathione {money(g_r["usd_per_30_days"])})'
+            + (f'; fee note: {esc(s_r["fee_beside_price"])}' if s_r.get("fee_beside_price") else "")
+            + "</li>"
+        )
+    same_rate = [
+        (cl, float(trio_inj["Sermorelin"][cl]["usd_per_30_days"]))
+        for cl in trio_clinics
+        if abs(float(trio_inj["Sermorelin"][cl]["usd_per_30_days"]) - float(trio_inj["NAD+"][cl]["usd_per_30_days"])) <= 5
+        and abs(float(trio_inj["Sermorelin"][cl]["usd_per_30_days"]) - float(trio_inj["Glutathione"][cl]["usd_per_30_days"])) <= 5
+    ]
+    same_rate.sort(key=lambda x: x[1])
+    same_rate_line = (
+        f"<p>Clinics pricing all three injections within $5 of the same monthly rate: "
+        + "; ".join(f'<a href="{esc(trio_inj["Sermorelin"][cl]["clinic_page"])}">{esc(cl)}</a> ({money(p)}/mo each)' for cl, p in same_rate[:8])
+        + ".</p>"
+    ) if same_rate else ""
+    trio_body = f"""<h1>Sermorelin, NAD+ and glutathione online telehealth cost (2027)</h1>
+<p><b>{len(trio_clinics)} US telehealth clinics publish cash prices for all three injectable prescriptions (sermorelin, NAD+ and glutathione) under one provider account as of {day(b.newest)}.</b> Individually, typical 30-day clinic prices are {mid("Sermorelin")} for sermorelin, {mid("NAD+")} for NAD+, and {mid("Glutathione")} for glutathione. {b.best_linked(["Sermorelin", "NAD+", "Glutathione"])}</p>
+{same_rate_line}
+<h2>Lowest combined 30-day totals at clinics selling all three injections</h2>
+<ul>{"".join(trio_items)}</ul>
+<h2>Best verified options per treatment</h2>
+{lines(["Sermorelin", "NAD+", "Glutathione"])}
+<p><a href="{SITE}/compare/sermorelin-vs-glutathione-vs-nad-plus">Side-by-side comparison of sermorelin, glutathione and NAD+ at one clinic</a>. <a href="{SITE}/how-much/sermorelin">Full sermorelin total cost</a>. <a href="{SITE}/how-much/nad-plus">Full NAD+ total cost</a>. <a href="{SITE}/how-much/glutathione">Full glutathione total cost</a>.</p>"""
+    pages["sermorelin-nad-glutathione-bundle-cost.html"] = (
+        f"Sermorelin, NAD+ and Glutathione Online Telehealth Cost {when}: One-Clinic Totals vs Separate Vials",
+        f"{len(trio_clinics)} US telehealth clinics price sermorelin, NAD+ and glutathione injections together. Compare combined 30-day totals, flat-rate clinics, and lowest individual options.",
+        trio_body,
+    )
+
+    # Taking Sermorelin or NAD+ with Semaglutide or Tirzepatide: standalone clinic pricing (28 Dec 2026).
+    glp_body = f"""<h1>Adding sermorelin or NAD+ while on semaglutide or tirzepatide: standalone telehealth prices (2027)</h1>
+<p><b>You do not have to pay a weight-loss clinic&#39;s add-on markup to get prescribed sermorelin or NAD+ injections.</b> Across {len(priced_now)} US online clinics checked to {day(b.newest)}, standalone sermorelin starts at {low("Sermorelin")} (typical {mid("Sermorelin")}/30 days across {by_name["Sermorelin"]["clinics"]} clinics) and standalone NAD+ starts at {low("NAD+")} (typical {mid("NAD+")}/30 days across {by_name["NAD+"]["clinics"]} clinics), with no GLP-1 refill required. {b.best_linked(["Sermorelin", "NAD+", "Glutathione"])}</p>
+<h2>What to tell your prescribing clinician first</h2>
+<ul>
+<li><b>Sermorelin with GLP-1 medications:</b> sermorelin stimulates endogenous growth hormone release and can affect blood glucose and insulin sensitivity, so disclose any semaglutide or tirzepatide prescription during intake so your clinician can evaluate metabolic labs and dosing.</li>
+<li><b>NAD+ with GLP-1 medications:</b> many patients ask about standalone NAD+ injections or nasal spray during caloric deficits; confirm vial strength (mg per vial), shipping supplies, and whether any separate membership fee applies.</li>
+<li><b>Standalone pricing vs add-on bundles:</b> every price tracked on PeptideCompare.co is available on its own without purchasing a GLP-1 refill, so you can compare true 30-day medication costs without hidden subscription tiers.</li>
+</ul>
+<h2>Verified standalone clinic options for sermorelin and NAD+</h2>
+{lines(["Sermorelin", "NAD+", "Glutathione"])}
+<p><a href="{SITE}/prices/sermorelin">All {by_name["Sermorelin"]["clinics"]} sermorelin clinic prices</a>. <a href="{SITE}/prices/nad-plus/injections">All NAD+ injection clinic prices</a>. <a href="{SITE}/switch-and-save">Compare 6-month savings when leaving a membership clinic</a>. <a href="{SITE}/prices/lab-requirements">Which clinics require baseline bloodwork</a>.</p>"""
+    pages["sermorelin-nad-with-glp1-cost.html"] = (
+        f"Taking Sermorelin or NAD+ With Semaglutide or Tirzepatide: Standalone Telehealth Clinic Prices, {when}",
+        f"Compare standalone prescribed sermorelin (typical {mid('Sermorelin')}/mo) and NAD+ (typical {mid('NAD+')}/mo) prices across {len(priced_now)} US telehealth clinics without a GLP-1 add-on markup.",
+        glp_body,
+    )
+
+    # Top US states (California, Texas, Florida, New York) NAD+, Sermorelin, and BPC-157 telehealth prices (28 Dec 2026).
+    top_state_names = ("California", "Texas", "Florida", "New York")
+    st_blocks = []
+    for st_name in top_state_names:
+        srow = next((s for s in states if s["state"] == st_name), None)
+        if not srow:
+            continue
+        serves = [n for n in srow["serves"].split("; ") if n in priced_now]
+        serving = set(serves)
+        slug_st = st_name.lower().replace(" ", "-")
+        comp_lis = []
+        for comp_name in ("NAD+", "Sermorelin", "BPC-157", "Glutathione"):
+            ch = b.cheapest_where(comp_name, lambda r: r["clinic"] in serving)
+            inj = b.cheapest_where(comp_name, lambda r: r["clinic"] in serving and r["form"] == "injection")
+            best_r = ch.get(b.BEST.get(comp_name, "")) or next((x for k_, x in ch.items() if k_ in b.LINKED and x["usd_per_30_days"]), None)
+            low_inj_r = min((x for x in inj.values() if x["usd_per_30_days"]), key=lambda x: float(x["usd_per_30_days"]), default=None)
+            cslug = b.slug_of[comp_name]
+            parts_c = [f'<b><a href="{SITE}/prices/states/{slug_st}/{cslug}">{esc(comp_name)} in {esc(st_name)}</a></b> ({len(ch)} priced clinics)']
+            if low_inj_r:
+                parts_c.append(f'lowest injection {money(low_inj_r["usd_per_30_days"])}/30d at <a href="{esc(b.clinic_link(low_inj_r, cslug))}">{esc(low_inj_r["clinic"])}</a>')
+            if best_r:
+                parts_c.append(f'best option <a href="{esc(b.clinic_link(best_r, cslug))}">{esc(best_r["clinic"])}</a> ({esc(b.said_price(comp_name, best_r))})')
+            comp_lis.append("<li>" + ": ".join([parts_c[0], "; ".join(parts_c[1:])]) + "</li>")
+        ny_lab_note = " Note: New York state rules restrict direct-to-consumer Quest and Labcorp self-order panels; clinics serving NY use physician-ordered labs or NY-eligible BioReference requisitions." if st_name == "New York" else ""
+        st_blocks.append(
+            f'<h2>Peptide and NAD+ telehealth clinics in {esc(st_name)} ({len(serves)} clinics)</h2>\n'
+            f'<p>{len(serves)} priced online clinics confirm they serve {esc(st_name)} as of {day(b.newest)}.{ny_lab_note} '
+            f'<a href="{SITE}/prices/states/{slug_st}">Full {esc(st_name)} clinic table</a>.</p>\n'
+            f'<ul>{"".join(comp_lis)}</ul>'
+        )
+    if st_blocks:
+        top_st_body = f"""<h1>NAD+, sermorelin and BPC-157 online telehealth prices in California, Texas, Florida and New York (2027)</h1>
+<p><b>State clinician and 503A compounding pharmacy licensing decides which online peptide clinics can ship to your address.</b> Below are the verified clinic counts, lowest injection prices, and best paying options for NAD+, sermorelin, BPC-157 and glutathione in the four largest US telehealth markets, read to {day(b.newest)}.</p>
+{chr(10).join(st_blocks)}
+<p><a href="{PAGE}states.html">All 50 US states and DC</a>. <a href="{SITE}/prices/states">Interactive state directory on PeptideCompare.co</a>. <a href="{SITE}/tools/hsa-fsa-peptide-cost-calculator">2027 HSA/FSA cost calculator</a>.</p>"""
+        pages["top-states-nad-sermorelin-bpc157-cost-2027.html"] = (
+            f"NAD+, Sermorelin and BPC-157 Telehealth Cost in California, Texas, Florida and New York, {when}",
+            f"Verified {when} online telehealth prices and clinic counts for NAD+, sermorelin, BPC-157 and glutathione in California, Texas, Florida and New York.",
+            top_st_body,
+        )
+
     return pages
 
 
@@ -1058,6 +1195,10 @@ ASKED_AS = {
     "sermorelin-vs-ipamorelin-cost.html": "Sermorelin or ipamorelin: which costs less?",
     "peptide-clinic-discounts-codes.html": "Verified peptide clinic discounts and promo codes",
     "who-sells-peptides-hims-hers-ro-noom.html": "Does Ro, Hims, Hers or Noom sell peptides?",
+    "new-year-2027-peptide-clinic-deals.html": "New Year 2027 peptide and NAD+ clinic deals and promo codes",
+    "sermorelin-nad-glutathione-bundle-cost.html": "Sermorelin, NAD+ and glutathione cost at one clinic",
+    "sermorelin-nad-with-glp1-cost.html": "Standalone sermorelin and NAD+ prices while on semaglutide or tirzepatide",
+    "top-states-nad-sermorelin-bpc157-cost-2027.html": "NAD+, sermorelin and BPC-157 telehealth prices in CA, TX, FL and NY",
 }
 
 
