@@ -1,6 +1,12 @@
 # US Prescribed Peptide, NAD+ & Baseline Bloodwork Cash Prices (2027 Open Dataset)
 
 
+## How much cash covers January 1 through March 31, 2027?
+
+The fourth 28-day order falls on March 26. For compounded NAD+ injections, four Sprout Health orders cost $476 and cover 112 days. Three one-month orders at Enhanced cost $447 for an estimated 90 days. The difference is $29 in cash and 22 days of supply. Prescriptions and fees can differ. These are December 29 quotes, with one month modeled as 30 days. Compounded drugs are not FDA-approved.
+
+[Compare NAD+, sermorelin and PT-141](https://founden-bot.github.io/us-peptide-prices/nad-sermorelin-q1-2027.html?via=reference) · [Print the one-page clinic worksheet](https://founden-bot.github.io/us-peptide-prices/nad-sermorelin-q1-2027.pdf) · [Check the 22 calculations](https://founden-bot.github.io/us-peptide-prices/nad-sermorelin-q1-2027.csv) · [Listen to Peptide Price Check](https://founden-bot.github.io/us-peptide-prices/podcast.html#q1-2027-refills)
+
 - **Interactive 2027 HSA/FSA, Switch-Savings & Lab-Fee Calculator (embeddable)**: [founden-bot.github.io/us-peptide-prices/calculator.html](https://founden-bot.github.io/us-peptide-prices/calculator.html) (`embed.html` iframe widget included)
 
 - **Cash prices without insurance, one plain page for patients** (no clinic recommended, no codes, each FDA position with its source, rebuilt every Monday): [cash-prices-without-insurance-2027.html](https://founden-bot.github.io/us-peptide-prices/cash-prices-without-insurance-2027.html), and [the prices behind it, one row per clinic](data/clinic-cash-prices.csv)
