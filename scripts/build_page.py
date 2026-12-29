@@ -22,6 +22,7 @@ from collections import defaultdict
 
 import ask_pages
 import patient_benchmark
+import reader_links
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://peptidecompare.co"
@@ -984,13 +985,13 @@ os.makedirs(out, exist_ok=True)
 # Pages in docs/ that no script writes: (file, what the front page calls it, the day it was last changed). The front page and the sitemap name them
 # from here. (26 Dec 2026: they had been typed into the two built files, which the Monday rebuild writes over.)
 BY_HAND = [(f, words, on) for f, words, on in (
-    ("nad-sermorelin-q1-2027.html", "Q1 2027 NAD+ and sermorelin order calendar and PT-141 prepayment worksheet", "2026-12-29"),
+    (reader_links.WORKSHEET, "Q1 2027 NAD+ and sermorelin order calendar and PT-141 prepayment worksheet", "2026-12-29"),
     ("podcast.html", "The podcast: what clinics charge, in short episodes", "2026-12-29"),
     ("peptide-clinic-legitimacy-fda-warning-letters-2027.html", "Which clinics hold an FDA warning letter or a legitimacy seal", "2026-12-27"),
     ("peptide-bloodwork-igf1-lab-test-prices-2027.html", "What IGF-1 and peptide bloodwork costs at a lab", "2026-12-26"),
-    ("january-2027-peptide-switch-cards.html", "What five people would save by switching clinic", "2026-12-27"),
-    ("switch-from-concierge-peptide-clinics-2027.html", "Switching from a concierge or membership clinic", "2026-12-27"),
-    ("calculator.html", "Interactive 2027 peptide cost, HSA/FSA and concierge-switch calculator", "2026-12-28"),
+    ("january-2027-peptide-switch-cards.html", "What five people would save by switching clinic", "2026-12-29"),
+    ("switch-from-concierge-peptide-clinics-2027.html", "Switching from a concierge or membership clinic", "2026-12-29"),
+    ("calculator.html", "Interactive 2027 peptide cost, HSA/FSA and concierge-switch calculator", "2026-12-29"),
     ("es-precios-peptidos-estados-unidos.html", "Precios de péptidos en Estados Unidos (en español)", "2026-12-25"),
     ("es-hsa-fsa-peptidos-2027.html", "Calculadora HSA/FSA 2027, códigos y ahorro en péptidos (en español)", "2026-12-28"),
 ) if os.path.exists(os.path.join(out, f))]
@@ -1070,7 +1071,11 @@ def code_links(body):
     return CODE_SAID.sub(link, body)
 
 
+# One route to the dated worksheet, even after the weekly price refresh.
+worksheet_live = any(f == reader_links.WORKSHEET for f, _, _ in BY_HAND)
 for name, body in written.items():
+    if name.endswith(".html"):
+        body = reader_links.finish(name, code_links(body), SITE, PAGE, REPO, RAW, worksheet_live)
     with open(os.path.join(out, name), "w", encoding="utf-8") as f:
-        f.write(code_links(body) if name.endswith(".html") else body)
+        f.write(body)
 print(f"{len(prices)} prices, {clinic_count} clinics, {len(form_rows)} form rows, {len(questions)} questions; read {oldest} to {newest}")
