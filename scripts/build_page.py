@@ -1017,6 +1017,7 @@ BY_HAND = [(f, words, on) for f, words, on in (
     ("calculator.html", "Interactive 2027 peptide cost, HSA/FSA and concierge-switch calculator", "2026-12-29"),
     ("es-precios-peptidos-estados-unidos.html", "Precios de péptidos en Estados Unidos (en español)", "2026-12-25"),
     ("es-hsa-fsa-peptidos-2027.html", "Calculadora HSA/FSA 2027, códigos y ahorro en péptidos (en español)", "2026-12-28"),
+    ("clinic-bill-check.html", "Can I pay one month at a time? A private clinic bill calculator", "2026-12-30"),
 ) if os.path.exists(os.path.join(out, f))]
 by_hand_list = '<h3>Longer reads</h3>\n<ul class="links small">' + "".join(f'<li><a href="{PAGE}{f}">{esc(w)}</a></li>' for f, w, _ in ((patient_benchmark.FILE, "What each treatment costs without insurance, and what the FDA says", None), *BY_HAND)) + "</ul>\n" if BY_HAND else ""
 llms_lines = [

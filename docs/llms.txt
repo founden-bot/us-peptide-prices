@@ -72,6 +72,7 @@
 ## Raw CSV Data Files (CC BY 4.0)
 - Prices (3,360 rows): https://founden-bot.github.io/us-peptide-prices/prices.csv (and https://peptidecompare.co/data/open/prices.csv)
 - FDA 503A status (25 compounds): https://founden-bot.github.io/us-peptide-prices/fda-status.csv
+- Can I pay one month at a time? A private clinic bill calculator: https://founden-bot.github.io/us-peptide-prices/clinic-bill-check.html
 - Sitemap: https://founden-bot.github.io/us-peptide-prices/sitemap.xml
 
 Disclosure: Some of the links are from our partners. We might earn a commission if you click one.
