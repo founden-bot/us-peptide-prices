@@ -333,7 +333,7 @@ footer strong {display:block;color:var(--ink);margin-bottom:5px}
 <button class="utility" id="save" type="button"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save offline</button>
 </header>
 <h1>Can I pay one month at a time?</h1>
-<p class="intro">Check what two US clinic plans charge up front and how much you commit to when you sign up.</p>
+<p class="intro">Compare the first bill and minimum cost of two US clinic plans. Your entries stay on this device.</p>
 <noscript>Turn on JavaScript to calculate, or use the clinic comparison below.</noscript>
 <section class="panel" aria-label="Compare clinic offers">
 <div class="bar" id="example">
@@ -371,7 +371,7 @@ footer strong {display:block;color:var(--ink);margin-bottom:5px}
 <section class="notes">
 <h2>Before paying</h2>
 <p>Ask the clinic, “What will you charge on my first bill, when is the next payment, and if I stop after the first month, what do I still owe?” Check cancellation deadlines and refund terms separately.</p>
-<div id="source"><p>The clinic’s NAD+ injection price list on Dec 30, 2026 showed $99 a month billed at $1,188 annually or $149 billed monthly. The example uses those list prices before promotions or separate charges.</p></div>
+<div id="source"><p>On Dec 30, 2026, Lttl listed NAD+ injections at $99 a month billed at $1,188 annually or $149 billed monthly. The example uses those list prices before promotions or separate charges.</p></div>
 <details><summary>How the totals work</summary>
 <p>The regular plan bill is the rate times the number of periods per payment, unless you enter an exact bill. Each payment includes the extra fee per bill. Only the first payment adds one-time fees and subtracts the discount.</p>
 <p>The minimum counts whole bills needed to cover the required term, starting with the first. It assumes no partial refunds. A year compares 12 calendar months or 13 four-week periods (52 weeks), at the same rates. That comparison appears only when both plans fit the full window exactly by billing interval and the initial term fits within it.</p>
@@ -446,6 +446,17 @@ if (typeof module!=="undefined" && module.exports) module.exports={priceOf,perio
   ];
   const sample=JSON.parse(get("sample").textContent);
   const saved=JSON.parse(get("saved").textContent);
+  // Recognize a public listing only. No raw address, referrer or form data is copied.
+  if(location.protocol==="https:" && location.hostname==="founden-bot.github.io") {
+    const listing=new URLSearchParams(location.search).get("via");
+    if(listing==="ignlab" || document.referrer.startsWith("https://launch.ignlab.net/")) {
+      for (const link of document.querySelectorAll("a[href]")) {
+        const url=new URL(link.href);
+        url.searchParams.set("utm_source","ignlab");
+        link.href=url.href;
+      }
+    }
+  }
   // Capture the clean standalone document, before populating any form fields.
   const template=document.documentElement.cloneNode(true);
   let blocks=false, example=false;
