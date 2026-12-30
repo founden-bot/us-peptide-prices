@@ -47,7 +47,7 @@ def load(site, source=None):
             assert len(ids) <= 2 and all(0 <= i < len(t["clinics"]) for i in ids)
         for c in t["clinics"]:
             assert set(c) == {"name", "product", "path"}
-            assert re.fullmatch("/clinics/[a-z0-9-]+/" + t["slug"], c["path"])
+            assert re.fullmatch("/clinics/[a-z0-9-]+/" + t["slug"] + r"#price-[a-z0-9-]+", c["path"])
     return feed
 
 
