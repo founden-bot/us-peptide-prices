@@ -23,6 +23,7 @@ from collections import defaultdict
 import ask_pages
 import patient_benchmark
 import reader_links
+import clinic_finder
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://peptidecompare.co"
@@ -192,7 +193,7 @@ def shell(title, description, url, body, data=None):
 {body}
 </main>
 <footer class="small soft">
-<p>Compiled by <a href="{SITE}">PeptideCompare.co</a>, a price comparison for prescribed peptides and NAD+. It earns a referral fee from some of the clinics it lists; the lowest and middle prices here count every clinic the same way.</p>
+<p>Compiled by <a href="{SITE}">PeptideCompare.co</a>, a price comparison for prescribed peptides and NAD+. Some of the links are from our partners. We might earn a commission if you click one.</p>
 <p>These are prescription treatments: a licensed clinician decides whether one is right for you. Compounded medicines are not FDA-approved. Nothing here is medical advice.</p>
 <p>Data under <a href="{REPO}/blob/main/LICENSE">CC BY 4.0</a>. <a href="{REPO}">Files and history on GitHub</a>. {esc(day(newest))}.</p>
 </footer>
@@ -981,6 +982,16 @@ own_pages.update(patient_benchmark.build(types.SimpleNamespace(**globals())))
 own_pages.update({f: (t, d, f"{body}\n{ask_pages.foot(sys.modules[__name__], asked_pages, f)}\n<p><a href=\"{PAGE}\">All treatments, and how the prices were read</a></p>") for f, (t, d, body) in asked_pages.items()})
 
 out = os.path.join(ROOT, "docs")
+# The treatment and state decision comes only from the public product feed.
+# When the feed cannot be read, the previous page falls back to live comparisons after nine days.
+try:
+    finder = clinic_finder.load(SITE, os.environ.get("CLINIC_FINDER_JSON"))
+    own_pages[clinic_finder.FILE] = clinic_finder.render(finder, SITE, day)
+except (ValueError, KeyError, TypeError, OSError, AssertionError) as err:
+    if not os.path.isfile(os.path.join(out, clinic_finder.FILE)):
+        raise
+    print("Clinic finder unavailable, left existing page in place:", type(err).__name__)
+    finder = None
 os.makedirs(out, exist_ok=True)
 # Pages in docs/ that no script writes: (file, what the front page calls it, the day it was last changed). The front page and the sitemap name them
 # from here. (26 Dec 2026: they had been typed into the two built files, which the Monday rebuild writes over.)
@@ -1002,6 +1013,7 @@ llms_lines = [
     f"> Open CC BY 4.0 price dataset and buyer reference published by PeptideCompare.co ({SITE}), covering {len(prices):,} verified cash prices across {clinic_count} US online telehealth clinics and {len(fda_rows)} compounds with FDA 503A compounding status. Checked to {day(newest)}. Research-use-only vendors excluded.",
     f"",
     f"## Canonical Website & Live Tools",
+    f"- Find a clinic for your treatment and state: {PAGE}{clinic_finder.FILE}",
     f"- Main comparison board: {SITE}/prices",
     f"- 2027 HSA/FSA peptide cost calculator: {SITE}/tools/hsa-fsa-peptide-cost-calculator",
     f"- 6-month concierge clinic switch calculator: {SITE}/switch-and-save",
@@ -1076,6 +1088,11 @@ worksheet_live = any(f == reader_links.WORKSHEET for f, _, _ in BY_HAND)
 for name, body in written.items():
     if name.endswith(".html"):
         body = reader_links.finish(name, code_links(body), SITE, PAGE, REPO, RAW, worksheet_live)
+        body = clinic_finder.entry(name, body, PAGE)
+        if name == clinic_finder.FILE:
+            body = body.replace("</style>", clinic_finder.CSS + "</style>", 1)
+    if name == "sitemap.xml":
+        body = clinic_finder.index(body, PAGE, (finder or {}).get("checked"))
     with open(os.path.join(out, name), "w", encoding="utf-8") as f:
         f.write(body)
 print(f"{len(prices)} prices, {clinic_count} clinics, {len(form_rows)} form rows, {len(questions)} questions; read {oldest} to {newest}")

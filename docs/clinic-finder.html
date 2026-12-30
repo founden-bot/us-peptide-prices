@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find a US clinic by treatment and state</title>
+<meta name="description" content="Choose your state to see online clinics that list a prescription treatment there. Check the product, price and fees on the clinic’s comparison page.">
+<link rel="canonical" href="https://founden-bot.github.io/us-peptide-prices/clinic-finder.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EBEBEC'/%3E%3Cg fill='%23141416'%3E%3Cpolygon points='29.75,18.5 29.75,54.5 14.16,45.5 14.16,27.5'/%3E%3Cpolygon points='34.25,9.5 49.84,18.5 49.84,36.5 34.25,45.5'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:title" content="Find a US clinic by treatment and state">
+<meta property="og:description" content="Choose your state to see online clinics that list a prescription treatment there. Check the product, price and fees on the clinic’s comparison page.">
+<meta property="og:url" content="https://founden-bot.github.io/us-peptide-prices/clinic-finder.html">
+<meta property="og:type" content="website">
+<style>
+:root{--ink:#141416;--soft:#52525B;--line:#E4E4E7;--fill:#F4F4F5}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding-top:24px;padding-bottom:8px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:24px 0 12px}
+h2{font-size:22px;line-height:1.3;letter-spacing:-.01em;margin:44px 0 8px}
+h3{font-size:17px;line-height:1.4;margin:24px 0 4px}
+p{margin:0 0 12px}
+p,li{overflow-wrap:break-word}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-color:#A1A1AA}
+a:hover{text-decoration-color:var(--ink)}
+.soft{color:var(--soft)}
+.small{font-size:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:500;color:var(--soft);font-size:13px;text-align:right;padding:10px 8px;background:var(--fill);vertical-align:bottom}
+td{padding:10px 8px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:14px}
+th:last-child,td:last-child{padding-right:14px}
+td:first-child a{font-weight:600}
+td .soft{display:block;font-size:13px;line-height:1.4}
+td a.note{font-weight:400;color:var(--soft);text-decoration:none}
+td a.note:hover{text-decoration:underline}
+ul.links{list-style:none;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:6px 16px}
+.jump{display:flex;flex-wrap:wrap;gap:4px 12px;margin:16px 0}
+.clinic{padding:12px 0;border-top:1px solid var(--line)}
+.clinic a{font-weight:600}
+footer{margin-top:48px;padding-top:20px;padding-bottom:48px;border-top:1px solid var(--line)}
+@media(max-width:420px){h1{font-size:26px}table{font-size:14px}th,td{padding-left:6px;padding-right:6px}}
+
+.finder button,.finder summary{font:inherit;cursor:pointer;background:white;color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:8px 14px;min-height:44px}
+.finder button:hover,.finder summary:hover,.match:hover{background:var(--fill)}
+.finder button[aria-pressed=true]{color:white;background:var(--ink)}
+.finder button:focus-visible,.finder summary:focus-visible,.match:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.finder .choices{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.finder details{max-width:100%}
+.finder summary{border-radius:12px;font-weight:600}
+.finder .regions{padding:6px;max-height:232px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:4px}
+.finder .regions button{border-radius:10px;font-size:15px;text-align:left;padding:6px 9px}
+.finder h2{margin:22px 0 10px;font-size:19px}
+.match{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px;margin:8px 0;text-decoration:none}
+.match .name{display:block;font-weight:650;font-size:18px}
+.match .logo{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--fill);font-weight:600}
+.match img{background:white;border-radius:10px;object-fit:contain}
+.match .copy{min-width:0;overflow-wrap:anywhere}
+.match .go{display:block;font-size:14px;text-decoration:underline;text-underline-offset:3px;margin-top:3px}
+.finder .full{display:inline-block;padding:10px 0;min-height:44px}
+.finder [hidden]{display:none}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://peptidecompare.co"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#EBEBEC"/><g fill="#141416" stroke="#141416" stroke-width="3" stroke-linejoin="round"><polygon points="29.75,18.50 29.75,54.50 14.16,45.50 14.16,27.50"/><polygon points="34.25,9.50 49.84,18.50 49.84,36.50 34.25,45.50"/></g></svg>PeptideCompare.co</a></header>
+<main>
+<h1>Find a US clinic by treatment and state</h1>
+<p>Choose a treatment and where you live. Open a clinic to check its current price, fees and prescription requirements.</p>
+<div class="finder" id="finder" hidden>
+<strong>Treatment</strong>
+<div class="choices" role="group" aria-label="Treatment"><button type="button" data-drug="nad-plus">NAD+</button><button type="button" data-drug="sermorelin">Sermorelin</button><button type="button" data-drug="bpc-157">BPC-157</button><button type="button" data-drug="ghk-cu">GHK-Cu</button><button type="button" data-drug="glutathione">Glutathione</button><button type="button" data-drug="pt-141">PT-141</button></div>
+<details id="place"><summary id="prompt">Choose your state</summary>
+<div class="regions" role="group" aria-label="State"><button type="button" data-code="AL">Alabama</button><button type="button" data-code="AK">Alaska</button><button type="button" data-code="AZ">Arizona</button><button type="button" data-code="AR">Arkansas</button><button type="button" data-code="CA">California</button><button type="button" data-code="CO">Colorado</button><button type="button" data-code="CT">Connecticut</button><button type="button" data-code="DE">Delaware</button><button type="button" data-code="DC">District of Columbia</button><button type="button" data-code="FL">Florida</button><button type="button" data-code="GA">Georgia</button><button type="button" data-code="HI">Hawaii</button><button type="button" data-code="ID">Idaho</button><button type="button" data-code="IL">Illinois</button><button type="button" data-code="IN">Indiana</button><button type="button" data-code="IA">Iowa</button><button type="button" data-code="KS">Kansas</button><button type="button" data-code="KY">Kentucky</button><button type="button" data-code="LA">Louisiana</button><button type="button" data-code="ME">Maine</button><button type="button" data-code="MD">Maryland</button><button type="button" data-code="MA">Massachusetts</button><button type="button" data-code="MI">Michigan</button><button type="button" data-code="MN">Minnesota</button><button type="button" data-code="MS">Mississippi</button><button type="button" data-code="MO">Missouri</button><button type="button" data-code="MT">Montana</button><button type="button" data-code="NE">Nebraska</button><button type="button" data-code="NV">Nevada</button><button type="button" data-code="NH">New Hampshire</button><button type="button" data-code="NJ">New Jersey</button><button type="button" data-code="NM">New Mexico</button><button type="button" data-code="NY">New York</button><button type="button" data-code="NC">North Carolina</button><button type="button" data-code="ND">North Dakota</button><button type="button" data-code="OH">Ohio</button><button type="button" data-code="OK">Oklahoma</button><button type="button" data-code="OR">Oregon</button><button type="button" data-code="PA">Pennsylvania</button><button type="button" data-code="PR">Puerto Rico</button><button type="button" data-code="RI">Rhode Island</button><button type="button" data-code="SC">South Carolina</button><button type="button" data-code="SD">South Dakota</button><button type="button" data-code="TN">Tennessee</button><button type="button" data-code="TX">Texas</button><button type="button" data-code="UT">Utah</button><button type="button" data-code="VT">Vermont</button><button type="button" data-code="VA">Virginia</button><button type="button" data-code="WA">Washington</button><button type="button" data-code="WV">West Virginia</button><button type="button" data-code="WI">Wisconsin</button><button type="button" data-code="WY">Wyoming</button></div></details>
+<div id="result" aria-live="polite" aria-atomic="true"></div>
+</div>
+<div id="fallback"><p>Compare the current prices by treatment and check your state on the price page.</p><ul class="links"><li><a href="https://peptidecompare.co/prices/nad-plus?utm_source=github&amp;utm_medium=tool&amp;utm_campaign=clinic-finder">NAD+ prices</a></li><li><a href="https://peptidecompare.co/prices/sermorelin?utm_source=github&amp;utm_medium=tool&amp;utm_campaign=clinic-finder">Sermorelin prices</a></li><li><a href="https://peptidecompare.co/prices/bpc-157?utm_source=github&amp;utm_medium=tool&amp;utm_campaign=clinic-finder">BPC-157 prices</a></li><li><a href="https://peptidecompare.co/prices/ghk-cu?utm_source=github&amp;utm_medium=tool&amp;utm_campaign=clinic-finder">GHK-Cu prices</a></li><li><a href="https://peptidecompare.co/prices/glutathione?utm_source=github&amp;utm_medium=tool&amp;utm_campaign=clinic-finder">Glutathione prices</a></li><li><a href="https://peptidecompare.co/prices/pt-141?utm_source=github&amp;utm_medium=tool&amp;utm_campaign=clinic-finder">PT-141 prices</a></li></ul></div>
+<p class="small soft">Clinic availability checked December 30, 2026. The finder shows up to two options per treatment. A clinic can confirm availability for your address and whether it can prescribe for you.</p>
+<p><a href="clinics.html">Browse all clinics by name</a></p>
+<script type="application/json" id="data">{"checked":"2026-12-30","states":{"AL":"Alabama","AK":"Alaska","AZ":"Arizona","AR":"Arkansas","CA":"California","CO":"Colorado","CT":"Connecticut","DE":"Delaware","DC":"District of Columbia","FL":"Florida","GA":"Georgia","HI":"Hawaii","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"New Hampshire","NJ":"New Jersey","NM":"New Mexico","NY":"New York","NC":"North Carolina","ND":"North Dakota","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","PR":"Puerto Rico","RI":"Rhode Island","SC":"South Carolina","SD":"South Dakota","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virginia","WA":"Washington","WV":"West Virginia","WI":"Wisconsin","WY":"Wyoming"},"treatments":[{"slug":"nad-plus","name":"NAD+","clinics":[{"name":"Embody","product":"NAD+ injection (500mg)","path":"/clinics/embody/nad-plus"},{"name":"Bayan Health","product":"NAD+ injection (10ml)","path":"/clinics/bayan-health/nad-plus"},{"name":"Biotech Lifestyle","product":"NAD+ injection (100mg/ml)","path":"/clinics/biotech-lifestyle/nad-plus"},{"name":"Reboost","product":"NAD+ injection","path":"/clinics/reboost/nad-plus"},{"name":"TelePep","product":"NAD+ injection","path":"/clinics/telepep/nad-plus"}],"byState":{"AL":[0,1],"AK":[0,2],"AZ":[0,2],"AR":[0,2],"CA":[0,2],"CO":[0,2],"CT":[0,2],"DE":[0,2],"DC":[3,4],"FL":[0,2],"GA":[0,2],"HI":[0,2],"ID":[0,2],"IL":[0,2],"IN":[0,2],"IA":[0,2],"KS":[0,2],"KY":[0,2],"LA":[0,2],"ME":[0,2],"MD":[0,2],"MA":[0,2],"MI":[0,2],"MN":[0,2],"MS":[0,1],"MO":[0,2],"MT":[0,2],"NE":[0,2],"NV":[0,2],"NH":[0,2],"NJ":[0,2],"NM":[0,2],"NY":[0,2],"NC":[0,2],"ND":[0,2],"OH":[0,2],"OK":[0,2],"OR":[0,2],"PA":[0,2],"PR":[],"RI":[0,2],"SC":[0,2],"SD":[0,2],"TN":[0,2],"TX":[0,2],"UT":[0,2],"VT":[0,2],"VA":[0,2],"WA":[0,2],"WV":[0,2],"WI":[0,2],"WY":[0,2]}},{"slug":"sermorelin","name":"Sermorelin","clinics":[{"name":"Embody","product":"Sermorelin injection","path":"/clinics/embody/sermorelin"},{"name":"Bayan Health","product":"Sermorelin injection","path":"/clinics/bayan-health/sermorelin"},{"name":"TelePep","product":"Sermorelin injection","path":"/clinics/telepep/sermorelin"},{"name":"Reboost","product":"Sermorelin injection","path":"/clinics/reboost/sermorelin"}],"byState":{"AL":[],"AK":[0,1],"AZ":[0,1],"AR":[0,1],"CA":[0,1],"CO":[0,1],"CT":[0,1],"DE":[0,1],"DC":[2,3],"FL":[0,1],"GA":[0,1],"HI":[0,1],"ID":[0,1],"IL":[0,1],"IN":[0,1],"IA":[0,1],"KS":[0,1],"KY":[0,1],"LA":[0,1],"ME":[0,1],"MD":[0,1],"MA":[0,1],"MI":[0,1],"MN":[0,1],"MS":[],"MO":[0,1],"MT":[0,1],"NE":[0,1],"NV":[0,1],"NH":[0,1],"NJ":[0,1],"NM":[0,1],"NY":[0,1],"NC":[0,1],"ND":[0,1],"OH":[0,1],"OK":[0,1],"OR":[0,1],"PA":[0,1],"PR":[],"RI":[0,1],"SC":[],"SD":[0,1],"TN":[0,1],"TX":[0,1],"UT":[0,1],"VT":[0,1],"VA":[0,1],"WA":[0,1],"WV":[0,1],"WI":[0,1],"WY":[0,1]}},{"slug":"bpc-157","name":"BPC-157","clinics":[{"name":"Chia","product":"BPC-157 injection","path":"/clinics/chia-health/bpc-157"},{"name":"Biotech Lifestyle","product":"BPC-157 injection","path":"/clinics/biotech-lifestyle/bpc-157"},{"name":"IonMD","product":"BPC-157 injection","path":"/clinics/ionmd/bpc-157"},{"name":"TelePep","product":"BPC-157 injection","path":"/clinics/telepep/bpc-157"},{"name":"Pepti","product":"BPC-157 injection (5mg)","path":"/clinics/pepti/bpc-157"}],"byState":{"AL":[],"AK":[0,1],"AZ":[0,1],"AR":[0,1],"CA":[0,1],"CO":[2,0],"CT":[2,0],"DE":[2,0],"DC":[3,4],"FL":[2,0],"GA":[2,0],"HI":[0,1],"ID":[2,0],"IL":[2,0],"IN":[2,0],"IA":[2,0],"KS":[2,0],"KY":[],"LA":[2,1],"ME":[2,0],"MD":[2,0],"MA":[0,1],"MI":[2,0],"MN":[2,0],"MS":[],"MO":[2,0],"MT":[2,0],"NE":[2,0],"NV":[2,0],"NH":[2,0],"NJ":[2,0],"NM":[2,0],"NY":[0,1],"NC":[0,1],"ND":[2,0],"OH":[0,1],"OK":[2,0],"OR":[2,0],"PA":[2,0],"PR":[],"RI":[2,0],"SC":[],"SD":[2,0],"TN":[2,0],"TX":[2,0],"UT":[2,0],"VT":[2,0],"VA":[2,0],"WA":[2,0],"WV":[2,0],"WI":[2,0],"WY":[2,0]}},{"slug":"ghk-cu","name":"GHK-Cu","clinics":[{"name":"Bayan Health","product":"GHK-Cu cream","path":"/clinics/bayan-health/ghk-cu"},{"name":"Chia","product":"GHK-Cu cream","path":"/clinics/chia-health/ghk-cu"},{"name":"Pepti","product":"GHK-Cu injection (50mg)","path":"/clinics/pepti/ghk-cu"}],"byState":{"AL":[],"AK":[0,1],"AZ":[0,1],"AR":[0,1],"CA":[0,1],"CO":[0,1],"CT":[0,1],"DE":[0,1],"DC":[2],"FL":[0,1],"GA":[0,1],"HI":[0,1],"ID":[0,1],"IL":[0,1],"IN":[0,1],"IA":[0,1],"KS":[0,1],"KY":[0,1],"LA":[0,1],"ME":[0,1],"MD":[0,1],"MA":[0,1],"MI":[0,1],"MN":[0,1],"MS":[],"MO":[0,1],"MT":[0,1],"NE":[0,1],"NV":[0,1],"NH":[0,1],"NJ":[0,1],"NM":[0,1],"NY":[0,1],"NC":[0,1],"ND":[0,1],"OH":[0,1],"OK":[0,1],"OR":[0,1],"PA":[0,1],"PR":[],"RI":[0,1],"SC":[],"SD":[0,1],"TN":[0,1],"TX":[0,1],"UT":[0,1],"VT":[0,1],"VA":[0,1],"WA":[0,1],"WV":[0,1],"WI":[0,1],"WY":[0,1]}},{"slug":"glutathione","name":"Glutathione","clinics":[{"name":"Kora MD","product":"Glutathione injection (500mg)","path":"/clinics/kora-md/glutathione"},{"name":"Affinity Direct","product":"Glutathione injection (30ml)","path":"/clinics/affinity-direct/glutathione"},{"name":"GoProLean","product":"Glutathione injection","path":"/clinics/goprolean/glutathione"},{"name":"TelePep","product":"Glutathione injection","path":"/clinics/telepep/glutathione"}],"byState":{"AL":[],"AK":[0,1],"AZ":[2,0],"AR":[2,0],"CA":[2,0],"CO":[2,0],"CT":[2,0],"DE":[2,0],"DC":[0,3],"FL":[2,0],"GA":[2,0],"HI":[2,0],"ID":[2,0],"IL":[2,0],"IN":[2,0],"IA":[2,0],"KS":[2,0],"KY":[2,0],"LA":[2,0],"ME":[2,0],"MD":[2,0],"MA":[2,0],"MI":[2,0],"MN":[2,0],"MS":[],"MO":[2,0],"MT":[2,0],"NE":[2,0],"NV":[2,0],"NH":[2,0],"NJ":[2,0],"NM":[2,0],"NY":[2,0],"NC":[2,0],"ND":[2,0],"OH":[2,0],"OK":[2,0],"OR":[2,0],"PA":[2,0],"PR":[],"RI":[2,0],"SC":[],"SD":[2,0],"TN":[2,0],"TX":[2,0],"UT":[2,0],"VT":[2,0],"VA":[2,0],"WA":[2,0],"WV":[2,0],"WI":[2,0],"WY":[2,0]}},{"slug":"pt-141","name":"PT-141","clinics":[{"name":"Pepti","product":"PT-141 injection (30mg)","path":"/clinics/pepti/pt-141"},{"name":"TelePep","product":"PT-141 injection","path":"/clinics/telepep/pt-141"},{"name":"EverPrime","product":"PT-141 injection","path":"/clinics/everprime/pt-141"}],"byState":{"AL":[],"AK":[0,1],"AZ":[0,1],"AR":[0,1],"CA":[0,1],"CO":[0,1],"CT":[0,1],"DE":[0,1],"DC":[0,1],"FL":[0,1],"GA":[0,1],"HI":[0,1],"ID":[0,1],"IL":[0,1],"IN":[0,1],"IA":[0,1],"KS":[0,1],"KY":[0,1],"LA":[0,1],"ME":[0,1],"MD":[0,1],"MA":[0,1],"MI":[0,1],"MN":[0,1],"MS":[],"MO":[0,1],"MT":[0,1],"NE":[0,1],"NV":[0,1],"NH":[0,1],"NJ":[0,1],"NM":[0,1],"NY":[0,1],"NC":[0,1],"ND":[0,1],"OH":[0,1],"OK":[1,2],"OR":[0,1],"PA":[0,1],"PR":[],"RI":[0,1],"SC":[],"SD":[0,1],"TN":[0,1],"TX":[0,1],"UT":[0,1],"VT":[0,1],"VA":[0,1],"WA":[0,1],"WV":[0,1],"WI":[0,1],"WY":[0,1]}}]}</script>
+<script>
+const site = "https://peptidecompare.co", tags = "utm_source=github&utm_medium=tool&utm_campaign=clinic-finder";
+
+const data = JSON.parse(document.getElementById("data").textContent);
+const finder = document.getElementById("finder");
+const result = document.getElementById("result");
+const place = document.getElementById("place");
+const promptText = document.getElementById("prompt");
+const drugs = [...finder.querySelectorAll("[data-drug]")];
+const regions = [...finder.querySelectorAll("[data-code]")];
+function node(tag, value, css) {
+  const item = document.createElement(tag);
+  item.textContent = value;
+  if (css) item.className = css;
+  return item;
+}
+function address(path, state) {
+  const url = new URL(path, site);
+  url.search = tags;
+  if (state) url.searchParams.set("offer_state", state);
+  return url.href;
+}
+function match(c, state) {
+  const a = node("a", "", "match");
+  a.href = address(c.path, state);
+  const mark = node("span", c.name.split(" ").slice(0,2).map(s => s[0]).join(""), "logo");
+  mark.setAttribute("aria-hidden", "true");
+  const img = new Image(38, 38);
+  img.alt = "";
+  img.referrerPolicy = "no-referrer";
+  img.onload = () => mark.replaceChildren(img);
+  img.src = site + "/brand/providers/" + c.path.split("/")[2] + ".png";
+  const copy = node("span", "", "copy");
+  copy.append(node("span", c.name, "name"), node("span", c.product, "soft"),
+              node("span", "Check price and fees →", "go"));
+  a.append(mark, copy);
+  return a;
+}
+function show() {
+  const [slug, code] = location.hash.slice(1).split("/");
+  const t = data.treatments.find(v => v.slug === slug) || data.treatments[0];
+  const state = Object.hasOwn(data.states, code) ? code : "";
+  drugs.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.drug === t.slug)));
+  regions.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.code === state)));
+  promptText.textContent = state ? "State · " + data.states[state] : "Choose your state";
+  result.replaceChildren();
+  if (state) {
+    const ids = t.byState[state];
+    result.append(node("h2", t.name + " in " + data.states[state]));
+    if (!ids.length) result.append(node("p", "We have no confirmed match here. Check the state rules and availability on the comparison page."));
+    ids.forEach(i => result.append(match(t.clinics[i], state)));
+  }
+  const link = node("a", "Compare all " + t.name + " prices →", "full");
+  link.href = address("/prices/" + t.slug, state);
+  result.append(link);
+  if (state) {
+    const reset = node("button", "Clear state");
+    reset.onclick = () => choose(t.slug, "", true);
+    result.append(node("div", ""), reset);
+  }
+  function choose(key, region, focus) {
+    history.replaceState(null, "", "#" + key + (region ? "/" + region : ""));
+    place.open = false;
+    show();
+    if (focus) promptText.focus();
+  }
+  drugs.forEach(b => b.onclick = () => choose(b.dataset.drug, state, false));
+  regions.forEach(b => b.onclick = () => choose(t.slug, b.dataset.code, true));
+}
+place.addEventListener("keydown", event => {
+  if (event.key === "Escape") { place.open = false; promptText.focus(); }
+});
+if (Date.now() - Date.parse(data.checked) < 9 * 86400000) {
+  show();
+  window.addEventListener("hashchange", show);
+  document.getElementById("fallback").hidden = true;
+  finder.hidden = false;
+}
+
+</script>
+</main>
+<footer class="small soft">
+<p>Compiled by <a href="https://peptidecompare.co">PeptideCompare.co</a>, a price comparison for prescribed peptides and NAD+. Some of the links are from our partners. We might earn a commission if you click one.</p>
+<p>These are prescription treatments: a licensed clinician decides whether one is right for you. Compounded medicines are not FDA-approved. Nothing here is medical advice.</p>
+<p>Data under <a href="https://github.com/founden-bot/us-peptide-prices/blob/main/LICENSE">CC BY 4.0</a>. <a href="https://github.com/founden-bot/us-peptide-prices">Files and history on GitHub</a>. December 28, 2026.</p>
+</footer>
+</body>
+</html>

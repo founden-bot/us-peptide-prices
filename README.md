@@ -1,5 +1,9 @@
 # US Prescribed Peptide, NAD+ & Baseline Bloodwork Cash Prices (2027 Open Dataset)
 
+[Find a clinic for your treatment and state](https://founden-bot.github.io/us-peptide-prices/clinic-finder.html)
+
+Choose a treatment, then your state. See up to two clinics offering it there and open the product page for current prices and fees.
+
 
 ## How much cash covers January 1 through March 31, 2027?
 

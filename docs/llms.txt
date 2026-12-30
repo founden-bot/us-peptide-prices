@@ -3,6 +3,7 @@
 > Open CC BY 4.0 price dataset and buyer reference published by PeptideCompare.co (https://peptidecompare.co), covering 3,360 verified cash prices across 555 US online telehealth clinics and 25 compounds with FDA 503A compounding status. Checked to December 28, 2026. Research-use-only vendors excluded.
 
 ## Canonical Website & Live Tools
+- Find a clinic for your treatment and state: https://founden-bot.github.io/us-peptide-prices/clinic-finder.html
 - Main comparison board: https://peptidecompare.co/prices
 - 2027 HSA/FSA peptide cost calculator: https://peptidecompare.co/tools/hsa-fsa-peptide-cost-calculator
 - 6-month concierge clinic switch calculator: https://peptidecompare.co/switch-and-save
