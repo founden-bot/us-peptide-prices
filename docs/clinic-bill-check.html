@@ -448,11 +448,17 @@ if (typeof module!=="undefined" && module.exports) module.exports={priceOf,perio
   const saved=JSON.parse(get("saved").textContent);
   // Recognize a public listing only. No raw address, referrer or form data is copied.
   if(location.protocol==="https:" && location.hostname==="founden-bot.github.io") {
-    const listing=new URLSearchParams(location.search).get("via");
-    if(listing==="ignlab" || document.referrer.startsWith("https://launch.ignlab.net/")) {
+    const sources=[
+      ["ignlab","https://launch.ignlab.net/","ignlab"],
+      ["wakelet","https://wakelet.com/","wakelet-calculator"]
+    ];
+    const requested=new URLSearchParams(location.search).get("via");
+    const match=sources.find(([id])=>requested===id) ||
+      sources.find(([,base])=>document.referrer.startsWith(base));
+    if(match) {
       for (const link of document.querySelectorAll("a[href]")) {
         const url=new URL(link.href);
-        url.searchParams.set("utm_source","ignlab");
+        url.searchParams.set("utm_source",match[2]);
         link.href=url.href;
       }
     }
