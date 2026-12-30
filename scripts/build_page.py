@@ -59,6 +59,16 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def product_link(row, slug, fallback):
+    """Keep the exact product a visitor compared, even for clinics with several forms."""
+    clinic = row["clinic_page"]
+    page = row.get("product_page") or ""
+    if (row["kind"] == "compound" and re.fullmatch(re.escape(SITE) + r"/clinics/[a-z0-9-]+", clinic)
+            and re.fullmatch(re.escape(clinic + "/" + slug) + r"#price-[a-z0-9-]+", page)):
+        return page.replace("#", "?utm_source=github&utm_medium=reference&utm_campaign=archive-prices#", 1)
+    return fallback
+
+
 def answers(url):
     """Whether a page is up, so a link to it is written only once it is (the weekly run adds one that was not yet)."""
     try:
@@ -260,7 +270,7 @@ for c in sorted(treatments, key=lambda c: -int(c["clinics"]))[:10]:
     low = float(c["lowest_usd_per_30_days"])
     at = next(r for r in by_compound[name] if r["clinic"] == c["lowest_at"] and r["usd_per_30_days"] and float(r["usd_per_30_days"]) == low)
     text = (f'{int(c["clinics"])} US online clinics sell {esc(said(name))} on prescription. The lowest price comes to {money(low)} per 30 days: '
-            f'{esc(at["product"])} at <a href="{esc(at["clinic_page"])}">{esc(c["lowest_at"])}</a>. The middle clinic charges {money(c["typical_usd_per_30_days"])}.')
+            f'{esc(at["product"])} at <a href="{esc(product_link(at, slug, at["clinic_page"]))}">{esc(c["lowest_at"])}</a>. The middle clinic charges {money(c["typical_usd_per_30_days"])}.')
     inj = form_low.get((name, "injection"))
     if inj and at["form"] != "injection":
         text += f" Injections start at {money(inj[0])}, and the middle clinic charges {money(inj[1])} for them."
@@ -713,7 +723,8 @@ def cheapest_of(name):
 
 def clinic_link(r, slug):
     """PeptideCompare.co's page of one clinic and one treatment where it has one, else the clinic's record."""
-    return r["clinic_page"] + "/" + slug if r["clinic_page"] + "/" + slug in SITE_PAGES else r["clinic_page"]
+    compound = r["clinic_page"] + "/" + slug
+    return product_link(r, slug, compound if compound in SITE_PAGES else r["clinic_page"])
 
 
 def cheapest_where(name, test):
@@ -809,7 +820,7 @@ def treatment_page(c):
     at = next((r for r in cheapest.values() if r["usd_per_30_days"] and r["clinic"] == c["lowest_at"]), None)
     open_words = f'<p><b>{esc(name)} prescribed online costs from {money(c["lowest_usd_per_30_days"])} per month (30 days{", " + low_form(c) if low_form(c) else ""})</b>'
     if at:
-        open_words += f' at <a href="{esc(at["clinic_page"])}">{esc(at["clinic"])}</a>, read on its own page {day(at["read_on"])}'
+        open_words += f' at <a href="{esc(product_link(at, slug, at["clinic_page"]))}">{esc(at["clinic"])}</a>, read on its own page {day(at["read_on"])}'
     open_words += f', and {money(c["typical_usd_per_30_days"])} at the middle clinic' if c["typical_usd_per_30_days"] else ""
     # None for a peptide no pharmacy may make, nor for a pre-mixed blend, which HHS's policy leaves out.
     pick = opening_pick(name, cheapest.get(BEST.get(name, ""))) if c["kind"] != "stack" and slug not in INSTEAD else ""
