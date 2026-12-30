@@ -1013,6 +1013,7 @@ BY_HAND = [(f, words, on) for f, words, on in (
     ("peptide-bloodwork-igf1-lab-test-prices-2027.html", "What IGF-1 and peptide bloodwork costs at a lab", "2026-12-26"),
     ("january-2027-peptide-switch-cards.html", "What five people would save by switching clinic", "2026-12-29"),
     ("switch-from-concierge-peptide-clinics-2027.html", "Switching from a concierge or membership clinic", "2026-12-29"),
+    ("jan-2027-visual-price-breakdowns.html", "Jan 1, 2027 visual price breakdowns and short videos (BPC-157, sermorelin, NAD+)", "2026-12-30"),
     ("calculator.html", "Interactive 2027 peptide cost, HSA/FSA and concierge-switch calculator", "2026-12-29"),
     ("es-precios-peptidos-estados-unidos.html", "Precios de péptidos en Estados Unidos (en español)", "2026-12-25"),
     ("es-hsa-fsa-peptidos-2027.html", "Calculadora HSA/FSA 2027, códigos y ahorro en péptidos (en español)", "2026-12-28"),
