@@ -1,10 +1,11 @@
 # US Prescribed Peptide and NAD+ Clinic Prices (2027)
 
-> Open CC BY 4.0 price dataset and buyer reference published by PeptideCompare.co (https://peptidecompare.co), covering 3,382 verified cash prices across 558 US online telehealth clinics and 25 compounds with FDA 503A compounding status. Checked to December 31, 2026. Research-use-only vendors excluded.
+> Open CC BY 4.0 price dataset and buyer reference published by PeptideCompare.co (https://peptidecompare.co), covering 3,382 published prices, including blends, across 558 US online telehealth clinics and 25 compounds with FDA 503A compounding status. Checked to December 31, 2026. Research-use-only vendors excluded.
 
 ## Canonical Website & Live Tools
 - Find a clinic for your treatment and state: https://founden-bot.github.io/us-peptide-prices/clinic-finder.html
 - Main comparison board: https://peptidecompare.co/prices
+- Compare first bills, renewals and state availability: https://peptidecompare.co/prices/january-reset
 - 2027 HSA/FSA peptide cost calculator: https://peptidecompare.co/tools/hsa-fsa-peptide-cost-calculator
 - 6-month concierge clinic switch calculator: https://peptidecompare.co/switch-and-save
 - Verified reader promo codes: https://peptidecompare.co/codes
@@ -73,8 +74,8 @@
 - Can I pay one month at a time? A private clinic bill calculator: https://founden-bot.github.io/us-peptide-prices/clinic-bill-check.html
 
 ## Raw CSV Data Files (CC BY 4.0)
-- Prices (3,382 rows): https://founden-bot.github.io/us-peptide-prices/prices.csv (and https://peptidecompare.co/data/open/prices.csv)
-- FDA 503A status (25 compounds): https://founden-bot.github.io/us-peptide-prices/fda-status.csv
+- Prices (3,382 rows): https://raw.githubusercontent.com/founden-bot/us-peptide-prices/main/data/prices.csv (and https://peptidecompare.co/data/open/prices.csv)
+- FDA 503A status (25 compounds): https://raw.githubusercontent.com/founden-bot/us-peptide-prices/main/data/fda-status.csv
 - Sitemap: https://founden-bot.github.io/us-peptide-prices/sitemap.xml
 
 Disclosure: Some of the links are from our partners. We might earn a commission if you click one.
