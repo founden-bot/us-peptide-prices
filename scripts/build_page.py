@@ -1008,6 +1008,7 @@ os.makedirs(out, exist_ok=True)
 # from here. (26 Dec 2026: they had been typed into the two built files, which the Monday rebuild writes over.)
 BY_HAND = [(f, words, on) for f, words, on in (
     (reader_links.WORKSHEET, "Q1 2027 NAD+ and sermorelin order calendar and PT-141 prepayment worksheet", "2026-12-29"),
+    ("january-2027-deductible-reset-cash-prices.html", "January 1, 2027 deductible reset: US cash-pay peptide and NAD+ clinic prices", "2026-12-31"),
     ("podcast.html", "The podcast: what clinics charge, in short episodes", "2026-12-29"),
     ("peptide-clinic-legitimacy-fda-warning-letters-2027.html", "Which clinics hold an FDA warning letter or a legitimacy seal", "2026-12-27"),
     ("peptide-bloodwork-igf1-lab-test-prices-2027.html", "What IGF-1 and peptide bloodwork costs at a lab", "2026-12-26"),

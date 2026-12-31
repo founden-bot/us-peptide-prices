@@ -1,9 +1,10 @@
 # US Prescribed Peptide, NAD+ & Baseline Bloodwork Cash Prices (2027 Open Dataset)
 
-**Updated December 30, 2026: 608 US prescribing telehealth clinics, 3,520 verified cash prices.** Prescription telehealth clinics only (licensed US clinicians and 503A/503B pharmacies; zero research-use-only vendors).
+**Updated December 31, 2026: 610 US prescribing telehealth clinics, 3,534 verified cash prices.** Prescription telehealth clinics only (licensed US clinicians and 503A/503B pharmacies; zero research-use-only vendors).
 
 ## Direct Live Price Comparisons & Verified 2027 Offers
 
+- **[January 1, 2027 Deductible Reset: US Cash-Pay Peptide & NAD+ Clinic Prices (610 Clinics)](https://founden-bot.github.io/us-peptide-prices/january-2027-deductible-reset-cash-prices.html)** ([live comparison](https://peptidecompare.co/prices?utm_source=github&utm_medium=readme&utm_campaign=jan2027-deductible-reset), [2027 HSA/FSA guide](https://peptidecompare.co/prices/insurance-and-hsa?utm_source=github&utm_medium=readme&utm_campaign=jan2027-deductible-reset), [CSV](https://founden-bot.github.io/us-peptide-prices/january-2027-deductible-reset.csv)): live cash prices across 12 compounds, 2027 IRS HDHP deductible and HSA/FSA limits ($3,500 FSA, $4,500/$9,000 HSA), and pre-card checks for clinic renewal jumps, lab fees, and medical-decline refunds.
 - **[January 2027 Promotion Reality Check (26 Audited Clinic Offers)](https://founden-bot.github.io/us-peptide-prices/january-2027-promo-reality-check.html)** ([interactive tool](https://peptidecompare.co/tools/january-promo-check?utm_source=github&utm_medium=readme&utm_campaign=jan2027-promo-check), [CSV](https://founden-bot.github.io/us-peptide-prices/january-promo-check.csv)): checks whether January clinic sales beat competing same-product offers over 90 and 180 days with fees and refill intervals, plus a 6-point verification checklist for uncomparable promos.
 
 Compare month-one vs. renewal pricing, state availability, lab fees, and verified reader codes directly on [PeptideCompare.co](https://peptidecompare.co/prices?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct):
@@ -74,3 +75,11 @@ Compare month-one vs. renewal pricing, state availability, lab fees, and verifie
 ## Citation & License
 
 CC BY 4.0. Permanent Zenodo archive: [DOI 10.5281/zenodo.25733231](https://doi.org/10.5281/zenodo.25733231). Live daily-verified catalog: [https://peptidecompare.co/prices](https://peptidecompare.co/prices).
+
+## Keyless AI Assistant & MCP Live Price Endpoint
+
+AI assistants and developer tools can query live verified US clinic prices, state availability, lab fees, and FDA 503A status without an API key:
+
+- **MCP Server (Streamable HTTP):** `https://peptidecompare.co/api/mcp`
+- **Machine-Readable Index:** `https://peptidecompare.co/llms.txt`
+- **Open JSON Prices API:** `https://peptidecompare.co/api/v1/prices`
