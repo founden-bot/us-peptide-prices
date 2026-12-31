@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Peptide Clinic Membership vs. Unbundled Cost by Refill Schedule (2027) | US Peptide Prices</title>
+  <meta name="description" content="Compare separate clinic memberships (Ivim Health, Vita Bella, Male Excel, Lifeforce, Hone Health, Hims, RonanRx, Overtime) against no-membership US telehealth prescriptions across 4, 6, and 12 refills per year." />
+  <link rel="canonical" href="https://peptidecompare.co/tools/membership-vs-unbundled" />
+  <style>
+    :root { --bg:#ffffff; --card:#ffffff; --muted:#52525b; --ink:#111827; --border:#e4e4e7; --accent:#1d4ed8; --surface:#f4f4f5; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+    main { max-width:980px; margin:0 auto; padding:28px 18px 64px; }
+    h1 { font-size:clamp(1.6rem, 3vw, 2.2rem); line-height:1.2; margin:0 0 12px; }
+    h2 { font-size:1.2rem; margin:32px 0 10px; }
+    p { max-width:74ch; margin:0 0 14px; color:var(--muted); }
+    .card { border:1px solid var(--border); border-radius:12px; background:var(--card); padding:18px; margin:18px 0; }
+    .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; }
+    label { display:block; font-size:0.78rem; font-weight:600; color:var(--ink); margin-bottom:4px; }
+    select, input { font:inherit; font-size:0.9rem; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:#fff; color:var(--ink); }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .pill { border:1px solid var(--border); background:#fff; color:var(--ink); padding:7px 12px; border-radius:8px; font-size:0.85rem; cursor:pointer; }
+    .pill.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin-top:16px; }
+    .kpi { border:1px solid var(--border); border-radius:10px; padding:12px; background:var(--surface); }
+    .kpi .k { font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    .kpi .v { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:1.25rem; font-weight:700; margin-top:4px; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:12px; margin-top:12px; }
+    table { width:100%; border-collapse:collapse; font-size:0.86rem; text-align:left; }
+    th, td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { background:var(--surface); font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .mono { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; white-space:nowrap; }
+    .muted { color:var(--muted); font-size:0.78rem; }
+    .accent { color:var(--accent); font-size:0.78rem; font-weight:600; }
+    a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+    .cta { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; padding:10px 16px; border-radius:8px; font-weight:600; font-size:0.9rem; margin-top:10px; }
+    .nav { font-size:0.82rem; color:var(--muted); margin-bottom:16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="nav"><a href="./index.html">US Peptide Prices Archive</a> / Membership vs. Unbundled Refill Schedule</div>
+    <h1>Peptide clinic membership vs. unbundled cost over your actual refill schedule (2027)</h1>
+    <p>Already using a prescribed peptide or NAD+ treatment and deciding whether a separate monthly membership ($39 to $199/mo) is worth paying for lower member vial prices? Because monthly memberships bill all 12 months even when you stretch refills to every 6 to 12 weeks or cycle on and off, required fees frequently erase the advertised vial saving.</p>
+    <p>Data compiled from verified clinic pricing pages across 557 US telehealth clinics (checked 2026-12-30) by <a href="https://peptidecompare.co/tools/membership-vs-unbundled">PeptideCompare.co</a>. Full open dataset: <a href="../data/membership-vs-unbundled.csv">membership-vs-unbundled.csv</a> (44 clinic-treatment pairs across 11 membership clinics).</p>
+
+    <div class="card">
+      <div class="controls">
+        <div>
+          <label for="c-select">Clinic &amp; treatment</label>
+          <select id="c-select"></select>
+        </div>
+        <div>
+          <label>Your actual refill schedule</label>
+          <div class="pills" id="fills-pills">
+            <button type="button" class="pill" data-f="4">4 fills/yr (quarterly)</button>
+            <button type="button" class="pill active" data-f="6">6 fills/yr (every 2 mo)</button>
+            <button type="button" class="pill" data-f="9">9 fills/yr (every 6 wk)</button>
+            <button type="button" class="pill" data-f="12">12 fills/yr (monthly)</button>
+          </div>
+        </div>
+      </div>
+      <div class="kpis" id="kpi-box"></div>
+      <p id="verdict-line" style="margin-top:14px; color:var(--ink); font-weight:500;"></p>
+      <a class="cta" id="live-link" href="https://peptidecompare.co/tools/membership-vs-unbundled">Open full US state &amp; custom-fee calculator on PeptideCompare.co &rarr;</a>
+    </div>
+
+    <h2>Where advertised member vial savings disappear (4, 6, and 12 refills/year)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Clinic &amp; treatment</th>
+            <th>Advertised vial</th>
+            <th>4x/yr ($/fill)</th>
+            <th>6x/yr ($/fill)</th>
+            <th>12x/yr</th>
+            <th>No-membership (6x)</th>
+            <th>Break-even</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+      <tr data-clinic="ivim-health" data-vial="37.25" data-at4="1049" data-at6="1123.5" data-at12="1347" data-unb6="544">
+        <td><strong>Ivim Health</strong> · NAD+<br><span class="muted">$75/mo membership</span></td>
+        <td class="mono">$37.25</td>
+        <td class="mono">$1,049<br><span class="muted">$262/fill</span></td>
+        <td class="mono">$1,124<br><span class="muted">$187/fill</span></td>
+        <td class="mono">$1,347</td>
+        <td class="mono"><strong>$544</strong><br><span class="accent">Embody (save $580)</span></td>
+        <td class="muted">Never breaks even on 1 treatment (would take 15 fills/yr to offset $900/yr in required charges).</td>
+      </tr>
+      <tr data-clinic="vita-bella" data-vial="68" data-at4="2008" data-at6="2144" data-at12="2552" data-unb6="1014">
+        <td><strong>Vita Bella Health</strong> · BPC-157<br><span class="muted">$129/mo membership + $99 consult</span></td>
+        <td class="mono">$68</td>
+        <td class="mono">$2,008<br><span class="muted">$502/fill</span></td>
+        <td class="mono">$2,144<br><span class="muted">$357/fill</span></td>
+        <td class="mono">$2,552</td>
+        <td class="mono"><strong>$1,014</strong><br><span class="accent">Yuvia (save $1,130)</span></td>
+        <td class="muted">Never breaks even on 1 treatment (would take 18 fills/yr to offset $1,736/yr in required charges).</td>
+      </tr>
+      <tr data-clinic="vita-bella" data-vial="124" data-at4="2232" data-at6="2480" data-at12="3224" data-unb6="544">
+        <td><strong>Vita Bella Health</strong> · NAD+<br><span class="muted">$129/mo membership + $99 consult</span></td>
+        <td class="mono">$124</td>
+        <td class="mono">$2,232<br><span class="muted">$558/fill</span></td>
+        <td class="mono">$2,480<br><span class="muted">$413/fill</span></td>
+        <td class="mono">$3,224</td>
+        <td class="mono"><strong>$544</strong><br><span class="accent">Embody (save $1,936)</span></td>
+        <td class="muted">Never breaks even on this treatment: the no-membership fill is already the same or less before membership fees.</td>
+      </tr>
+      <tr data-clinic="male-excel" data-vial="99" data-at4="1344" data-at6="1542" data-at12="2136" data-unb6="894">
+        <td><strong>Male Excel</strong> · Tesamorelin<br><span class="muted">$79/mo membership</span></td>
+        <td class="mono">$99</td>
+        <td class="mono">$1,344<br><span class="muted">$336/fill</span></td>
+        <td class="mono">$1,542<br><span class="muted">$257/fill</span></td>
+        <td class="mono">$2,136</td>
+        <td class="mono"><strong>$894</strong><br><span class="accent">Bayan Health (save $648)</span></td>
+        <td class="muted">Never breaks even on 1 treatment (would take 19 fills/yr to offset $948/yr in required charges).</td>
+      </tr>
+      <tr data-clinic="lifeforce" data-vial="160" data-at4="2677" data-at6="2997" data-at12="3957" data-unb6="544">
+        <td><strong>Lifeforce</strong> · Sermorelin<br><span class="muted">$199 start, then $149/mo membership</span></td>
+        <td class="mono">$160</td>
+        <td class="mono">$2,677<br><span class="muted">$669/fill</span></td>
+        <td class="mono">$2,997<br><span class="muted">$500/fill</span></td>
+        <td class="mono">$3,957</td>
+        <td class="mono"><strong>$544</strong><br><span class="accent">Embody (save $2,453)</span></td>
+        <td class="muted">Never breaks even on this treatment: the no-membership fill is already the same or less before membership fees.</td>
+      </tr>
+      <tr data-clinic="hone-health" data-vial="175" data-at4="2625" data-at6="2975" data-at12="4025" data-unb6="544">
+        <td><strong>Hone Health</strong> · Sermorelin<br><span class="muted">$155/mo membership</span></td>
+        <td class="mono">$175</td>
+        <td class="mono">$2,625<br><span class="muted">$656/fill</span></td>
+        <td class="mono">$2,975<br><span class="muted">$496/fill</span></td>
+        <td class="mono">$4,025</td>
+        <td class="mono"><strong>$544</strong><br><span class="accent">Embody (save $2,431)</span></td>
+        <td class="muted">Never breaks even on this treatment: the no-membership fill is already the same or less before membership fees.</td>
+      </tr>
+      <tr data-clinic="hims" data-vial="149" data-at4="1184" data-at6="1482" data-at12="2376" data-unb6="544">
+        <td><strong>Hims</strong> · NAD+<br><span class="muted">$49/mo membership</span></td>
+        <td class="mono">$149</td>
+        <td class="mono">$1,184<br><span class="muted">$296/fill</span></td>
+        <td class="mono">$1,482<br><span class="muted">$247/fill</span></td>
+        <td class="mono">$2,376</td>
+        <td class="mono"><strong>$544</strong><br><span class="accent">Embody (save $938)</span></td>
+        <td class="muted">Never breaks even on this treatment: the no-membership fill is already the same or less before membership fees.</td>
+      </tr>
+      <tr data-clinic="ronanrx" data-vial="159" data-at4="1104" data-at6="1422" data-at12="2376" data-unb6="544">
+        <td><strong>RonanRx</strong> · NAD+<br><span class="muted">$39/mo membership</span></td>
+        <td class="mono">$159</td>
+        <td class="mono">$1,104<br><span class="muted">$276/fill</span></td>
+        <td class="mono">$1,422<br><span class="muted">$237/fill</span></td>
+        <td class="mono">$2,376</td>
+        <td class="mono"><strong>$544</strong><br><span class="accent">Embody (save $878)</span></td>
+        <td class="muted">Never breaks even on this treatment: the no-membership fill is already the same or less before membership fees.</td>
+      </tr>
+      <tr data-clinic="overtime-mens-health" data-vial="86.63" data-at4="2734.52" data-at6="2907.78" data-at12="3427.56" data-unb6="414">
+        <td><strong>OT Health</strong> · GHK-Cu<br><span class="muted">$199/mo membership</span></td>
+        <td class="mono">$86.63</td>
+        <td class="mono">$2,735<br><span class="muted">$684/fill</span></td>
+        <td class="mono">$2,908<br><span class="muted">$485/fill</span></td>
+        <td class="mono">$3,428</td>
+        <td class="mono"><strong>$414</strong><br><span class="accent">Bayan Health (save $2,494)</span></td>
+        <td class="muted">Never breaks even on this treatment: the no-membership fill is already the same or less before membership fees.</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Related verified references</h2>
+    <p>
+      <a href="https://peptidecompare.co/tools/membership-vs-unbundled">Interactive Membership vs. Unbundled Calculator</a> &middot;
+      <a href="https://peptidecompare.co/prices/no-membership-fee">All clinics confirming $0 membership fee</a> &middot;
+      <a href="https://peptidecompare.co/prices/lab-requirements">Baseline bloodwork &amp; outside-lab rules</a> &middot;
+      <a href="https://peptidecompare.co/prices/renewal-refunds">Renewal &amp; cancellation refund policies</a> &middot;
+      <a href="../data/membership-vs-unbundled.csv">Download open CSV</a>
+    </p>
+    <p class="muted">For price comparison only; not medical advice. Prescription therapies require evaluation by a US-licensed clinician. Every figure above was read from each clinic's own published pages.</p>
+  </main>
+  <script>
+    const ROWS = [{"clinicSlug": "ivim-health", "clinicName": "Ivim Health", "drugKey": "nad-plus", "drugSlug": "nad-plus", "drugName": "NAD+", "feeLabel": "$75/mo membership", "memberVialUsd": 37.25, "at4Total": 1049, "at4PerFill": 262.25, "at6Total": 1123.5, "at6PerFill": 187.25, "at12Total": 1347, "at12PerFill": 112.25, "bestUnbundledName": "Embody", "bestUnbundledSlug": "embody", "bestAt6Total": 544, "savesAt6": 579.5, "breakEvenLabel": "Never breaks even on 1 treatment (would take 15 fills/yr to offset $900/yr in required charges)."}, {"clinicSlug": "vita-bella", "clinicName": "Vita Bella Health", "drugKey": "bpc-157", "drugSlug": "bpc-157", "drugName": "BPC-157", "feeLabel": "$129/mo membership + $99 consult", "memberVialUsd": 68, "at4Total": 2008, "at4PerFill": 502, "at6Total": 2144, "at6PerFill": 357.33, "at12Total": 2552, "at12PerFill": 212.67, "bestUnbundledName": "Yuvia", "bestUnbundledSlug": "yuvia", "bestAt6Total": 1014, "savesAt6": 1130, "breakEvenLabel": "Never breaks even on 1 treatment (would take 18 fills/yr to offset $1,736/yr in required charges)."}, {"clinicSlug": "vita-bella", "clinicName": "Vita Bella Health", "drugKey": "nad-plus", "drugSlug": "nad-plus", "drugName": "NAD+", "feeLabel": "$129/mo membership + $99 consult", "memberVialUsd": 124, "at4Total": 2232, "at4PerFill": 558, "at6Total": 2480, "at6PerFill": 413.33, "at12Total": 3224, "at12PerFill": 268.67, "bestUnbundledName": "Embody", "bestUnbundledSlug": "embody", "bestAt6Total": 544, "savesAt6": 1936, "breakEvenLabel": "Never breaks even on this treatment: the no-membership fill is already the same or less before membership fees."}, {"clinicSlug": "male-excel", "clinicName": "Male Excel", "drugKey": "tesamorelin", "drugSlug": "tesamorelin", "drugName": "Tesamorelin", "feeLabel": "$79/mo membership", "memberVialUsd": 99, "at4Total": 1344, "at4PerFill": 336, "at6Total": 1542, "at6PerFill": 257, "at12Total": 2136, "at12PerFill": 178, "bestUnbundledName": "Bayan Health", "bestUnbundledSlug": "bayan-health", "bestAt6Total": 894, "savesAt6": 648, "breakEvenLabel": "Never breaks even on 1 treatment (would take 19 fills/yr to offset $948/yr in required charges)."}, {"clinicSlug": "lifeforce", "clinicName": "Lifeforce", "drugKey": "sermorelin", "drugSlug": "sermorelin", "drugName": "Sermorelin", "feeLabel": "$199 start, then $149/mo membership", "memberVialUsd": 160, "at4Total": 2677, "at4PerFill": 669.25, "at6Total": 2997, "at6PerFill": 499.5, "at12Total": 3957, "at12PerFill": 329.75, "bestUnbundledName": "Embody", "bestUnbundledSlug": "embody", "bestAt6Total": 544, "savesAt6": 2453, "breakEvenLabel": "Never breaks even on this treatment: the no-membership fill is already the same or less before membership fees."}, {"clinicSlug": "hone-health", "clinicName": "Hone Health", "drugKey": "sermorelin", "drugSlug": "sermorelin", "drugName": "Sermorelin", "feeLabel": "$155/mo membership", "memberVialUsd": 175, "at4Total": 2625, "at4PerFill": 656.25, "at6Total": 2975, "at6PerFill": 495.83, "at12Total": 4025, "at12PerFill": 335.42, "bestUnbundledName": "Embody", "bestUnbundledSlug": "embody", "bestAt6Total": 544, "savesAt6": 2431, "breakEvenLabel": "Never breaks even on this treatment: the no-membership fill is already the same or less before membership fees."}, {"clinicSlug": "hims", "clinicName": "Hims", "drugKey": "nad-plus", "drugSlug": "nad-plus", "drugName": "NAD+", "feeLabel": "$49/mo membership", "memberVialUsd": 149, "at4Total": 1184, "at4PerFill": 296, "at6Total": 1482, "at6PerFill": 247, "at12Total": 2376, "at12PerFill": 198, "bestUnbundledName": "Embody", "bestUnbundledSlug": "embody", "bestAt6Total": 544, "savesAt6": 938, "breakEvenLabel": "Never breaks even on this treatment: the no-membership fill is already the same or less before membership fees."}, {"clinicSlug": "ronanrx", "clinicName": "RonanRx", "drugKey": "nad-plus", "drugSlug": "nad-plus", "drugName": "NAD+", "feeLabel": "$39/mo membership", "memberVialUsd": 159, "at4Total": 1104, "at4PerFill": 276, "at6Total": 1422, "at6PerFill": 237, "at12Total": 2376, "at12PerFill": 198, "bestUnbundledName": "Embody", "bestUnbundledSlug": "embody", "bestAt6Total": 544, "savesAt6": 878, "breakEvenLabel": "Never breaks even on this treatment: the no-membership fill is already the same or less before membership fees."}, {"clinicSlug": "overtime-mens-health", "clinicName": "OT Health", "drugKey": "ghk-cu", "drugSlug": "ghk-cu", "drugName": "GHK-Cu", "feeLabel": "$199/mo membership", "memberVialUsd": 86.63, "at4Total": 2734.52, "at4PerFill": 683.63, "at6Total": 2907.78, "at6PerFill": 484.63, "at12Total": 3427.56, "at12PerFill": 285.63, "bestUnbundledName": "Bayan Health", "bestUnbundledSlug": "bayan-health", "bestAt6Total": 414, "savesAt6": 2493.78, "breakEvenLabel": "Never breaks even on this treatment: the no-membership fill is already the same or less before membership fees."}];
+    let idx = 0, fills = 6;
+    const sel = document.getElementById("c-select");
+    ROWS.forEach((r, i) => {
+      const o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = r.clinicName + " · " + r.drugName + " ($" + r.memberVialUsd + " vial)";
+      sel.appendChild(o);
+    });
+    function render() {
+      const r = ROWS[idx];
+      const fixedFees = Math.round(r.at6Total - r.memberVialUsd * 6);
+      const total = Math.round(r.memberVialUsd * fills + fixedFees);
+      const perFill = total / fills;
+      const idleMonths = Math.max(0, 12 - fills);
+      const idleShare = Math.round((fixedFees / 12) * idleMonths);
+      document.getElementById("kpi-box").innerHTML = `
+        <div class="kpi"><div class="k">Advertised member vial</div><div class="v">$${r.memberVialUsd}</div></div>
+        <div class="kpi"><div class="k">Annual fixed charges</div><div class="v">+$${fixedFees.toLocaleString()}</div></div>
+        <div class="kpi"><div class="k">True cost per fill (${fills}x/yr)</div><div class="v">$${perFill.toFixed(0)}/fill</div></div>
+        <div class="kpi"><div class="k">12-month total</div><div class="v">$${total.toLocaleString()}/yr</div></div>
+      `;
+      document.getElementById("verdict-line").textContent =
+        r.clinicName + " (" + r.feeLabel + ") totals $" + total.toLocaleString() + "/yr ($" + perFill.toFixed(2) + "/fill) at " + fills + " fills/yr" +
+        (idleMonths > 0 ? ", including ~$" + idleShare.toLocaleString() + " across " + idleMonths + " months without a refill. " : ". ") +
+        r.breakEvenLabel;
+      document.getElementById("live-link").href =
+        "https://peptidecompare.co/tools/membership-vs-unbundled?clinic=" + encodeURIComponent(r.clinicSlug) + "&compound=" + encodeURIComponent(r.drugKey) + "&fills=" + fills;
+    }
+    sel.addEventListener("change", () => { idx = Number(sel.value); render(); });
+    document.querySelectorAll("#fills-pills .pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#fills-pills .pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        fills = Number(btn.dataset.f);
+        render();
+      });
+    });
+    render();
+  </script>
+</body>
+</html>
