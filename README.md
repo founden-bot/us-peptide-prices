@@ -74,7 +74,7 @@ Compare month-one vs. renewal pricing, state availability, lab fees, and verifie
 
 ## Files in This Repository
 
-- `compounds.csv`: compound-level lowest, median, best option clinic, and live price URL across 608 US prescribing telehealth clinics (updated Dec 30, 2026)
+- `compounds.csv` gives the December 30 snapshot by compound. The [weekly comparison file](data/compounds.csv) includes the clinic count and the live price page for each compound.
 - `prices.csv`: clinic-by-clinic normalized 30-day cash pricing table
 - `fda-status.csv`: FDA bulk drug substance category and December 23, 2026 HHS 503A enforcement discretion status per compound
 - `data/clinic-cash-prices.csv`: flat weekly-rebuilt patient cash-price feed
@@ -82,6 +82,19 @@ Compare month-one vs. renewal pricing, state availability, lab fees, and verifie
 ## Citation & License
 
 CC BY 4.0. Permanent Zenodo archive: [DOI 10.5281/zenodo.25733231](https://doi.org/10.5281/zenodo.25733231). Live daily-verified catalog: [https://peptidecompare.co/prices](https://peptidecompare.co/prices).
+
+## What does a 90-day supply cost by vial size?
+
+A clinic can quote a price for four weeks. Three orders then cover 84 days. To cover 90 days at that rate, count four full orders, including any first-order discount just once. Compare medication prices separately from consultations, testing and shipping.
+
+Choose the total amount listed on the vial to compare US prescription prices for the same size.
+
+- [NAD+ 500 mg](https://peptidecompare.co/prices/nad-plus/500mg?utm_source=github&utm_medium=readme&utm_campaign=vial-orders-2027) or [NAD+ 1,000 mg](https://peptidecompare.co/prices/nad-plus/1000mg?utm_source=github&utm_medium=readme&utm_campaign=vial-orders-2027)
+- [Sermorelin 9 mg](https://peptidecompare.co/prices/sermorelin/9mg?utm_source=github&utm_medium=readme&utm_campaign=vial-orders-2027) or [Sermorelin 15 mg](https://peptidecompare.co/prices/sermorelin/15mg?utm_source=github&utm_medium=readme&utm_campaign=vial-orders-2027)
+- [BPC-157 15 mg](https://peptidecompare.co/prices/bpc-157/15mg?utm_source=github&utm_medium=readme&utm_campaign=vial-orders-2027)
+- [Glutathione 2,000 mg](https://peptidecompare.co/prices/glutathione/2000mg?utm_source=github&utm_medium=readme&utm_campaign=vial-orders-2027)
+
+For an assistant search, call `find_peptide_prices` with `{"compound":"nad-plus","vial_mg":1000,"state":"TX"}`. The [same Texas price lookup in JSON](https://peptidecompare.co/api/v1/prices?compound=nad-plus&vial_mg=1000&state=TX&limit=2) gives the quoted price, a rate per 30 days where available and a `product_page` for the clinic's specific offer.
 
 ## Keyless AI Assistant & MCP Live Price Endpoint
 
