@@ -4,6 +4,8 @@
 
 ## Direct Live Price Comparisons & Verified 2027 Offers
 
+- **[January 2027 Promotion Reality Check (26 Audited Clinic Offers)](https://founden-bot.github.io/us-peptide-prices/january-2027-promo-reality-check.html)** ([interactive tool](https://peptidecompare.co/tools/january-promo-check?utm_source=github&utm_medium=readme&utm_campaign=jan2027-promo-check), [CSV](https://founden-bot.github.io/us-peptide-prices/january-promo-check.csv)): checks whether January clinic sales beat competing same-product offers over 90 and 180 days with fees and refill intervals, plus a 6-point verification checklist for uncomparable promos.
+
 Compare month-one vs. renewal pricing, state availability, lab fees, and verified reader codes directly on [PeptideCompare.co](https://peptidecompare.co/prices?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct):
 
 | Compound | Lowest Listed / 30d | Market Median / 30d | Clinics Tracked | Live Comparison |
