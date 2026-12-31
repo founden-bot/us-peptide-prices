@@ -1,29 +1,36 @@
 # US Prescribed Peptide, NAD+ & Baseline Bloodwork Cash Prices (2027 Open Dataset)
 
-**Updated December 31, 2026: 610 US prescribing telehealth clinics, 3,534 verified cash prices.** Prescription telehealth clinics only (licensed US clinicians and 503A/503B pharmacies; zero research-use-only vendors).
+**December 31, 2026. 558 US prescribing telehealth clinics, 3,226 single-compound cash prices.** The [source data](https://peptidecompare.co/data/open/prices.csv) includes a separate category for blends. Only single-compound prices are counted here.
 
 ## Direct Live Price Comparisons & Verified 2027 Offers
 
-- **[January 1, 2027 Deductible Reset: US Cash-Pay Peptide & NAD+ Clinic Prices (610 Clinics)](https://founden-bot.github.io/us-peptide-prices/january-2027-deductible-reset-cash-prices.html)** ([live comparison](https://peptidecompare.co/prices?utm_source=github&utm_medium=readme&utm_campaign=jan2027-deductible-reset), [2027 HSA/FSA guide](https://peptidecompare.co/prices/insurance-and-hsa?utm_source=github&utm_medium=readme&utm_campaign=jan2027-deductible-reset), [CSV](https://founden-bot.github.io/us-peptide-prices/january-2027-deductible-reset.csv)): live cash prices across 12 compounds, 2027 IRS HDHP deductible and HSA/FSA limits ($3,500 FSA, $4,500/$9,000 HSA), and pre-card checks for clinic renewal jumps, lab fees, and medical-decline refunds.
+- **[January 1, 2027 Deductible Reset: US Cash-Pay Peptide & NAD+ Clinic Prices (558 Clinics)](https://founden-bot.github.io/us-peptide-prices/january-2027-deductible-reset-cash-prices.html)** ([compare renewal costs](https://peptidecompare.co/prices/january-reset?utm_source=github&utm_medium=readme&utm_campaign=jan2027-deductible-reset), [2027 HSA/FSA guide](https://peptidecompare.co/prices/insurance-and-hsa?utm_source=github&utm_medium=readme&utm_campaign=jan2027-deductible-reset), [CSV](https://founden-bot.github.io/us-peptide-prices/january-2027-deductible-reset.csv)): live cash prices across 12 compounds, 2027 IRS HDHP deductible and HSA/FSA limits ($3,500 FSA, $4,500/$9,000 HSA), and pre-card checks for clinic renewal jumps, lab fees, and medical-decline refunds.
 - **[January 2027 Promotion Reality Check (26 Audited Clinic Offers)](https://founden-bot.github.io/us-peptide-prices/january-2027-promo-reality-check.html)** ([interactive tool](https://peptidecompare.co/tools/january-promo-check?utm_source=github&utm_medium=readme&utm_campaign=jan2027-promo-check), [CSV](https://founden-bot.github.io/us-peptide-prices/january-promo-check.csv)): checks whether January clinic sales beat competing same-product offers over 90 and 180 days with fees and refill intervals, plus a 6-point verification checklist for uncomparable promos.
+
+**What do you pay after the first month?**
+
+- Embody lists [NAD+ injection](https://peptidecompare.co/clinics/embody/nad-plus?utm_source=github&utm_medium=readme&utm_campaign=jan2027-clinic-prices#price-nad-injection-500mg), [NAD+ nasal spray](https://peptidecompare.co/clinics/embody/nad-plus?utm_source=github&utm_medium=readme&utm_campaign=jan2027-clinic-prices#price-nad-nasal-spray), [sermorelin injection](https://peptidecompare.co/clinics/embody/sermorelin?utm_source=github&utm_medium=readme&utm_campaign=jan2027-clinic-prices#price-sermorelin-injection) and [glutathione injection](https://peptidecompare.co/clinics/embody/glutathione?utm_source=github&utm_medium=readme&utm_campaign=jan2027-clinic-prices#price-glutathione-injection) at $49 for the first month, then $99 a month each.
+- Eden lists [sermorelin injection](https://peptidecompare.co/clinics/eden/sermorelin?utm_source=github&utm_medium=readme&utm_campaign=jan2027-clinic-prices#price-sermorelin-injection) at $126 for the first month, with renewals starting at $176 a month.
+
+Prices checked December 31, 2026. Open a product to check the plan length, fees and availability in your state.
 
 Compare month-one vs. renewal pricing, state availability, lab fees, and verified reader codes directly on [PeptideCompare.co](https://peptidecompare.co/prices?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct):
 
 | Compound | Lowest Listed / 30d | Market Median / 30d | Clinics Tracked | Live Comparison |
 |---|---:|---:|---:|---|
-| **NAD+** | $23 (Embody $49 first mo / $99 mo) | $167 | 510 | [Compare NAD+ prices](https://peptidecompare.co/prices/nad-plus?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
-| **Sermorelin** | $69 (T·TIME $60/mo w/ code; Embody $49 first mo) | $181 | 461 | [Compare Sermorelin prices](https://peptidecompare.co/prices/sermorelin?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
-| **Glutathione** | $36 (GoProLean $57/mo; IonMD $71/mo w/ code) | $129 | 323 | [Compare Glutathione prices](https://peptidecompare.co/prices/glutathione?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
-| **BPC-157** | $106 (IonMD $124.20/mo w/ PEPTIDECOMPARE) | $189 | 169 | [Compare BPC-157 prices](https://peptidecompare.co/prices/bpc-157?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
-| **PT-141** | $47 (Vitals Vault $83/4w; EOS Health w/ code) | $199 | 169 | [Compare PT-141 prices](https://peptidecompare.co/prices/pt-141?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
-| **MOTS-c** | $107 (IonMD $179.10/mo w/ PEPTIDECOMPARE) | $199 | 149 | [Compare MOTS-c prices](https://peptidecompare.co/prices/mots-c?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
-| **GHK-Cu** | $50 (Bayan Health $69/mo; IonMD $78/mo w/ code) | $150 | 146 | [Compare GHK-Cu prices](https://peptidecompare.co/prices/ghk-cu?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
-| **TB-500** | $57 (IonMD $161.10/mo w/ PEPTIDECOMPARE) | $192 | 124 | [Compare TB-500 prices](https://peptidecompare.co/prices/tb-500?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
-| **Epitalon** | $50 (Yuvia $50/mo) | $202 | 107 | [Compare Epitalon prices](https://peptidecompare.co/prices/epitalon?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
-| **Semax** | $75 (IonMD $161.10/mo w/ PEPTIDECOMPARE) | $179 | 88 | [Compare Semax prices](https://peptidecompare.co/prices/semax?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
-| **Tesamorelin** | $123 (Bayan Health $149/mo) | $229 | 65 | [Compare Tesamorelin prices](https://peptidecompare.co/prices/tesamorelin?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
-| **CJC-1295** | $118 (Bayan Health $149/mo) | $232 | 42 | [Compare CJC-1295 prices](https://peptidecompare.co/prices/cjc-1295?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
-| **SS-31** | $164 (Bayan Health $229/mo) | $220 | 18 | [Compare SS-31 prices](https://peptidecompare.co/prices/ss-31?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
+| **NAD+** | $23 | $167 | 513 | [Compare NAD+ prices](https://peptidecompare.co/prices/nad-plus?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
+| **Sermorelin** | $69 | $180 | 464 | [Compare Sermorelin prices](https://peptidecompare.co/prices/sermorelin?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
+| **Glutathione** | $36.33 | $129 | 326 | [Compare Glutathione prices](https://peptidecompare.co/prices/glutathione?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
+| **BPC-157** | $106.43 | $189 | 172 | [Compare BPC-157 prices](https://peptidecompare.co/prices/bpc-157?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
+| **PT-141** | $46.67 | $199 | 170 | [Compare PT-141 prices](https://peptidecompare.co/prices/pt-141?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
+| **MOTS-c** | $109 | $199 | 152 | [Compare MOTS-c prices](https://peptidecompare.co/prices/mots-c?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
+| **GHK-Cu** | $50 | $150 | 146 | [Compare GHK-Cu prices](https://peptidecompare.co/prices/ghk-cu?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
+| **TB-500** | $57.43 | $192 | 125 | [Compare TB-500 prices](https://peptidecompare.co/prices/tb-500?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
+| **Epitalon** | $44.75 | $201 | 110 | [Compare Epitalon prices](https://peptidecompare.co/prices/epitalon?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
+| **Semax** | $74.64 | $179 | 89 | [Compare Semax prices](https://peptidecompare.co/prices/semax?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
+| **Tesamorelin** | $123.21 | $229 | 65 | [Compare Tesamorelin prices](https://peptidecompare.co/prices/tesamorelin?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
+| **CJC-1295 / ipamorelin** | $118 | $232 | 42 | [Compare CJC-1295 prices](https://peptidecompare.co/prices/cjc-1295?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
+| **SS-31** | $164 | $220 | 18 | [Compare SS-31 prices](https://peptidecompare.co/prices/ss-31?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
 | **IGF-1 Baseline Blood Test** | **$37** (Labcorp) / **$42** (NY & NJ BioReference) | $72 | 6+ lab services | [Compare IGF-1 lab prices](https://peptidecompare.co/lab-tests/igf-1?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct) |
 
 - **[New Year 2027 Clinic Offers & Discounts](https://peptidecompare.co/prices/deals/new-year?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct)** · **[Verified Reader Promo Codes](https://peptidecompare.co/codes?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct)** · **[2027 IRS HSA / FSA Peptide Cost Calculator](https://peptidecompare.co/tools/hsa-fsa-peptide-cost-calculator?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct)** · **[Switch From Concierge Clinics & Save](https://peptidecompare.co/switch-and-save?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct)** · **[GLOW & KLOW Blend Prices](https://peptidecompare.co/prices/glow-blend?utm_source=github&utm_medium=readme&utm_campaign=jan2027-price-direct)**
@@ -78,7 +85,7 @@ CC BY 4.0. Permanent Zenodo archive: [DOI 10.5281/zenodo.25733231](https://doi.o
 
 ## Keyless AI Assistant & MCP Live Price Endpoint
 
-AI assistants and developer tools can query live verified US clinic prices, state availability, lab fees, and FDA 503A status without an API key:
+Use the [registered MCP server](https://registry.modelcontextprotocol.io/v0.1/servers/co.peptidecompare%2Fpeptide-prices/versions/latest) without an API key. For a renewal quote, call `compare_january_reset` with the compound and state. For a specific size, use `find_peptide_prices` with `vial_mg`. Each product link opens the quoted form on PeptideCompare.co.
 
 - **MCP Server (Streamable HTTP):** `https://peptidecompare.co/api/mcp`
 - **Machine-Readable Index:** `https://peptidecompare.co/llms.txt`
