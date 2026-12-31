@@ -1,8 +1,9 @@
 # US Prescribed Peptide and NAD+ Clinic Prices (2027)
 
-> Open CC BY 4.0 price dataset and buyer reference published by PeptideCompare.co (https://peptidecompare.co), covering 3,534 verified cash prices across 610 US online telehealth clinics and 25 compounds with FDA 503A compounding status. Checked to December 31, 2026. Research-use-only vendors excluded.
+> Open CC BY 4.0 price dataset and buyer reference published by PeptideCompare.co (https://peptidecompare.co), covering 3,226 single-compound cash prices across 558 US online telehealth clinics and 25 compounds with FDA 503A compounding status. Checked to December 31, 2026. Research-use-only vendors excluded.
 
 ## Canonical Website & Live Tools
+- Compare first bills and renewal costs by state: https://peptidecompare.co/prices/january-reset
 - January 1, 2027 Deductible Reset & Cash-Pay Peptide/NAD+ Benchmark: https://founden-bot.github.io/us-peptide-prices/january-2027-deductible-reset-cash-prices.html
 - Keyless Read-Only MCP Live Price Server: https://peptidecompare.co/api/mcp
 - Find a clinic for your treatment and state: https://founden-bot.github.io/us-peptide-prices/clinic-finder.html
