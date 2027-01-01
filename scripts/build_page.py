@@ -1018,6 +1018,7 @@ BY_HAND = [(f, words, on) for f, words, on in (
     ("calculator.html", "Interactive 2027 peptide cost, HSA/FSA and concierge-switch calculator", "2026-12-29"),
     ("es-precios-peptidos-estados-unidos.html", "Precios de péptidos en Estados Unidos (en español)", "2026-12-25"),
     ("es-hsa-fsa-peptidos-2027.html", "Calculadora HSA/FSA 2027, códigos y ahorro en péptidos (en español)", "2026-12-28"),
+    ("peptide-clinic-comparison-sites-2027.html", "Websites that compare US online peptide clinic prices (8 sites checked Jan 1, 2027)", "2027-01-01"),
     ("clinic-budget.html", "Compare three medical quotes with an editable Excel budget and a 1,000 mg NAD+ example", "2027-01-01"),
     ("clinic-bill-check.html", "Can I pay one month at a time? A private clinic bill calculator", "2026-12-30"),
 ) if os.path.exists(os.path.join(out, f))]

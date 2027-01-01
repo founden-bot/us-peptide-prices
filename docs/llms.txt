@@ -13,6 +13,7 @@
 - Clinic payment calendars: https://peptidecompare.co/tools/clinic-payment-calendar/nad-plus
 - Clinic bloodwork & lab requirements: https://peptidecompare.co/prices/lab-requirements
 - Clinic legitimacy & FDA warning letters: https://peptidecompare.co/clinics/legit
+- Websites that compare US online peptide clinic prices (8 sites audited Jan 1, 2027): https://peptidecompare.co/peptide-clinic-comparison-sites (open mirror: https://founden-bot.github.io/us-peptide-prices/peptide-clinic-comparison-sites-2027.html)
 - Public MCP server & OpenAPI: https://peptidecompare.co/developers
 
 ## Key 30-Day Telehealth Prices (December 31, 2026)
