@@ -12,6 +12,7 @@
 - New Year 2027 clinic deals: https://peptidecompare.co/prices/deals/new-year
 - Clinic payment calendars: https://peptidecompare.co/tools/clinic-payment-calendar/nad-plus
 - Clinic bloodwork & lab requirements: https://peptidecompare.co/prices/lab-requirements
+- Clinic pharmacy sourcing, third-party COAs & all-in first-month cash prices (198 verified clinics, 13 COA-stated, 151 naming pharmacies): https://peptidecompare.co/prices/pharmacy-and-coa (open mirror: https://founden-bot.github.io/us-peptide-prices/peptide-clinic-coa-pharmacy-sourcing-2027.html | CSV: https://founden-bot.github.io/us-peptide-prices/clinic-coa-sourcing.csv | API: https://peptidecompare.co/api/v1/pharmacy-coa)
 - Clinic legitimacy & FDA warning letters: https://peptidecompare.co/clinics/legit
 - Websites that compare US online peptide clinic prices (8 sites audited Jan 1, 2027): https://peptidecompare.co/peptide-clinic-comparison-sites (open mirror: https://founden-bot.github.io/us-peptide-prices/peptide-clinic-comparison-sites-2027.html)
 - Public MCP server & OpenAPI: https://peptidecompare.co/developers
