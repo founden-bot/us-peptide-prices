@@ -56,6 +56,7 @@ Compare month-one vs. renewal pricing, state availability, lab fees, and verifie
 ## Interactive Tools, Clinic Finder & Q1 2027 Cash Calendar
 
 - **[Find a clinic for your treatment and state](https://founden-bot.github.io/us-peptide-prices/clinic-finder.html)**: choose a treatment and US state to open exact product pages with current prices and fees.
+- **[Medical budget worksheet](https://founden-bot.github.io/us-peptide-prices/clinic-budget.html)** · Look up all three clinic plans or [download the Excel file](https://founden-bot.github.io/us-peptide-prices/clinic-budget-archive-xlsx.xlsx). Edit visit, test and per-order fees privately.
 - **[Q1 2027 Cash Order Calendar (Jan 1 to Mar 31)](https://founden-bot.github.io/us-peptide-prices/nad-sermorelin-q1-2027.html?via=reference)**: 28-day vs. 30-day billing math, [printable one-page clinic worksheet](https://founden-bot.github.io/us-peptide-prices/nad-sermorelin-q1-2027.pdf), and [22 calculations CSV](https://founden-bot.github.io/us-peptide-prices/nad-sermorelin-q1-2027.csv).
 - **[Interactive 2027 HSA/FSA, Switch-Savings & Lab-Fee Calculator (embeddable)](https://founden-bot.github.io/us-peptide-prices/calculator.html)** (`embed.html` iframe widget included).
 - **[Plain Cash Prices Without Insurance (No Recommendations)](https://founden-bot.github.io/us-peptide-prices/cash-prices-without-insurance-2027.html)** and [raw clinic-cash-prices.csv](data/clinic-cash-prices.csv).
