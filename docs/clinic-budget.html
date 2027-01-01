@@ -33,6 +33,19 @@ details{font-size:14px}summary{padding:12px 0}details p{font-size:14px}.inputs{d
 footer{padding-top:18px;border-top:1px solid var(--line)}footer p{font-size:14px}footer h2{margin-bottom:8px}
 #caption{font-size:14px;color:var(--muted)}.private{font-size:13px}
 @media(max-width:480px){main{padding-top:12px}article{padding:14px 12px 0}.inputs{gap:10px}.brand svg+svg{width:162px}.brand svg:first-child{width:28px;height:28px}.name{gap:8px}.name img{width:25px;height:25px}.line h2{font-size:16px}.controls label:first-child{flex-basis:68px}.controls label:nth-child(2){flex-basis:114px}.controls{gap:6px}.controls button{padding:8px}header{gap:6px}.terms{font-size:12px}}
+.short-title{display:none}
+@media screen and (max-height:620px){
+ main{padding:8px 10px 24px}header{padding-bottom:6px;gap:4px;font-size:12px}
+ .brand svg:first-child{width:22px;height:22px}.brand svg+svg{width:136px}
+ h1{font-size:17px;line-height:1.24;margin:8px 0;letter-spacing:-.02em}
+ .long-title,.intro{display:none}.short-title{display:inline}
+ .controls{margin:8px 0 5px}.private{font-size:12px}
+ article{margin:8px 0;padding:10px 11px 0;border-radius:12px}
+ .name{gap:7px}.name img{width:25px;height:25px}.line h2{font-size:16px}
+ strong{font-size:23px}.terms{font-size:12px}
+ .result{font-size:13px;margin-top:6px;padding:5px 8px}
+ summary,.source{padding:10px 0}
+}
 @media print{.controls button,.links,details{display:none}article{break-inside:avoid}main{padding:0}h1{font-size:25px}p{font-size:12px}}
 </style></head>
 <body><main><header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Brand mark">
@@ -47,8 +60,8 @@ footer{padding-top:18px;border-top:1px solid var(--line)}footer p{font-size:14px
   <text x="0" y="35" font-family="Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.5" fill="#141416">PeptideCompare.co</text>
 </svg>
 </div><span>US cash prices · Jan 1, 2027</span></header>
-<h1>What will each clinic cost?</h1>
-<p>Compare three monthly quotes for prescribed NAD+ injections, 1,000 mg per order. Edit the prices and any fees to match your written quotes.</p>
+<h1><span class="long-title">What will each clinic cost?</span><span class="short-title">Prescribed NAD+ injections · 1,000 mg per order</span></h1>
+<p class="intro">Compare three monthly quotes for prescribed NAD+ injections, 1,000 mg per order. Edit the prices and any fees to match your written quotes.</p>
 <div class="controls"><label>Orders<input type="number" inputmode="numeric" data-key="orders" value="3" min="1" max="120" step="1" required></label><label>Total budget ($)<input type="number" inputmode="decimal" data-key="budget" value="" min="0" max="999999.99" step=".01" placeholder="Optional"></label><button id="clear" type="button">Reset</button></div>
 <p class="private">Your edits stay in this tab. The links open the original plans without your entries.</p>
 <noscript><p>To change the examples, open the Excel workbook below.</p></noscript>
