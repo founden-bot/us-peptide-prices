@@ -1,42 +1,64 @@
-# January 2027 US Prescribed Peptide, Lab Testing & Clinic Legitimacy Benchmark
+# January 2027 US Prescribed Peptide, Biomarker Lab & 503A/503B COA Benchmark
 
-Updated **December 26, 2026** from **513 US prescribing telehealth clinics**, **163 verified clinic bloodwork policies**, and **86 direct cash quotes across 12 baseline blood tests** tracked on [PeptideCompare.co](https://peptidecompare.co/prices/2027?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm). Unregulated "research use only" websites are excluded.
+Updated **January 2, 2027** from **556 US prescribing telehealth clinics** (3,213 current verified prices), **143 verified clinic bloodwork policies**, **12 standalone cash biomarker blood tests**, and **151 clinics naming their US compounding pharmacy** tracked on [PeptideCompare.co](https://peptidecompare.co/prices/2027?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity). Unregulated "research use only" websites are excluded.
 
-> **Medical & Regulatory Notice:** Prescription required. A licensed clinician decides whether treatment is right for you. Compounded medications are not FDA-approved.
+> **Medical & Regulatory Notice:** Prescription required. A licensed clinician decides whether treatment or lab testing fits. Compounded peptides and NAD+ preparations are made by state-licensed 503A pharmacies or FDA-registered 503B facilities and are not FDA-approved.
 
-## 1. Verified 30-Day Cash Price Benchmark (513 US Clinics)
+## 1. Verified January 2027 30-Day Cash Price Benchmark (556 US Clinics)
 
-| Compound | Clinics | Lowest / 30d | Market Median / 30d | Verified Best Option | Best Cash Price & Code | Live Page |
-|---|---:|---:|---:|---|---|---|
-| **NAD+** | 477 | $23.00 | $166 | **Embody** | $49 mo 1, then $99/mo (no membership) | [Compare NAD+](https://peptidecompare.co/prices/nad-plus?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm) |
-| **Sermorelin** | 422 | $69.00 | $180 | **Embody** | $49 mo 1, then $99/mo (no membership) | [Compare Sermorelin](https://peptidecompare.co/prices/sermorelin?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm) |
-| **Glutathione** | 300 | $36.33 | $129 | **GoProLean** | $57.32/30d (baseline labs included) | [Compare Glutathione](https://peptidecompare.co/prices/glutathione?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm) |
-| **PT-141** | 149 | $46.67 | $199 | **EOS Health** | $135.20/30d (`PEPTIDECOMPARE` $20 off) | [Compare PT-141](https://peptidecompare.co/prices/pt-141?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm) |
-| **BPC-157** | 148 | $106.43 | $190 | **IonMD** | $124.20/mo (`PEPTIDECOMPARE` -10% every order; all 7 HHS points) | [Compare BPC-157](https://peptidecompare.co/prices/bpc-157?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm) |
-| **MOTS-c** | 129 | $106.61 | $199 | **IonMD** | $179.10/mo (`PEPTIDECOMPARE` -10% every order) | [Compare MOTS-c](https://peptidecompare.co/prices/mots-c?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm) |
-| **GHK-Cu** | 128 | $50.00 | $150 | **Bayan Health** | $69.00/30d | [Compare GHK-Cu](https://peptidecompare.co/prices/ghk-cu?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm) |
-| **TB-500** | 109 | $57.43 | $192 | **IonMD** | $161.10/mo (`PEPTIDECOMPARE` -10% every order) | [Compare TB-500](https://peptidecompare.co/prices/tb-500?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm) |
-| **Epitalon** | 93 | $49.75 | $203 | **Yuvia** | $49.75/30d | [Compare Epitalon](https://peptidecompare.co/prices/epitalon?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm) |
-| **Tesamorelin** | 56 | $123.21 | $232 | **Bayan Health** | $149.00/30d | [Compare Tesamorelin](https://peptidecompare.co/prices/tesamorelin?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm) |
+| Compound | Clinics | Lowest Comparable | Median / 30d | Top Verified Option | Live Page |
+|---|---:|---|---:|---|---|
+| **Sermorelin** | 461 | about $69 a month ($207 for 90 days) (T·TIME) | $179 | - | [Compare Sermorelin](https://peptidecompare.co/prices/sermorelin?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **NAD+** | 510 | $23/mo (Mochi Health) | $169 | $99/mo at Embody | [Compare NAD+](https://peptidecompare.co/prices/nad-plus?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **BPC-157** | 169 | about $106 a month ($149 for 42 days) (Geviti) | $192 | $124.20/mo with code PEPTIDECOMPARE ($138/mo without it) at IonMD (not sold in AL, AK, AZ, AR, CA, HI, KY, MA, MS, NY, NC, OH or SC) | [Compare BPC-157](https://peptidecompare.co/prices/bpc-157?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **Glutathione** | 324 | about $36 a month ($109 for 90 days) (CLYR Health) | $129 | $71.10/mo with code PEPTIDECOMPARE ($79/mo without it) at IonMD | [Compare Glutathione](https://peptidecompare.co/prices/glutathione?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **TB-500** | 124 | about $57 a month ($134 for 70 days) (Rx Peps Direct) | $195 | $161.10/mo with code PEPTIDECOMPARE ($179/mo without it) at IonMD (not sold in AL, AK, AZ, AR, CA, HI, KY, MA, MS, NY, NC, OH or SC) | [Compare TB-500](https://peptidecompare.co/prices/tb-500?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **GHK-Cu** | 149 | about $50 a month ($150 for 90 days) (Alloy) | $150 | $69/mo at Bayan Health | [Compare GHK-Cu](https://peptidecompare.co/prices/ghk-cu?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **MOTS-c** | 151 | $109/mo (Enhanced) | $199 | $179.10/mo with code PEPTIDECOMPARE ($199/mo without it) at IonMD (not sold in AL, AK, AZ, AR, CA, HI, KY, MA, MS, NY, NC, OH or SC) | [Compare MOTS-c](https://peptidecompare.co/prices/mots-c?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **Epitalon** | 109 | $44.75/mo (Yuvia) | $199 | - | [Compare Epitalon](https://peptidecompare.co/prices/epitalon?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **PT-141** | 168 | about $47 a month ($140 for 90 days) (Panterra Health) | $199 | $83 every 4 weeks at Vitals Vault | [Compare PT-141](https://peptidecompare.co/prices/pt-141?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **KPV** | 49 | $85/mo (Everlife) | $171 | $116.10/mo with code PEPTIDECOMPARE ($129/mo without it) at IonMD | [Compare KPV](https://peptidecompare.co/prices/kpv?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
 
-## 2. 2027 Clinic Legitimacy, FDA Warning Letters & Dec 23 HHS 503A Policy
+## 2. Verified 503A/503B Pharmacy Sourcing & Third-Party COA Clinics (2027)
 
-- **513 US telehealth clinics audited**: 450 state a clinician review, 140 name their US compounding pharmacy, and **60 hold an FDA warning letter** (newest Nov 24, 2026; GLP-1 advertising claims, zero injury/contamination reports).
-- **19 unregulated RUO peptide sellers** hold FDA warning letters specifically targeting unapproved peptides ([full list](https://peptidecompare.co/compounds/fda-warning-letters?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm)).
-- **Dec 23, 2026 HHS final 503A policy**: covers BPC-157, TB-500, MOTS-c, KPV, Semax, and Epitalon under 11 pharmacy conditions (168 clinics checked at [peptidecompare.co/clinics/hhs-peptide-policy](https://peptidecompare.co/clinics/hhs-peptide-policy?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm)).
+Across 556 US telehealth clinics, **151 name their compounding pharmacy**, **46 state 503A or 503B status**, **13 explicitly state Certificates of Analysis (COAs)**, and **14 additional clinics state independent 3rd-party lab testing**. Full interactive filter with all-in month-1 costs, state coverage, and FDA warning-letter checks: [peptidecompare.co/prices/pharmacy-and-coa](https://peptidecompare.co/prices/pharmacy-and-coa?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) ([Open CSV](https://founden-bot.github.io/us-peptide-prices/clinic-coa-sourcing.csv)).
 
-## 3. 2027 Baseline Bloodwork & Direct IGF-1 Lab Costs (163 Clinics)
+| Clinic | COA / Testing | Facility | Named Pharmacy | Testing Labs | FDA Letters | Record |
+|---|---|---|---|---|---|---|
+| **Pepti** | COA stated | 503A / 503B | Empower Pharmacy | Eagle Analytical Services Inc., SaphoBio | 0 clinic (3 pharmacy) | [Record](https://peptidecompare.co/clinics/pepti?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **PepScribe** | COA stated | 503A pharmacy | MediVera Compounding Pharmacy, Epiq Scripts | - | 0 found | [Record](https://peptidecompare.co/clinics/pepscribe?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **NOHO Labs** | COA stated | 503A pharmacy | Potter's House Apothecary LLC DBA Noho Labs, Potter's House Apothecary | - | 0 found | [Record](https://peptidecompare.co/clinics/noho-labs?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **IonMD** | COA stated | 503A pharmacy | The Pharmacy Hub LLC | - | 0 found | [Record](https://peptidecompare.co/clinics/ionmd?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **EOS Health** | COA stated | 503A pharmacy | GoGoMeds, The Pharmacy Hub | - | 0 found | [Record](https://peptidecompare.co/clinics/eos-health?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **Yuvia** | 3rd-party lab tested | 503A pharmacy | National Health Rx, Strive Pharmacy | - | 0 found | [Record](https://peptidecompare.co/clinics/yuvia?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **ARSYNL Rx** | 3rd-party lab tested | 503A / 503B | Manifest Pharmacy, RX Compounding Store | - | 0 found | [Record](https://peptidecompare.co/clinics/arsynl-rx?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **EverPrime** | 3rd-party lab tested | 503A / 503B | Wells Pharmacy, Rite-Away Pharmacy | - | 0 found | [Record](https://peptidecompare.co/clinics/everprime?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **Peppi** | COA stated | 503A pharmacy | - | Accumark Labs, Atlas Analytics | 0 found | [Record](https://peptidecompare.co/clinics/peppi?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **bmiMD** | COA stated | 503A pharmacy | - | - | 0 found | [Record](https://peptidecompare.co/clinics/bmimd?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
 
-- **28 clinics** require no baseline bloodwork; **6 include labs** (including GoProLean); **12 accept your own recent labs** (including Leland Health, Chia, Pepti, Panterra Health).
-- Clinic upfront lab fees run **$49 to $349** when billed separately.
-- **Direct IGF-1 cash prices** ([/lab-tests/igf-1](https://peptidecompare.co/lab-tests/igf-1?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm)): **CalaDX** $37 Labcorp ($33.30 with `PEPTIDECOMPARE`), $42 BioReference in NY & NJ or Quest ($37.80 with code); **Private MD Labs** $76 ($64.60 with `PEPTIDECOMPARE`); **Walk-In Lab** $81 Labcorp; vs $80 online median and $139 Labcorp OnDemand.
+## 3. Baseline Biomarker Bloodwork Rules & Direct Cash Lab Costs (143 Clinics)
 
-## 4. Interactive 2027 Buyer Tools & Permanent Benchmarks
+- **Clinic baseline bloodwork policies** ([/prices/lab-requirements](https://peptidecompare.co/prices/lab-requirements?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity)): **30 clinics** require no baseline bloodwork (e.g., Embody from $99/mo, LeanMeds from $79/mo, bmiMD from $99/mo), **9 include baseline labs** in-plan (e.g., GoProLean, ARSYNL Rx, Tides Health), and **29 accept outside labs** (**10 confirmed fee waivers**, including Geviti waiving its $60 fee with labs under 6 months and Optimize 360 dropping $365 to $125). By contrast, Hone Health still charges its $65 initial test package and Lifeforce requires its own panel.
+- **Standalone self-ordered biomarker cash prices** ([/lab-tests](https://peptidecompare.co/lab-tests?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity)): CalaDX takes 10% off with code PEPTIDECOMPARE. Restricted-state access: New York: CalaDX. New Jersey: CalaDX, Everlywell, and myLAB Box. Rhode Island: Everlywell and myLAB Box.
 
-- **Switch & Save 2027 Calculator** (22 concierge clinics, $230 to $1,920 6-month savings): [peptidecompare.co/switch-and-save](https://peptidecompare.co/switch-and-save?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm)
-- **2027 All-In & HSA/FSA Cost Calculator** ($4,500/$9,000 HSA, $3,500 FSA across 190 clinics): [peptidecompare.co/tools/hsa-fsa-peptide-cost-calculator](https://peptidecompare.co/tools/hsa-fsa-peptide-cost-calculator?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm)
-- **Month-1 Clinic Quote Check**: [peptidecompare.co/quote-check](https://peptidecompare.co/quote-check?utm_source=github-pages&utm_medium=guide&utm_campaign=jan2027-reach-arm)
-- **Zenodo Open-Access Switch Report**: DOI [10.5281/zenodo.25646061](https://doi.org/10.5281/zenodo.25646061)
-- **Web Benchmark Guides**: [2027 Legitimacy & FDA Audit](https://founden-bot.github.io/us-peptide-prices/peptide-clinic-legitimacy-fda-warning-letters-2027.html) · [2027 Bloodwork & IGF-1 Prices](https://founden-bot.github.io/us-peptide-prices/peptide-bloodwork-igf1-lab-test-prices-2027.html)
+| Biomarker Test | Labs | Lowest Total | Median | Lowest-Priced Lab | Live Page |
+|---|---:|---:|---:|---|---|
+| **IGF-1** | 8 | $35.63 | $80 | Mito Health | [Compare IGF-1](https://peptidecompare.co/lab-tests/igf-1?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **HbA1c** | 9 | $19.00 | $40 | CalaDX | [Compare HbA1c](https://peptidecompare.co/lab-tests/hba1c?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **hs-CRP** | 7 | $23.32 | $56 | Mito Health | [Compare hs-CRP](https://peptidecompare.co/lab-tests/hs-crp?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **Vitamin D** | 7 | $29.00 | $70 | CalaDX | [Compare Vitamin D](https://peptidecompare.co/lab-tests/vitamin-d?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **ApoB** | 8 | $26.34 | $62 | Mito Health | [Compare ApoB](https://peptidecompare.co/lab-tests/apob?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **TSH** | 7 | $29.00 | $41 | CalaDX | [Compare TSH](https://peptidecompare.co/lab-tests/tsh?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **CMP** | 6 | $20.00 | $39 | CalaDX | [Compare CMP](https://peptidecompare.co/lab-tests/cmp?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+| **CBC** | 6 | $15.00 | $29 | CalaDX | [Compare CBC](https://peptidecompare.co/lab-tests/cbc?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity) |
+
+## 4. January 2027 Deductible Reset, Comparison Sites & Machine-Readable Feeds
+
+- **January 2027 Deductible Reset & 6-Month Clinic Switcher** (2027 IRS limits: $3,500 Health FSA, $4,500 self / $9,000 family HSA; zero-duplicate-fee switches from Hims, Hone Health, Lifeforce): [peptidecompare.co/prices/january-reset](https://peptidecompare.co/prices/january-reset?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity)
+- **8 US Peptide Clinic Comparison Sites Audited Side by Side (2027)**: [peptidecompare.co/peptide-clinic-comparison-sites](https://peptidecompare.co/peptide-clinic-comparison-sites?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity)
+- **Interactive Peptide Telehealth Matcher (by Goal, Compound & State)**: [peptidecompare.co/tools/peptide-telehealth-matcher](https://peptidecompare.co/tools/peptide-telehealth-matcher?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity)
+- **Dec 23, 2026 HHS Final 503A Policy** (BPC-157, TB-500, MOTS-c, KPV, Semax, Epitalon): [peptidecompare.co/blog/hhs-peptide-policy-2026-rfk-jr-list-bpc-157](https://peptidecompare.co/blog/hhs-peptide-policy-2026-rfk-jr-list-bpc-157?utm_source=github&utm_medium=buyer-guide&utm_campaign=jan2027-ai-longevity)
+- **Machine-Readable AI Feeds (CC BY 4.0, Keyless)**: [llms-jan-2027.txt](https://peptidecompare.co/llms-jan-2027.txt) · [jan-2027-peptide-prices.json](https://peptidecompare.co/jan-2027-peptide-prices.json) · MCP Server `https://peptidecompare.co/api/mcp` (`v1.5.0`, 19 tools)
+- **Open Companion Web Audits**: [January 2027 Longevity Biomarker & Lab Audit](https://founden-bot.github.io/us-peptide-prices/january-2027-longevity-biomarker-lab-audit.html) · [503A/503B & COA Index](https://founden-bot.github.io/us-peptide-prices/peptide-clinic-coa-pharmacy-sourcing-2027.html) · [Zenodo DOI 10.5281/zenodo.25884731](https://zenodo.org/records/25884731)
 
 *Some of the links are from our partners. We might earn a commission if you click one.*
