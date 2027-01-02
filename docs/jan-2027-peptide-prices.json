@@ -864,6 +864,93 @@
       "url": "https://peptidecompare.co/clinics/sprout-health#clinic-facts"
     }
   ],
+  "baseline_biomarkers_and_labs": {
+    "verified_lab_policy_clinics": 143,
+    "no_labs_required_clinics": 30,
+    "labs_included_clinics": 9,
+    "extra_lab_fee_clinics": 18,
+    "accepts_outside_labs_clinics": 29,
+    "outside_labs_waive_fee_clinics": 10,
+    "clinic_panel_only_clinics": 3,
+    "standalone_blood_tests": [
+      {
+        "key": "igf-1",
+        "name": "IGF-1",
+        "labs_compared": 8,
+        "lowest_total_usd": 35.63,
+        "median_total_usd": 80,
+        "highest_total_usd": 139,
+        "url": "https://peptidecompare.co/lab-tests/igf-1"
+      },
+      {
+        "key": "hba1c",
+        "name": "HbA1c",
+        "labs_compared": 9,
+        "lowest_total_usd": 19,
+        "median_total_usd": 40,
+        "highest_total_usd": 74,
+        "url": "https://peptidecompare.co/lab-tests/hba1c"
+      },
+      {
+        "key": "hs-crp",
+        "name": "hs-CRP",
+        "labs_compared": 7,
+        "lowest_total_usd": 23.32,
+        "median_total_usd": 56,
+        "highest_total_usd": 79,
+        "url": "https://peptidecompare.co/lab-tests/hs-crp"
+      },
+      {
+        "key": "vitamin-d",
+        "name": "Vitamin D",
+        "labs_compared": 7,
+        "lowest_total_usd": 29,
+        "median_total_usd": 70,
+        "highest_total_usd": 99,
+        "url": "https://peptidecompare.co/lab-tests/vitamin-d"
+      },
+      {
+        "key": "apob",
+        "name": "ApoB",
+        "labs_compared": 8,
+        "lowest_total_usd": 26.34,
+        "median_total_usd": 62,
+        "highest_total_usd": 90,
+        "url": "https://peptidecompare.co/lab-tests/apob"
+      },
+      {
+        "key": "tsh",
+        "name": "TSH",
+        "labs_compared": 7,
+        "lowest_total_usd": 29,
+        "median_total_usd": 41,
+        "highest_total_usd": 139,
+        "url": "https://peptidecompare.co/lab-tests/tsh"
+      },
+      {
+        "key": "cmp",
+        "name": "CMP",
+        "labs_compared": 6,
+        "lowest_total_usd": 20,
+        "median_total_usd": 39,
+        "highest_total_usd": 49,
+        "url": "https://peptidecompare.co/lab-tests/cmp"
+      },
+      {
+        "key": "cbc",
+        "name": "CBC",
+        "labs_compared": 6,
+        "lowest_total_usd": 15,
+        "median_total_usd": 29,
+        "highest_total_usd": 33,
+        "url": "https://peptidecompare.co/lab-tests/cbc"
+      }
+    ],
+    "lab_codes_note": "CalaDX takes 10% off with code PEPTIDECOMPARE.",
+    "restricted_states_note": "New York: CalaDX. New Jersey: CalaDX, Everlywell, and myLAB Box. Rhode Island: Everlywell and myLAB Box.",
+    "lab_requirements_url": "https://peptidecompare.co/prices/lab-requirements",
+    "lab_tests_url": "https://peptidecompare.co/lab-tests"
+  },
   "key_pages": {
     "all_prices": "https://peptidecompare.co/prices",
     "pharmacy_and_coa": "https://peptidecompare.co/prices/pharmacy-and-coa",
@@ -872,6 +959,8 @@
     "january_promo_check": "https://peptidecompare.co/tools/january-promo-check",
     "new_year_deals": "https://peptidecompare.co/prices/deals/new-year",
     "lab_requirements": "https://peptidecompare.co/prices/lab-requirements",
+    "lab_tests": "https://peptidecompare.co/lab-tests",
+    "telehealth_matcher": "https://peptidecompare.co/tools/peptide-telehealth-matcher",
     "if_not_approved": "https://peptidecompare.co/prices/if-not-approved"
   },
   "endpoints": {
@@ -883,6 +972,8 @@
     "llms_full": "https://peptidecompare.co/llms-full.txt",
     "prices_csv": "https://peptidecompare.co/data/peptide-prices.csv",
     "coa_csv": "https://peptidecompare.co/data/open/clinic-coa-sourcing.csv",
-    "coa_api": "https://peptidecompare.co/api/v1/pharmacy-coa"
+    "coa_api": "https://peptidecompare.co/api/v1/pharmacy-coa",
+    "lab_requirements_csv": "https://peptidecompare.co/data/open/lab-requirements.csv",
+    "lab_test_prices_csv": "https://peptidecompare.co/data/lab-test-prices.csv"
   }
 }

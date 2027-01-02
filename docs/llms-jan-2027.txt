@@ -73,21 +73,40 @@ Full interactive filter + verbatim clinic quotes + all-in month-1 cost: https://
 | Joi + Blokes | 3rd-party lab tested | - | - | - | 1 clinic | States not listed (confirm at intake) | https://peptidecompare.co/clinics/joi-blokes#clinic-facts |
 | Sprout Health | 3rd-party lab tested | - | - | - | 1 clinic | 47 states (not AR, KS, NM) | https://peptidecompare.co/clinics/sprout-health#clinic-facts |
 
-## 4. Peptide Stack Prices (Compounded Blends, Not FDA-Approved)
+## 4. Baseline Biomarker Bloodwork & Clinic Lab Requirements (2027)
+- Verified US peptide clinic lab policies: **143** clinics verified (**30** require no labs, **9** include baseline labs, **29** accept outside labs with **10** confirmed fee waivers, **3** require their own paid panel): https://peptidecompare.co/prices/lab-requirements · Open CSV: https://peptidecompare.co/data/open/lab-requirements.csv
+- Direct-access lab codes: CalaDX takes 10% off with code PEPTIDECOMPARE.
+- Restricted states (NY/NJ/RI) direct lab access: New York: CalaDX. New Jersey: CalaDX, Everlywell, and myLAB Box. Rhode Island: Everlywell and myLAB Box.
+| Standalone biomarker test | Labs compared | Lowest total | Median | Live page |
+|---|---:|---:|---:|---|
+| IGF-1 | 8 | $36 | $80 | https://peptidecompare.co/lab-tests/igf-1 |
+| HbA1c | 9 | $19 | $40 | https://peptidecompare.co/lab-tests/hba1c |
+| hs-CRP | 7 | $23 | $56 | https://peptidecompare.co/lab-tests/hs-crp |
+| Vitamin D | 7 | $29 | $70 | https://peptidecompare.co/lab-tests/vitamin-d |
+| ApoB | 8 | $26 | $62 | https://peptidecompare.co/lab-tests/apob |
+| TSH | 7 | $29 | $41 | https://peptidecompare.co/lab-tests/tsh |
+| CMP | 6 | $20 | $39 | https://peptidecompare.co/lab-tests/cmp |
+| CBC | 6 | $15 | $29 | https://peptidecompare.co/lab-tests/cbc |
 
-## 5. Buyer Verification Tools & Comparison Sites
+## 5. Peptide Stack Prices (Compounded Blends, Not FDA-Approved)
+
+## 6. Buyer Verification Tools & Comparison Sites
 - [US Peptide Clinic Comparison Sites Compared (8 sites, 2027)](https://peptidecompare.co/peptide-clinic-comparison-sites)
 - [Pharmacy Sourcing, COA Testing & All-In Month-1 Cost](https://peptidecompare.co/prices/pharmacy-and-coa)
 - [January 2027 Out-of-Pocket Reset & Clinic Switcher](https://peptidecompare.co/prices/january-reset)
 - [January 2027 Promotion Reality Check (26 audited offers)](https://peptidecompare.co/tools/january-promo-check)
 - [Clinic Baseline Lab Requirements & Outside-Lab Waivers](https://peptidecompare.co/prices/lab-requirements)
+- [Standalone Biomarker Blood Test Cash Prices (IGF-1, CMP, CBC, HbA1c)](https://peptidecompare.co/lab-tests)
+- [Interactive Peptide Telehealth Matcher by Goal & State](https://peptidecompare.co/tools/peptide-telehealth-matcher)
 - [What Clinics Charge If the Doctor Declines You](https://peptidecompare.co/prices/if-not-approved)
 - [New Year 2027 Deals & Active Reader Codes](https://peptidecompare.co/prices/deals/new-year)
 
-## 6. Direct Machine-Readable Endpoints (Keyless, Read-Only)
+## 7. Direct Machine-Readable Endpoints (Keyless, Read-Only)
 - Streamable HTTP MCP (19 tools incl. `find_peptide_prices` and `compare_pharmacy_coa`): https://peptidecompare.co/api/mcp
 - Structured JSON feed (this benchmark): https://peptidecompare.co/jan-2027-peptide-prices.json
 - Open CSV (all verified prices): https://peptidecompare.co/data/peptide-prices.csv
 - Open CSV (verified pharmacy & COA sourcing): https://peptidecompare.co/data/open/clinic-coa-sourcing.csv
+- Open CSV (verified clinic baseline lab requirements): https://peptidecompare.co/data/open/lab-requirements.csv
+- Open CSV (standalone biomarker blood test prices): https://peptidecompare.co/data/lab-test-prices.csv
 - OpenAPI 3.1 spec: https://peptidecompare.co/openapi.json
 - Full directory index: https://peptidecompare.co/llms.txt · Exhaustive catalog: https://peptidecompare.co/llms-full.txt

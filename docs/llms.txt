@@ -87,3 +87,5 @@ Disclosure: Some of the links are from our partners. We might earn a commission 
 - [Verified 503A/503B Pharmacy & COA Sourcing CSV](https://founden-bot.github.io/us-peptide-prices/clinic-coa-sourcing.csv)
 
 - January 2027 US longevity & recovery cash-pay audit (556 clinics, COAs, refund traps, IGF-1 labs): https://founden-bot.github.io/us-peptide-prices/january-2027-longevity-recovery-cash-audit.html
+- January 2027 US longevity peptide & baseline biomarker bloodwork cash-pay audit (143 clinic lab rules, 12 direct blood tests): https://founden-bot.github.io/us-peptide-prices/january-2027-longevity-biomarker-lab-audit.html
+- January 2027 clinic lab requirements CSV (174 rows): https://founden-bot.github.io/us-peptide-prices/january-2027-clinic-lab-requirements.csv
