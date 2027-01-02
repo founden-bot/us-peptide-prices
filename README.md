@@ -55,6 +55,28 @@ Compare month-one vs. renewal pricing, state availability, lab fees, and verifie
 
 *Disclosure: Some of the links on PeptideCompare.co are from our partners. We might earn a commission if you click one.*
 
+## Verified 503A/503B Pharmacy Sourcing & Third-Party COA Index (Jan 2027)
+
+Full interactive filter across 556 US clinics (151 naming their pharmacy, 13 stating COAs, 14 more stating 3rd-party lab testing): **[Compare Pharmacy & COA Sourcing on PeptideCompare.co](https://peptidecompare.co/prices/pharmacy-and-coa?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community)** · **[Open CSV](https://founden-bot.github.io/us-peptide-prices/clinic-coa-sourcing.csv)** · **[Concise AI Markdown Feed (`llms-jan-2027.txt`)](https://peptidecompare.co/llms-jan-2027.txt)** · **[Structured JSON Feed](https://peptidecompare.co/jan-2027-peptide-prices.json)** · **Keyless MCP v1.5.0 (`compare_pharmacy_coa`)**: `https://peptidecompare.co/api/mcp`.
+
+| Clinic | COA / Testing | Facility | Named Pharmacy | Testing Labs | FDA Letters | States |
+|---|---|---|---|---|---|---|
+| [Pepti](https://peptidecompare.co/clinics/pepti?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | COA stated | 503A / 503B | Empower Pharmacy | Eagle Analytical Services Inc., SaphoBio | 0 clinic (3 pharmacy) | 49 states, not Oklahoma |
+| [PepScribe](https://peptidecompare.co/clinics/pepscribe?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | COA stated | 503A pharmacy | MediVera Compounding Pharmacy, Epiq Scripts | - | 0 found | All 50 states |
+| [NOHO Labs](https://peptidecompare.co/clinics/noho-labs?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | COA stated | 503A pharmacy | Potter's House Apothecary LLC DBA Noho Labs, Potter's House Apothecary | - | 0 found | States not listed (confirm at intake) |
+| [IonMD](https://peptidecompare.co/clinics/ionmd?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | COA stated | 503A pharmacy | The Pharmacy Hub LLC | - | 0 found | States not listed (confirm at intake) |
+| [EOS Health](https://peptidecompare.co/clinics/eos-health?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | COA stated | 503A pharmacy | GoGoMeds, The Pharmacy Hub | - | 0 found | States not listed (confirm at intake) |
+| [Yuvia](https://peptidecompare.co/clinics/yuvia?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | 3rd-party lab tested | 503A pharmacy | National Health Rx, Strive Pharmacy | - | 0 found | 43 states (7 excluded) |
+| [ARSYNL Rx](https://peptidecompare.co/clinics/arsynl-rx?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | 3rd-party lab tested | 503A / 503B | Manifest Pharmacy, RX Compounding Store | - | 0 found | All 50 states |
+| [EverPrime](https://peptidecompare.co/clinics/everprime?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | 3rd-party lab tested | 503A / 503B | Wells Pharmacy, Rite-Away Pharmacy | - | 0 found | 40 states (10 excluded) |
+| [Peppi](https://peptidecompare.co/clinics/peppi?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | COA stated | 503A pharmacy | - | Accumark Labs, Atlas Analytics | 0 found | States not listed (confirm at intake) |
+| [bmiMD](https://peptidecompare.co/clinics/bmimd?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | COA stated | 503A pharmacy | - | - | 0 found | Not sold in SC |
+| [Affinity Direct](https://peptidecompare.co/clinics/affinity-direct?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | COA stated | 503A pharmacy | - | - | 0 found | All 50 states |
+| [Kora MD](https://peptidecompare.co/clinics/kora-md?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | 3rd-party lab tested | - | RedRock Pharmacy | - | 0 found | All 50 states + DC |
+| [PlexusDx](https://peptidecompare.co/clinics/plexusdx?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | 3rd-party lab tested | 503A pharmacy | The Pharmacy Hub, GoGoMeds | - | 1 clinic | States not listed (confirm at intake) |
+| [Rugiet](https://peptidecompare.co/clinics/rugiet?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | 3rd-party lab tested | - | The Pharmacy Hub | - | 0 found | States not listed (confirm at intake) |
+| [Rx Peps Direct](https://peptidecompare.co/clinics/rxpepsdirect?utm_source=github&utm_medium=readme&utm_campaign=jan2027-coa-community#clinic-facts) | COA stated | 503A / 503B | - | - | 0 found | 28 states, not Alabama, Arkansas, California, Georgia, Hawaii, Kentucky, Maryland, Massachusetts, Minnesota, Mississippi, Missouri, Nebraska, New Mexico, North Carolina, Ohio, Oklahoma, Oregon, South Carolina, South Dakota, Tennessee, Virginia and West Virginia |
+
 ## Interactive Tools, Clinic Finder & Q1 2027 Cash Calendar
 
 - **[Find a clinic for your treatment and state](https://founden-bot.github.io/us-peptide-prices/clinic-finder.html)**: choose a treatment and US state to open exact product pages with current prices and fees.

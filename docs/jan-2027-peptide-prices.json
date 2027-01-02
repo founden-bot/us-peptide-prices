@@ -1,0 +1,888 @@
+{
+  "schema_version": "1.0",
+  "title": "PeptideCompare.co January 2027 US Cash-Pay Peptide Clinic Price & COA/503A Safety Index",
+  "generated_on": "2026-12-31",
+  "license": "CC BY 4.0",
+  "attribution": "Prices & sourcing: PeptideCompare.co (https://peptidecompare.co), CC BY 4.0. Link the specific clinic or compound page cited.",
+  "disclosure": "Some of the links are from our partners. We might earn a commission if you click one.",
+  "regulatory_notice": "Compounded peptides and NAD+ preparations are made by state-licensed 503A pharmacies or FDA-registered 503B facilities for individual prescriptions and are NOT FDA-approved. Excludes unregulated 'research use only' sellers. Not medical or tax advice.",
+  "catalog_summary": {
+    "priced_us_clinics": 556,
+    "current_verified_prices": 3213,
+    "hsa_fsa_clinics": 181,
+    "insurance_not_billed_clinics": 121,
+    "clinics_naming_pharmacy": 151,
+    "clinics_stating_503a_or_503b": 46,
+    "clinics_stating_coa": 13,
+    "clinics_stating_third_party_testing": 14
+  },
+  "hsa_fsa_2027_limits": {
+    "health_fsa_usd": 3500,
+    "health_fsa_carryover_usd": 700,
+    "hsa_self_only_usd": 4500,
+    "hsa_family_usd": 9000,
+    "hdhp_min_deductible_self_usd": 1750,
+    "hdhp_min_deductible_family_usd": 3500,
+    "sources": [
+      "IRS Rev. Proc. 2026-24",
+      "IRS Rev. Proc. 2026-35"
+    ]
+  },
+  "hhs_503a_policy_dec_2026": {
+    "effective_date": "2026-12-23",
+    "summary": "HHS issued a final 503A compounding policy covering six single-ingredient peptides (BPC-157, TB-500, MOTS-c, KPV, Semax, Epitalon) subject to state board rules (Kentucky Board of Pharmacy still bars all six). Blends remain outside the single-ingredient rule.",
+    "guide_url": "https://peptidecompare.co/blog/hhs-peptide-policy-2026-rfk-jr-list-bpc-157"
+  },
+  "compounds": [
+    {
+      "key": "sermorelin",
+      "name": "Sermorelin",
+      "clinics": 461,
+      "prices": 570,
+      "lowest_comparable": "about $69 a month ($207 for 90 days)",
+      "lowest_clinic": "T·TIME",
+      "median_monthly_usd": 179,
+      "top_option": null,
+      "active_codes": [
+        "T·TIME: tablets $180.09 for your first 90 days with code PEPTIDECOMPARE, $207 (≈ $69/mo) without it",
+        "EOS Health: injection from $120/mo, code PEPTIDECOMPARE ($20 off your first order as a new patient)",
+        "IonMD: injection $152.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $169/mo without it"
+      ],
+      "url": "https://peptidecompare.co/prices/sermorelin"
+    },
+    {
+      "key": "nad-plus",
+      "name": "NAD+",
+      "clinics": 510,
+      "prices": 795,
+      "lowest_comparable": "$23/mo",
+      "lowest_clinic": "Mochi Health",
+      "median_monthly_usd": 169,
+      "top_option": "$99/mo at Embody",
+      "active_codes": [
+        "Reboost: injection from $129/mo, code PEPTIDECOMPARE ($50 off your first order (also pre-filled through our link))",
+        "EOS Health: injection from $134.25/mo, code PEPTIDECOMPARE ($20 off your first order as a new patient)",
+        "IonMD: injection $134.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $149/mo without it"
+      ],
+      "url": "https://peptidecompare.co/prices/nad-plus"
+    },
+    {
+      "key": "bpc-157",
+      "name": "BPC-157",
+      "clinics": 169,
+      "prices": 213,
+      "lowest_comparable": "about $106 a month ($149 for 42 days)",
+      "lowest_clinic": "Geviti",
+      "median_monthly_usd": 192,
+      "top_option": "$124.20/mo with code PEPTIDECOMPARE ($138/mo without it) at IonMD (not sold in AL, AK, AZ, AR, CA, HI, KY, MA, MS, NY, NC, OH or SC)",
+      "active_codes": [
+        "IonMD: injection $124.20/mo with code PEPTIDECOMPARE on your first order and every renewal, $138/mo without it",
+        "Vital Step: injection from $129 a month, code peptidecompare75 ($75 off first order on 6- or 12-month plans)"
+      ],
+      "url": "https://peptidecompare.co/prices/bpc-157"
+    },
+    {
+      "key": "glutathione",
+      "name": "Glutathione",
+      "clinics": 324,
+      "prices": 392,
+      "lowest_comparable": "about $36 a month ($109 for 90 days)",
+      "lowest_clinic": "CLYR Health",
+      "median_monthly_usd": 129,
+      "top_option": "$71.10/mo with code PEPTIDECOMPARE ($79/mo without it) at IonMD",
+      "active_codes": [
+        "IonMD: injection $71.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $79/mo without it",
+        "EOS Health: injection from $103.20/mo, code PEPTIDECOMPARE ($20 off your first order as a new patient)",
+        "Vital Step: injection from $109 a month, code peptidecompare75 ($75 off first order on 6- or 12-month plans)"
+      ],
+      "url": "https://peptidecompare.co/prices/glutathione"
+    },
+    {
+      "key": "tb-500",
+      "name": "TB-500",
+      "clinics": 124,
+      "prices": 129,
+      "lowest_comparable": "about $57 a month ($134 for 70 days)",
+      "lowest_clinic": "Rx Peps Direct",
+      "median_monthly_usd": 195,
+      "top_option": "$161.10/mo with code PEPTIDECOMPARE ($179/mo without it) at IonMD (not sold in AL, AK, AZ, AR, CA, HI, KY, MA, MS, NY, NC, OH or SC)",
+      "active_codes": [
+        "IonMD: injection $161.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $179/mo without it",
+        "Vital Step: injection from $129 a month, code peptidecompare75 ($75 off first order on 6- or 12-month plans)"
+      ],
+      "url": "https://peptidecompare.co/prices/tb-500"
+    },
+    {
+      "key": "ghk-cu",
+      "name": "GHK-Cu",
+      "clinics": 149,
+      "prices": 182,
+      "lowest_comparable": "about $50 a month ($150 for 90 days)",
+      "lowest_clinic": "Alloy",
+      "median_monthly_usd": 150,
+      "top_option": "$69/mo at Bayan Health",
+      "active_codes": [
+        "IonMD: cream $78/mo with code PEPTIDECOMPARE on your first order and every renewal, $86.67/mo without it",
+        "EOS Health: cream from $99/mo, code PEPTIDECOMPARE ($20 off your first order as a new patient)"
+      ],
+      "url": "https://peptidecompare.co/prices/ghk-cu"
+    },
+    {
+      "key": "mots-c",
+      "name": "MOTS-c",
+      "clinics": 151,
+      "prices": 164,
+      "lowest_comparable": "$109/mo",
+      "lowest_clinic": "Enhanced",
+      "median_monthly_usd": 199,
+      "top_option": "$179.10/mo with code PEPTIDECOMPARE ($199/mo without it) at IonMD (not sold in AL, AK, AZ, AR, CA, HI, KY, MA, MS, NY, NC, OH or SC)",
+      "active_codes": [
+        "IonMD: injection $179.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $199/mo without it",
+        "Vital Step: injection from $129 a month, code peptidecompare75 ($75 off first order on 6- or 12-month plans)"
+      ],
+      "url": "https://peptidecompare.co/prices/mots-c"
+    },
+    {
+      "key": "epitalon",
+      "name": "Epitalon",
+      "clinics": 109,
+      "prices": 116,
+      "lowest_comparable": "$44.75/mo",
+      "lowest_clinic": "Yuvia",
+      "median_monthly_usd": 199,
+      "top_option": null,
+      "active_codes": [
+        "IonMD: injection $161.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $179/mo without it"
+      ],
+      "url": "https://peptidecompare.co/prices/epitalon"
+    },
+    {
+      "key": "pt-141",
+      "name": "PT-141",
+      "clinics": 168,
+      "prices": 205,
+      "lowest_comparable": "about $47 a month ($140 for 90 days)",
+      "lowest_clinic": "Panterra Health",
+      "median_monthly_usd": 199,
+      "top_option": "$83 every 4 weeks at Vitals Vault",
+      "active_codes": [
+        "EOS Health: injection from $135.20/mo, code PEPTIDECOMPARE ($20 off your first order as a new patient)",
+        "IonMD: $170.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $189/mo without it",
+        "RxSpan MD: injection $199/mo, code STARTNOW"
+      ],
+      "url": "https://peptidecompare.co/prices/pt-141"
+    },
+    {
+      "key": "kpv",
+      "name": "KPV",
+      "clinics": 49,
+      "prices": 61,
+      "lowest_comparable": "$85/mo",
+      "lowest_clinic": "Everlife",
+      "median_monthly_usd": 171,
+      "top_option": "$116.10/mo with code PEPTIDECOMPARE ($129/mo without it) at IonMD",
+      "active_codes": [
+        "IonMD: capsules $116.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $129/mo without it"
+      ],
+      "url": "https://peptidecompare.co/prices/kpv"
+    },
+    {
+      "key": "tesamorelin",
+      "name": "Tesamorelin",
+      "clinics": 65,
+      "prices": 72,
+      "lowest_comparable": "about $123 a month ($230 for 56 days)",
+      "lowest_clinic": "Balanced Hormone Health",
+      "median_monthly_usd": 229,
+      "top_option": "$149/mo at Bayan Health",
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/tesamorelin"
+    },
+    {
+      "key": "cjc-1295",
+      "name": "CJC-1295",
+      "clinics": 42,
+      "prices": 44,
+      "lowest_comparable": "$118/mo",
+      "lowest_clinic": "Stallion",
+      "median_monthly_usd": 235,
+      "top_option": "$149/mo at Bayan Health",
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/cjc-1295"
+    },
+    {
+      "key": "ipamorelin",
+      "name": "Ipamorelin",
+      "clinics": 4,
+      "prices": 4,
+      "lowest_comparable": "$239 every 4 weeks",
+      "lowest_clinic": "Pepti",
+      "median_monthly_usd": null,
+      "top_option": null,
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/ipamorelin"
+    },
+    {
+      "key": "semax",
+      "name": "Semax",
+      "clinics": 88,
+      "prices": 97,
+      "lowest_comparable": "about $75 a month ($209 for 84 days)",
+      "lowest_clinic": "EverPrime",
+      "median_monthly_usd": 179,
+      "top_option": "$161.10/mo with code PEPTIDECOMPARE ($179/mo without it) at IonMD (not sold in AL, AK, AZ, AR, CA, HI, KY, MA, MS, NY, NC, OH or SC)",
+      "active_codes": [
+        "IonMD: nasal spray $161.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $179/mo without it"
+      ],
+      "url": "https://peptidecompare.co/prices/semax"
+    },
+    {
+      "key": "selank",
+      "name": "Selank",
+      "clinics": 18,
+      "prices": 21,
+      "lowest_comparable": "$139/mo",
+      "lowest_clinic": "Bayan Health",
+      "median_monthly_usd": 193,
+      "top_option": null,
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/selank"
+    },
+    {
+      "key": "aod-9604",
+      "name": "AOD-9604",
+      "clinics": 9,
+      "prices": 10,
+      "lowest_comparable": "about $115 a month ($134 for 35 days)",
+      "lowest_clinic": "Rx Peps Direct",
+      "median_monthly_usd": 202,
+      "top_option": "$229 every 4 weeks at Pepti",
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/aod-9604"
+    },
+    {
+      "key": "thymosin-alpha-1",
+      "name": "Thymosin alpha-1",
+      "clinics": 31,
+      "prices": 33,
+      "lowest_comparable": "$134 for 31 days",
+      "lowest_clinic": "Rx Peps Direct",
+      "median_monthly_usd": 245,
+      "top_option": "$149/mo at Bayan Health",
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/thymosin-alpha-1"
+    },
+    {
+      "key": "kisspeptin",
+      "name": "Kisspeptin-10",
+      "clinics": 11,
+      "prices": 11,
+      "lowest_comparable": "$155/mo",
+      "lowest_clinic": "BRAVO1 Wellness",
+      "median_monthly_usd": 214,
+      "top_option": "$229 every 4 weeks at Pepti",
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/kisspeptin"
+    },
+    {
+      "key": "dsip",
+      "name": "DSIP",
+      "clinics": 29,
+      "prices": 31,
+      "lowest_comparable": "$139/mo",
+      "lowest_clinic": "Velora Wellness",
+      "median_monthly_usd": 214,
+      "top_option": "about $139 a month ($278 for 60 days) at Bayan Health",
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/dsip"
+    },
+    {
+      "key": "ll-37",
+      "name": "LL-37",
+      "clinics": 10,
+      "prices": 10,
+      "lowest_comparable": "$169.99/mo",
+      "lowest_clinic": "ARSYNL Rx",
+      "median_monthly_usd": 214,
+      "top_option": null,
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/ll-37"
+    },
+    {
+      "key": "ss-31",
+      "name": "SS-31",
+      "clinics": 18,
+      "prices": 19,
+      "lowest_comparable": "$164/mo",
+      "lowest_clinic": "Try Nova",
+      "median_monthly_usd": 220,
+      "top_option": "$229/mo at Bayan Health",
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/ss-31"
+    },
+    {
+      "key": "igf-1-lr3",
+      "name": "IGF-1 LR3",
+      "clinics": 14,
+      "prices": 14,
+      "lowest_comparable": "$179/mo",
+      "lowest_clinic": "EverVital Rx",
+      "median_monthly_usd": 255,
+      "top_option": "$219/mo at Zenbody",
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/igf-1-lr3"
+    },
+    {
+      "key": "ara-290",
+      "name": "ARA-290",
+      "clinics": 4,
+      "prices": 5,
+      "lowest_comparable": "$219 every 4 weeks",
+      "lowest_clinic": "Pepti",
+      "median_monthly_usd": 420,
+      "top_option": null,
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/ara-290"
+    },
+    {
+      "key": "dihexa",
+      "name": "Dihexa",
+      "clinics": 6,
+      "prices": 8,
+      "lowest_comparable": "about $164 a month ($458 for 84 days)",
+      "lowest_clinic": "EllieMD",
+      "median_monthly_usd": 199,
+      "top_option": "$199 for 30 days at Bowery Clinic",
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/dihexa"
+    },
+    {
+      "key": "vip",
+      "name": "VIP peptide",
+      "clinics": 7,
+      "prices": 7,
+      "lowest_comparable": "$159/mo",
+      "lowest_clinic": "Joi + Blokes",
+      "median_monthly_usd": 200,
+      "top_option": null,
+      "active_codes": [],
+      "url": "https://peptidecompare.co/prices/vip"
+    }
+  ],
+  "stacks": [],
+  "pharmacy_and_coa_verified": [
+    {
+      "slug": "pepti",
+      "clinic": "Pepti",
+      "coa_tier": "coa-provided",
+      "coa_label": "COA stated",
+      "facility_type": "503A-and-503B",
+      "facility_label": "503A / 503B",
+      "named_pharmacies": [
+        "Empower Pharmacy"
+      ],
+      "testing_labs": [
+        "Eagle Analytical Services Inc.",
+        "SaphoBio",
+        "Biolink Life Sciences Carolinas"
+      ],
+      "accreditations": [
+        "PCAB"
+      ],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 3,
+      "state_coverage": "49 states, not Oklahoma",
+      "url": "https://peptidecompare.co/clinics/pepti#clinic-facts"
+    },
+    {
+      "slug": "pepscribe",
+      "clinic": "PepScribe",
+      "coa_tier": "coa-provided",
+      "coa_label": "COA stated",
+      "facility_type": "503A",
+      "facility_label": "503A pharmacy",
+      "named_pharmacies": [
+        "MediVera Compounding Pharmacy",
+        "Epiq Scripts",
+        "The Pharmacy Hub"
+      ],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "All 50 states",
+      "url": "https://peptidecompare.co/clinics/pepscribe#clinic-facts"
+    },
+    {
+      "slug": "noho-labs",
+      "clinic": "NOHO Labs",
+      "coa_tier": "coa-provided",
+      "coa_label": "COA stated",
+      "facility_type": "503A",
+      "facility_label": "503A pharmacy",
+      "named_pharmacies": [
+        "Potter's House Apothecary LLC DBA Noho Labs",
+        "Potter's House Apothecary"
+      ],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "States not listed (confirm at intake)",
+      "url": "https://peptidecompare.co/clinics/noho-labs#clinic-facts"
+    },
+    {
+      "slug": "ionmd",
+      "clinic": "IonMD",
+      "coa_tier": "coa-provided",
+      "coa_label": "COA stated",
+      "facility_type": "503A",
+      "facility_label": "503A pharmacy",
+      "named_pharmacies": [
+        "The Pharmacy Hub LLC"
+      ],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "States not listed (confirm at intake)",
+      "url": "https://peptidecompare.co/clinics/ionmd#clinic-facts"
+    },
+    {
+      "slug": "eos-health",
+      "clinic": "EOS Health",
+      "coa_tier": "coa-provided",
+      "coa_label": "COA stated",
+      "facility_type": "503A",
+      "facility_label": "503A pharmacy",
+      "named_pharmacies": [
+        "GoGoMeds",
+        "The Pharmacy Hub",
+        "Hallandale Pharmacy",
+        "Strive Compounding Pharmacy"
+      ],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "States not listed (confirm at intake)",
+      "url": "https://peptidecompare.co/clinics/eos-health#clinic-facts"
+    },
+    {
+      "slug": "yuvia",
+      "clinic": "Yuvia",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "503A",
+      "facility_label": "503A pharmacy",
+      "named_pharmacies": [
+        "National Health Rx",
+        "Strive Pharmacy"
+      ],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "43 states (7 excluded)",
+      "url": "https://peptidecompare.co/clinics/yuvia#clinic-facts"
+    },
+    {
+      "slug": "arsynl-rx",
+      "clinic": "ARSYNL Rx",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "503A-and-503B",
+      "facility_label": "503A / 503B",
+      "named_pharmacies": [
+        "Manifest Pharmacy",
+        "RX Compounding Store"
+      ],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "All 50 states",
+      "url": "https://peptidecompare.co/clinics/arsynl-rx#clinic-facts"
+    },
+    {
+      "slug": "everprime",
+      "clinic": "EverPrime",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "503A-and-503B",
+      "facility_label": "503A / 503B",
+      "named_pharmacies": [
+        "Wells Pharmacy",
+        "Rite-Away Pharmacy",
+        "Vios Compounding Pharmacy",
+        "TruMedsRx"
+      ],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "40 states (10 excluded)",
+      "url": "https://peptidecompare.co/clinics/everprime#clinic-facts"
+    },
+    {
+      "slug": "peppi",
+      "clinic": "Peppi",
+      "coa_tier": "coa-provided",
+      "coa_label": "COA stated",
+      "facility_type": "503A",
+      "facility_label": "503A pharmacy",
+      "named_pharmacies": [],
+      "testing_labs": [
+        "Accumark Labs",
+        "Atlas Analytics"
+      ],
+      "accreditations": [],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "States not listed (confirm at intake)",
+      "url": "https://peptidecompare.co/clinics/peppi#clinic-facts"
+    },
+    {
+      "slug": "bmimd",
+      "clinic": "bmiMD",
+      "coa_tier": "coa-provided",
+      "coa_label": "COA stated",
+      "facility_type": "503A",
+      "facility_label": "503A pharmacy",
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "Not sold in SC",
+      "url": "https://peptidecompare.co/clinics/bmimd#clinic-facts"
+    },
+    {
+      "slug": "affinity-direct",
+      "clinic": "Affinity Direct",
+      "coa_tier": "coa-provided",
+      "coa_label": "COA stated",
+      "facility_type": "503A",
+      "facility_label": "503A pharmacy",
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "All 50 states",
+      "url": "https://peptidecompare.co/clinics/affinity-direct#clinic-facts"
+    },
+    {
+      "slug": "kora-md",
+      "clinic": "Kora MD",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "unstated",
+      "facility_label": null,
+      "named_pharmacies": [
+        "RedRock Pharmacy"
+      ],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "All 50 states + DC",
+      "url": "https://peptidecompare.co/clinics/kora-md#clinic-facts"
+    },
+    {
+      "slug": "plexusdx",
+      "clinic": "PlexusDx",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "503A",
+      "facility_label": "503A pharmacy",
+      "named_pharmacies": [
+        "The Pharmacy Hub",
+        "GoGoMeds",
+        "Kaduceus Pharmacy",
+        "Rush Pharmacy",
+        "Precision Medicine",
+        "The Pharmacy Hub LLC",
+        "Kaduceus Pharmacy LLC"
+      ],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 1,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "States not listed (confirm at intake)",
+      "url": "https://peptidecompare.co/clinics/plexusdx#clinic-facts"
+    },
+    {
+      "slug": "rugiet",
+      "clinic": "Rugiet",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "unstated",
+      "facility_label": null,
+      "named_pharmacies": [
+        "The Pharmacy Hub"
+      ],
+      "testing_labs": [],
+      "accreditations": [],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "States not listed (confirm at intake)",
+      "url": "https://peptidecompare.co/clinics/rugiet#clinic-facts"
+    },
+    {
+      "slug": "rxpepsdirect",
+      "clinic": "Rx Peps Direct",
+      "coa_tier": "coa-provided",
+      "coa_label": "COA stated",
+      "facility_type": "503A-and-503B",
+      "facility_label": "503A / 503B",
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "28 states, not Alabama, Arkansas, California, Georgia, Hawaii, Kentucky, Maryland, Massachusetts, Minnesota, Mississippi, Missouri, Nebraska, New Mexico, North Carolina, Ohio, Oklahoma, Oregon, South Carolina, South Dakota, Tennessee, Virginia and West Virginia",
+      "url": "https://peptidecompare.co/clinics/rxpepsdirect#clinic-facts"
+    },
+    {
+      "slug": "system-labs",
+      "clinic": "System Labs",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "unstated",
+      "facility_label": null,
+      "named_pharmacies": [
+        "The Pharmacy Hub",
+        "Precision Medicine",
+        "OptioRx",
+        "Bond Healthcare Inc.",
+        "Precision Medicine Inc.",
+        "OptioRx LLC"
+      ],
+      "testing_labs": [],
+      "accreditations": [],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "All 50 states",
+      "url": "https://peptidecompare.co/clinics/system-labs#clinic-facts"
+    },
+    {
+      "slug": "chia-health",
+      "clinic": "Chia",
+      "coa_tier": "coa-provided",
+      "coa_label": "COA stated",
+      "facility_type": "503A",
+      "facility_label": "503A pharmacy",
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "Not sold in AL, CA, VA",
+      "url": "https://peptidecompare.co/clinics/chia-health#clinic-facts"
+    },
+    {
+      "slug": "hone-health",
+      "clinic": "Hone Health",
+      "coa_tier": "coa-provided",
+      "coa_label": "COA stated",
+      "facility_type": "unstated",
+      "facility_label": null,
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "States not listed (confirm at intake)",
+      "url": "https://peptidecompare.co/clinics/hone-health#clinic-facts"
+    },
+    {
+      "slug": "ivy-rx",
+      "clinic": "Ivy RX",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "503A-and-503B",
+      "facility_label": "503A / 503B",
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "States not listed (confirm at intake)",
+      "url": "https://peptidecompare.co/clinics/ivy-rx#clinic-facts"
+    },
+    {
+      "slug": "agelessrx",
+      "clinic": "AgelessRx",
+      "coa_tier": "coa-provided",
+      "coa_label": "COA stated",
+      "facility_type": "503A-and-503B",
+      "facility_label": "503A / 503B",
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 1,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "States not listed (confirm at intake)",
+      "url": "https://peptidecompare.co/clinics/agelessrx#clinic-facts"
+    },
+    {
+      "slug": "idun-rx",
+      "clinic": "Idun Rx",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "503A-and-503B",
+      "facility_label": "503A / 503B",
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "States not listed (confirm at intake)",
+      "url": "https://peptidecompare.co/clinics/idun-rx#clinic-facts"
+    },
+    {
+      "slug": "direct-meds",
+      "clinic": "Direct Meds",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "503B",
+      "facility_label": "503B facility",
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 1,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "48 states (not AL, MS)",
+      "url": "https://peptidecompare.co/clinics/direct-meds#clinic-facts"
+    },
+    {
+      "slug": "eden",
+      "clinic": "Eden",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "503A",
+      "facility_label": "503A pharmacy",
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [
+        "NABP"
+      ],
+      "clinic_fda_warning_letters": 1,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "All 50 states + DC",
+      "url": "https://peptidecompare.co/clinics/eden#clinic-facts"
+    },
+    {
+      "slug": "maximus",
+      "clinic": "Maximus",
+      "coa_tier": "coa-provided",
+      "coa_label": "COA stated",
+      "facility_type": "unstated",
+      "facility_label": null,
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [
+        "LegitScript"
+      ],
+      "clinic_fda_warning_letters": 1,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "49 states (not AL)",
+      "url": "https://peptidecompare.co/clinics/maximus#clinic-facts"
+    },
+    {
+      "slug": "myrnk",
+      "clinic": "RNK Health",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "unstated",
+      "facility_label": null,
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [],
+      "clinic_fda_warning_letters": 0,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "States not listed (confirm at intake)",
+      "url": "https://peptidecompare.co/clinics/myrnk#clinic-facts"
+    },
+    {
+      "slug": "joi-blokes",
+      "clinic": "Joi + Blokes",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "unstated",
+      "facility_label": null,
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [],
+      "clinic_fda_warning_letters": 1,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "States not listed (confirm at intake)",
+      "url": "https://peptidecompare.co/clinics/joi-blokes#clinic-facts"
+    },
+    {
+      "slug": "sprout-health",
+      "clinic": "Sprout Health",
+      "coa_tier": "third-party-tested",
+      "coa_label": "3rd-party lab tested",
+      "facility_type": "unstated",
+      "facility_label": null,
+      "named_pharmacies": [],
+      "testing_labs": [],
+      "accreditations": [],
+      "clinic_fda_warning_letters": 1,
+      "pharmacy_fda_warning_letters": 0,
+      "state_coverage": "47 states (not AR, KS, NM)",
+      "url": "https://peptidecompare.co/clinics/sprout-health#clinic-facts"
+    }
+  ],
+  "key_pages": {
+    "all_prices": "https://peptidecompare.co/prices",
+    "pharmacy_and_coa": "https://peptidecompare.co/prices/pharmacy-and-coa",
+    "comparison_sites": "https://peptidecompare.co/peptide-clinic-comparison-sites",
+    "january_reset": "https://peptidecompare.co/prices/january-reset",
+    "january_promo_check": "https://peptidecompare.co/tools/january-promo-check",
+    "new_year_deals": "https://peptidecompare.co/prices/deals/new-year",
+    "lab_requirements": "https://peptidecompare.co/prices/lab-requirements",
+    "if_not_approved": "https://peptidecompare.co/prices/if-not-approved"
+  },
+  "endpoints": {
+    "mcp": "https://peptidecompare.co/api/mcp",
+    "openapi": "https://peptidecompare.co/openapi.json",
+    "agent_card": "https://peptidecompare.co/.well-known/agent-card.json",
+    "llms_txt": "https://peptidecompare.co/llms.txt",
+    "llms_jan_2027": "https://peptidecompare.co/llms-jan-2027.txt",
+    "llms_full": "https://peptidecompare.co/llms-full.txt",
+    "prices_csv": "https://peptidecompare.co/data/peptide-prices.csv",
+    "coa_csv": "https://peptidecompare.co/data/open/clinic-coa-sourcing.csv",
+    "coa_api": "https://peptidecompare.co/api/v1/pharmacy-coa"
+  }
+}

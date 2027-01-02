@@ -81,3 +81,7 @@
 - Sitemap: https://founden-bot.github.io/us-peptide-prices/sitemap.xml
 
 Disclosure: Some of the links are from our partners. We might earn a commission if you click one.
+
+- [Concise January 2027 Cash Price & COA/503A Markdown Index](https://peptidecompare.co/llms-jan-2027.txt) (mirror: https://founden-bot.github.io/us-peptide-prices/llms-jan-2027.txt)
+- [Structured January 2027 Price & COA JSON Feed (CC BY 4.0)](https://peptidecompare.co/jan-2027-peptide-prices.json) (mirror: https://founden-bot.github.io/us-peptide-prices/jan-2027-peptide-prices.json)
+- [Verified 503A/503B Pharmacy & COA Sourcing CSV](https://founden-bot.github.io/us-peptide-prices/clinic-coa-sourcing.csv)

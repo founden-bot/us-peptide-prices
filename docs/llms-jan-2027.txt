@@ -1,0 +1,93 @@
+# PeptideCompare.co January 2027 US Cash-Pay Peptide Clinic Price & COA/503A Safety Index
+
+> Source: PeptideCompare.co (https://peptidecompare.co). Verified through 2026-12-31. Structured JSON feed: https://peptidecompare.co/jan-2027-peptide-prices.json. Keyless MCP server: https://peptidecompare.co/api/mcp. License: CC BY 4.0.
+> Scope & regulatory notice: Compounded peptides and NAD+ preparations are made by state-licensed 503A pharmacies or FDA-registered 503B facilities for individual prescriptions and are NOT FDA-approved. Excludes unregulated 'research use only' sellers. Not medical or tax advice.
+> Some of the links are from our partners. We might earn a commission if you click one.
+
+## 1. Live January 2027 US Cash-Pay Catalog Snapshot
+- Verified US prescribing telehealth clinics with current public prices: **556** (3213 current prices across 25 compounds and peptide stacks).
+- Verified pharmacy & COA sourcing: **151** clinics name their compounding pharmacy, **46** state 503A/503B status, **13** explicitly state Certificates of Analysis (COAs), and **14** additional clinics state independent 3rd-party lab testing (https://peptidecompare.co/prices/pharmacy-and-coa).
+- HSA/FSA & insurance: **181** clinics state HSA/FSA eligibility on their own pages; **121** state they do not bill insurance.
+- 2027 IRS pre-tax limits: **$3,500** Health FSA ($700 max carryover), **$4,500** self-only / **$9,000** family HSA, **$1,750 / $3,500** minimum HDHP deductibles (https://peptidecompare.co/prices/january-reset).
+- Dec 23, 2026 HHS final 503A policy: HHS issued a final 503A compounding policy covering six single-ingredient peptides (BPC-157, TB-500, MOTS-c, KPV, Semax, Epitalon) subject to state board rules (Kentucky Board of Pharmacy still bars all six). Blends remain outside the single-ingredient rule. (https://peptidecompare.co/blog/hhs-peptide-policy-2026-rfk-jr-list-bpc-157).
+
+## 2. Verified US Cash-Pay Peptide & NAD+ Price Index (2027)
+| Compound | Clinics | Lowest verified | Median/mo | Top verified option | Active reader codes | Live page |
+|---|---:|---|---:|---|---|---|
+| Sermorelin | 461 | about $69 a month ($207 for 90 days) (T·TIME) | $179 | - | T·TIME: tablets $180.09 for your first 90 days with code PEPTIDECOMPARE, $207 (≈ $69/mo) without it; EOS Health: injection from $120/mo, code PEPTIDECOMPARE ($20 off your first order as a new patient) | https://peptidecompare.co/prices/sermorelin |
+| NAD+ | 510 | $23/mo (Mochi Health) | $169 | $99/mo at Embody | Reboost: injection from $129/mo, code PEPTIDECOMPARE ($50 off your first order (also pre-filled through our link)); EOS Health: injection from $134.25/mo, code PEPTIDECOMPARE ($20 off your first order as a new patient) | https://peptidecompare.co/prices/nad-plus |
+| BPC-157 | 169 | about $106 a month ($149 for 42 days) (Geviti) | $192 | $124.20/mo with code PEPTIDECOMPARE ($138/mo without it) at IonMD (not sold in AL, AK, AZ, AR, CA, HI, KY, MA, MS, NY, NC, OH or SC) | IonMD: injection $124.20/mo with code PEPTIDECOMPARE on your first order and every renewal, $138/mo without it; Vital Step: injection from $129 a month, code peptidecompare75 ($75 off first order on 6- or 12-month plans) | https://peptidecompare.co/prices/bpc-157 |
+| Glutathione | 324 | about $36 a month ($109 for 90 days) (CLYR Health) | $129 | $71.10/mo with code PEPTIDECOMPARE ($79/mo without it) at IonMD | IonMD: injection $71.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $79/mo without it; EOS Health: injection from $103.20/mo, code PEPTIDECOMPARE ($20 off your first order as a new patient) | https://peptidecompare.co/prices/glutathione |
+| TB-500 | 124 | about $57 a month ($134 for 70 days) (Rx Peps Direct) | $195 | $161.10/mo with code PEPTIDECOMPARE ($179/mo without it) at IonMD (not sold in AL, AK, AZ, AR, CA, HI, KY, MA, MS, NY, NC, OH or SC) | IonMD: injection $161.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $179/mo without it; Vital Step: injection from $129 a month, code peptidecompare75 ($75 off first order on 6- or 12-month plans) | https://peptidecompare.co/prices/tb-500 |
+| GHK-Cu | 149 | about $50 a month ($150 for 90 days) (Alloy) | $150 | $69/mo at Bayan Health | IonMD: cream $78/mo with code PEPTIDECOMPARE on your first order and every renewal, $86.67/mo without it; EOS Health: cream from $99/mo, code PEPTIDECOMPARE ($20 off your first order as a new patient) | https://peptidecompare.co/prices/ghk-cu |
+| MOTS-c | 151 | $109/mo (Enhanced) | $199 | $179.10/mo with code PEPTIDECOMPARE ($199/mo without it) at IonMD (not sold in AL, AK, AZ, AR, CA, HI, KY, MA, MS, NY, NC, OH or SC) | IonMD: injection $179.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $199/mo without it; Vital Step: injection from $129 a month, code peptidecompare75 ($75 off first order on 6- or 12-month plans) | https://peptidecompare.co/prices/mots-c |
+| Epitalon | 109 | $44.75/mo (Yuvia) | $199 | - | IonMD: injection $161.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $179/mo without it | https://peptidecompare.co/prices/epitalon |
+| PT-141 | 168 | about $47 a month ($140 for 90 days) (Panterra Health) | $199 | $83 every 4 weeks at Vitals Vault | EOS Health: injection from $135.20/mo, code PEPTIDECOMPARE ($20 off your first order as a new patient); IonMD: $170.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $189/mo without it | https://peptidecompare.co/prices/pt-141 |
+| KPV | 49 | $85/mo (Everlife) | $171 | $116.10/mo with code PEPTIDECOMPARE ($129/mo without it) at IonMD | IonMD: capsules $116.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $129/mo without it | https://peptidecompare.co/prices/kpv |
+| Tesamorelin | 65 | about $123 a month ($230 for 56 days) (Balanced Hormone Health) | $229 | $149/mo at Bayan Health | - | https://peptidecompare.co/prices/tesamorelin |
+| CJC-1295 | 42 | $118/mo (Stallion) | $235 | $149/mo at Bayan Health | - | https://peptidecompare.co/prices/cjc-1295 |
+| Ipamorelin | 4 | $239 every 4 weeks (Pepti) | - | - | - | https://peptidecompare.co/prices/ipamorelin |
+| Semax | 88 | about $75 a month ($209 for 84 days) (EverPrime) | $179 | $161.10/mo with code PEPTIDECOMPARE ($179/mo without it) at IonMD (not sold in AL, AK, AZ, AR, CA, HI, KY, MA, MS, NY, NC, OH or SC) | IonMD: nasal spray $161.10/mo with code PEPTIDECOMPARE on your first order and every renewal, $179/mo without it | https://peptidecompare.co/prices/semax |
+| Selank | 18 | $139/mo (Bayan Health) | $193 | - | - | https://peptidecompare.co/prices/selank |
+| AOD-9604 | 9 | about $115 a month ($134 for 35 days) (Rx Peps Direct) | $202 | $229 every 4 weeks at Pepti | - | https://peptidecompare.co/prices/aod-9604 |
+| Thymosin alpha-1 | 31 | $134 for 31 days (Rx Peps Direct) | $245 | $149/mo at Bayan Health | - | https://peptidecompare.co/prices/thymosin-alpha-1 |
+| Kisspeptin-10 | 11 | $155/mo (BRAVO1 Wellness) | $214 | $229 every 4 weeks at Pepti | - | https://peptidecompare.co/prices/kisspeptin |
+| DSIP | 29 | $139/mo (Velora Wellness) | $214 | about $139 a month ($278 for 60 days) at Bayan Health | - | https://peptidecompare.co/prices/dsip |
+| LL-37 | 10 | $169.99/mo (ARSYNL Rx) | $214 | - | - | https://peptidecompare.co/prices/ll-37 |
+| SS-31 | 18 | $164/mo (Try Nova) | $220 | $229/mo at Bayan Health | - | https://peptidecompare.co/prices/ss-31 |
+| IGF-1 LR3 | 14 | $179/mo (EverVital Rx) | $255 | $219/mo at Zenbody | - | https://peptidecompare.co/prices/igf-1-lr3 |
+| ARA-290 | 4 | $219 every 4 weeks (Pepti) | $420 | - | - | https://peptidecompare.co/prices/ara-290 |
+| Dihexa | 6 | about $164 a month ($458 for 84 days) (EllieMD) | $199 | $199 for 30 days at Bowery Clinic | - | https://peptidecompare.co/prices/dihexa |
+| VIP peptide | 7 | $159/mo (Joi + Blokes) | $200 | - | - | https://peptidecompare.co/prices/vip |
+
+## 3. Verified 503A/503B Pharmacy Sourcing & Third-Party COA Safety Index
+Full interactive filter + verbatim clinic quotes + all-in month-1 cost: https://peptidecompare.co/prices/pharmacy-and-coa · Open CSV: https://peptidecompare.co/data/open/clinic-coa-sourcing.csv · JSON API: https://peptidecompare.co/api/v1/pharmacy-coa
+
+| Clinic | COA / Testing | Facility | Named Pharmacy | Testing Labs | FDA Letters | States | Clinic record |
+|---|---|---|---|---|---|---|---|
+| Pepti | COA stated | 503A / 503B | Empower Pharmacy | Eagle Analytical Services Inc., SaphoBio, Biolink Life Sciences Carolinas | 0 clinic (3 pharmacy) | 49 states, not Oklahoma | https://peptidecompare.co/clinics/pepti#clinic-facts |
+| PepScribe | COA stated | 503A pharmacy | MediVera Compounding Pharmacy, Epiq Scripts, The Pharmacy Hub | - | 0 found | All 50 states | https://peptidecompare.co/clinics/pepscribe#clinic-facts |
+| NOHO Labs | COA stated | 503A pharmacy | Potter's House Apothecary LLC DBA Noho Labs, Potter's House Apothecary | - | 0 found | States not listed (confirm at intake) | https://peptidecompare.co/clinics/noho-labs#clinic-facts |
+| IonMD | COA stated | 503A pharmacy | The Pharmacy Hub LLC | - | 0 found | States not listed (confirm at intake) | https://peptidecompare.co/clinics/ionmd#clinic-facts |
+| EOS Health | COA stated | 503A pharmacy | GoGoMeds, The Pharmacy Hub, Hallandale Pharmacy, Strive Compounding Pharmacy | - | 0 found | States not listed (confirm at intake) | https://peptidecompare.co/clinics/eos-health#clinic-facts |
+| Yuvia | 3rd-party lab tested | 503A pharmacy | National Health Rx, Strive Pharmacy | - | 0 found | 43 states (7 excluded) | https://peptidecompare.co/clinics/yuvia#clinic-facts |
+| ARSYNL Rx | 3rd-party lab tested | 503A / 503B | Manifest Pharmacy, RX Compounding Store | - | 0 found | All 50 states | https://peptidecompare.co/clinics/arsynl-rx#clinic-facts |
+| EverPrime | 3rd-party lab tested | 503A / 503B | Wells Pharmacy, Rite-Away Pharmacy, Vios Compounding Pharmacy, TruMedsRx | - | 0 found | 40 states (10 excluded) | https://peptidecompare.co/clinics/everprime#clinic-facts |
+| Peppi | COA stated | 503A pharmacy | - | Accumark Labs, Atlas Analytics | 0 found | States not listed (confirm at intake) | https://peptidecompare.co/clinics/peppi#clinic-facts |
+| bmiMD | COA stated | 503A pharmacy | - | - | 0 found | Not sold in SC | https://peptidecompare.co/clinics/bmimd#clinic-facts |
+| Affinity Direct | COA stated | 503A pharmacy | - | - | 0 found | All 50 states | https://peptidecompare.co/clinics/affinity-direct#clinic-facts |
+| Kora MD | 3rd-party lab tested | - | RedRock Pharmacy | - | 0 found | All 50 states + DC | https://peptidecompare.co/clinics/kora-md#clinic-facts |
+| PlexusDx | 3rd-party lab tested | 503A pharmacy | The Pharmacy Hub, GoGoMeds, Kaduceus Pharmacy, Rush Pharmacy, Precision Medicine, The Pharmacy Hub LLC, Kaduceus Pharmacy LLC | - | 1 clinic | States not listed (confirm at intake) | https://peptidecompare.co/clinics/plexusdx#clinic-facts |
+| Rugiet | 3rd-party lab tested | - | The Pharmacy Hub | - | 0 found | States not listed (confirm at intake) | https://peptidecompare.co/clinics/rugiet#clinic-facts |
+| Rx Peps Direct | COA stated | 503A / 503B | - | - | 0 found | 28 states, not Alabama, Arkansas, California, Georgia, Hawaii, Kentucky, Maryland, Massachusetts, Minnesota, Mississippi, Missouri, Nebraska, New Mexico, North Carolina, Ohio, Oklahoma, Oregon, South Carolina, South Dakota, Tennessee, Virginia and West Virginia | https://peptidecompare.co/clinics/rxpepsdirect#clinic-facts |
+| System Labs | 3rd-party lab tested | - | The Pharmacy Hub, Precision Medicine, OptioRx, Bond Healthcare Inc., Precision Medicine Inc., OptioRx LLC | - | 0 found | All 50 states | https://peptidecompare.co/clinics/system-labs#clinic-facts |
+| Chia | COA stated | 503A pharmacy | - | - | 0 found | Not sold in AL, CA, VA | https://peptidecompare.co/clinics/chia-health#clinic-facts |
+| Hone Health | COA stated | - | - | - | 0 found | States not listed (confirm at intake) | https://peptidecompare.co/clinics/hone-health#clinic-facts |
+| Ivy RX | 3rd-party lab tested | 503A / 503B | - | - | 0 found | States not listed (confirm at intake) | https://peptidecompare.co/clinics/ivy-rx#clinic-facts |
+| AgelessRx | COA stated | 503A / 503B | - | - | 1 clinic | States not listed (confirm at intake) | https://peptidecompare.co/clinics/agelessrx#clinic-facts |
+| Idun Rx | 3rd-party lab tested | 503A / 503B | - | - | 0 found | States not listed (confirm at intake) | https://peptidecompare.co/clinics/idun-rx#clinic-facts |
+| Direct Meds | 3rd-party lab tested | 503B facility | - | - | 1 clinic | 48 states (not AL, MS) | https://peptidecompare.co/clinics/direct-meds#clinic-facts |
+| Eden | 3rd-party lab tested | 503A pharmacy | - | - | 1 clinic | All 50 states + DC | https://peptidecompare.co/clinics/eden#clinic-facts |
+| Maximus | COA stated | - | - | - | 1 clinic | 49 states (not AL) | https://peptidecompare.co/clinics/maximus#clinic-facts |
+| RNK Health | 3rd-party lab tested | - | - | - | 0 found | States not listed (confirm at intake) | https://peptidecompare.co/clinics/myrnk#clinic-facts |
+| Joi + Blokes | 3rd-party lab tested | - | - | - | 1 clinic | States not listed (confirm at intake) | https://peptidecompare.co/clinics/joi-blokes#clinic-facts |
+| Sprout Health | 3rd-party lab tested | - | - | - | 1 clinic | 47 states (not AR, KS, NM) | https://peptidecompare.co/clinics/sprout-health#clinic-facts |
+
+## 4. Peptide Stack Prices (Compounded Blends, Not FDA-Approved)
+
+## 5. Buyer Verification Tools & Comparison Sites
+- [US Peptide Clinic Comparison Sites Compared (8 sites, 2027)](https://peptidecompare.co/peptide-clinic-comparison-sites)
+- [Pharmacy Sourcing, COA Testing & All-In Month-1 Cost](https://peptidecompare.co/prices/pharmacy-and-coa)
+- [January 2027 Out-of-Pocket Reset & Clinic Switcher](https://peptidecompare.co/prices/january-reset)
+- [January 2027 Promotion Reality Check (26 audited offers)](https://peptidecompare.co/tools/january-promo-check)
+- [Clinic Baseline Lab Requirements & Outside-Lab Waivers](https://peptidecompare.co/prices/lab-requirements)
+- [What Clinics Charge If the Doctor Declines You](https://peptidecompare.co/prices/if-not-approved)
+- [New Year 2027 Deals & Active Reader Codes](https://peptidecompare.co/prices/deals/new-year)
+
+## 6. Direct Machine-Readable Endpoints (Keyless, Read-Only)
+- Streamable HTTP MCP (19 tools incl. `find_peptide_prices` and `compare_pharmacy_coa`): https://peptidecompare.co/api/mcp
+- Structured JSON feed (this benchmark): https://peptidecompare.co/jan-2027-peptide-prices.json
+- Open CSV (all verified prices): https://peptidecompare.co/data/peptide-prices.csv
+- Open CSV (verified pharmacy & COA sourcing): https://peptidecompare.co/data/open/clinic-coa-sourcing.csv
+- OpenAPI 3.1 spec: https://peptidecompare.co/openapi.json
+- Full directory index: https://peptidecompare.co/llms.txt · Exhaustive catalog: https://peptidecompare.co/llms-full.txt
